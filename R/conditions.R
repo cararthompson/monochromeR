@@ -16,7 +16,7 @@ cli_escape <- function(x) {
   gsub("}", "}}", gsub("{", "{{", x, fixed = TRUE), fixed = TRUE)
 }
 
-mr_abort <- function(
+monochromeR_stop <- function(
   message,
   class,
   call = rlang::caller_env(),
@@ -30,7 +30,7 @@ mr_abort <- function(
   )
 }
 
-mr_warn <- function(message, class, .envir = parent.frame()) {
+monochromeR_warn <- function(message, class, .envir = parent.frame()) {
   cli::cli_warn(
     message,
     class = c(paste0("monochromeR_warning_", class), "monochromeR_warning"),
@@ -38,7 +38,7 @@ mr_warn <- function(message, class, .envir = parent.frame()) {
   )
 }
 
-mr_inform <- function(message, class, .envir = parent.frame()) {
+monochromeR_inform <- function(message, class, .envir = parent.frame()) {
   cli::cli_inform(
     message,
     class = c(paste0("monochromeR_message_", class), "monochromeR_message"),

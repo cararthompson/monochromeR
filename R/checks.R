@@ -38,7 +38,7 @@ colour_to_rgb <- function(
 ) {
   if (is.character(colour) && length(colour) == 1) {
     if (!is_colour_string(colour)) {
-      mr_abort(
+      monochromeR_stop(
         c(
           paste(
             "The string you provided for {.arg {colour_variable_name}} is",
@@ -55,7 +55,7 @@ colour_to_rgb <- function(
   } else if (is.vector(colour) && is.numeric(colour) && length(colour) == 3) {
     if (anyNA(colour) || any(colour < 0 | colour > 255)) {
       supplied <- paste(colour, collapse = ", ")
-      mr_abort(
+      monochromeR_stop(
         c(
           paste(
             "The values you provided for {.arg {colour_variable_name}}",
@@ -72,7 +72,7 @@ colour_to_rgb <- function(
     }
     col_rgb <- colour
   } else {
-    mr_abort(
+    monochromeR_stop(
       paste(
         "{.arg {colour_variable_name}} must either be a recognised colour",
         "name (e.g. \"white\"), a hex colour code (e.g. \"#ffffff\") or",
@@ -116,7 +116,7 @@ check_n_colours <- function(n_colours, call = rlang::caller_env()) {
     n_colours == round(n_colours)
 
   if (!is_count) {
-    mr_abort(
+    monochromeR_stop(
       c(
         "{.arg n_colours} must be a whole number of 1 or more (e.g. 5).",
         "x" = supplied_description(n_colours)
@@ -134,7 +134,7 @@ check_flag <- function(
   call = rlang::caller_env()
 ) {
   if (!rlang::is_bool(x)) {
-    mr_abort(
+    monochromeR_stop(
       c(
         "{.arg {arg}} must be either TRUE or FALSE.",
         "x" = supplied_description(x)

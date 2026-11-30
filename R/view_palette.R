@@ -51,7 +51,7 @@ view_palette <- function(
 
 check_palette <- function(monochrome_palette, call = rlang::caller_env()) {
   if (!is.character(monochrome_palette) || length(monochrome_palette) == 0) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste(
           "{.arg monochrome_palette} must be a vector of hex colour codes",
@@ -78,7 +78,7 @@ inform_unused_view_args <- function(
   if (!view_palette) {
     unused <- c("view_labels", "view_contrast")[c(labels_set, contrast_set)]
     if (length(unused) > 0) {
-      mr_inform(
+      monochromeR_inform(
         paste(
           "{.arg {unused}} only {?has/have} an effect when",
           "{.code view_palette = TRUE}."
@@ -87,7 +87,7 @@ inform_unused_view_args <- function(
       )
     }
   } else if (!view_labels && contrast_set) {
-    mr_inform(
+    monochromeR_inform(
       paste(
         "{.arg view_contrast} only has an effect when",
         "{.code view_labels = TRUE}."

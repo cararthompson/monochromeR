@@ -25,7 +25,7 @@ apply_us_spellings <- function(
     uk <- spellings[[us]]
     uk_missing <- eval(rlang::call2("missing", rlang::sym(uk)), env)
     if (!uk_missing) {
-      mr_abort(
+      monochromeR_stop(
         c(
           "You supplied both {.arg {uk}} and {.arg {us}}.",
           "i" = paste(
@@ -49,7 +49,7 @@ check_dots_known <- function(dots, spellings, valid, call) {
 
   n_unnamed <- sum(dot_names == "")
   if (n_unnamed > 0) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste(
           "You supplied {n_unnamed} more value{?s} than there are arguments",
@@ -64,7 +64,7 @@ check_dots_known <- function(dots, spellings, valid, call) {
 
   unknown <- setdiff(dot_names, names(spellings))
   if (length(unknown) > 0) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste0(
           "{cli::qty(length(unknown))}There {?is/are} no argument{?s} ",
@@ -95,6 +95,6 @@ suggest_arguments <- function(unknown, valid, max_distance = 3) {
       )
     }
   }
-  # The hints are interpolated again by cli_abort(), so escape any braces
+  # The hints are interpolated again by monochromeR_stop(), so escape any braces
   cli_escape(hints)
 }

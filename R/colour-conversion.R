@@ -26,7 +26,7 @@ rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
   )
 
   if (!is.numeric(colour_rgba) || length(colour_rgba) != 4) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste(
           "{.arg colour_rgba} must be vector of length 4:",
@@ -43,7 +43,7 @@ rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
 
   alpha <- colour_rgba[4]
   if (is.na(alpha) || alpha < 0 || alpha > 1) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste(
           "The alpha value you provided in {.arg colour_rgba} ({alpha})",
@@ -90,7 +90,7 @@ rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
 #'
 rgb_to_hex <- function(x) {
   if (!is.numeric(x) || length(x) != 3) {
-    mr_abort(
+    monochromeR_stop(
       paste(
         "{.arg x} must be red, green and blue values between 0 and 255",
         "(e.g. {.code c(15, 75, 99)})."
@@ -120,7 +120,7 @@ rgb_to_hex <- function(x) {
 #'
 hex_to_rgb <- function(x) {
   if (!is.character(x)) {
-    mr_abort(
+    monochromeR_stop(
       paste(
         "{.arg x} must be hex colour codes (e.g. \"#ffffff\") and/or",
         "recognised colour names (e.g. \"white\")."

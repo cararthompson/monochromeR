@@ -1,21 +1,21 @@
 # Classes ---------------------------------------------------------------------
 
 test_that("conditions carry a specific class and a package-wide class", {
-  err <- rlang::catch_cnd(mr_abort("Oops", class = "test"))
+  err <- rlang::catch_cnd(monochromeR_stop("Oops", class = "test"))
   expect_s3_class(err, c("monochromeR_error_test", "monochromeR_error"))
   expect_s3_class(err, "rlang_error")
 
-  wrn <- rlang::catch_cnd(mr_warn("Careful", class = "test"))
+  wrn <- rlang::catch_cnd(monochromeR_warn("Careful", class = "test"))
   expect_s3_class(wrn, c("monochromeR_warning_test", "monochromeR_warning"))
 
-  msg <- rlang::catch_cnd(mr_inform("FYI", class = "test"))
+  msg <- rlang::catch_cnd(monochromeR_inform("FYI", class = "test"))
   expect_s3_class(msg, c("monochromeR_message_test", "monochromeR_message"))
 })
 
 test_that("messages are interpolated in the caller's environment", {
   f <- function() {
     value <- "#123456"
-    mr_abort("Got {value}", class = "test")
+    monochromeR_stop("Got {value}", class = "test")
   }
   expect_error(f(), "Got #123456", class = "monochromeR_error_test")
 })

@@ -141,9 +141,9 @@ resolve_modification <- function(
         !identical(modification, "blend")
     ) {
       if (!looks_like_colour(modification)) {
-        abort_invalid_modification(modification, directions, call)
+        stop_invalid_modification(modification, directions, call)
       }
-      mr_abort(
+      monochromeR_stop(
         c(
           paste(
             "You supplied two colours to blend towards: {.arg modification}",
@@ -167,7 +167,7 @@ resolve_modification <- function(
   }
 
   if (is.null(modification)) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste(
           "Please tell me which way to take the palette with",
@@ -184,7 +184,7 @@ resolve_modification <- function(
   }
 
   if (identical(modification, "blend")) {
-    mr_abort(
+    monochromeR_stop(
       c(
         paste(
           "To use {.code modification = \"blend\"}, please also supply a",
@@ -218,11 +218,11 @@ resolve_modification <- function(
     ))
   }
 
-  abort_invalid_modification(modification, directions, call)
+  stop_invalid_modification(modification, directions, call)
 }
 
 inform_blend_override <- function() {
-  mr_inform(
+  monochromeR_inform(
     c(
       paste(
         "Because you supplied a {.arg blend_colour}, the",
@@ -237,7 +237,7 @@ inform_blend_override <- function() {
   )
 }
 
-abort_invalid_modification <- function(modification, directions, call) {
+stop_invalid_modification <- function(modification, directions, call) {
   hint <- NULL
   if (is.character(modification) && length(modification) == 1) {
     distances <- utils::adist(modification, directions, ignore.case = TRUE)
@@ -246,7 +246,7 @@ abort_invalid_modification <- function(modification, directions, call) {
       hint <- c("i" = "Did you mean {.val {closest}}?")
     }
   }
-  mr_abort(
+  monochromeR_stop(
     c(
       paste(
         "{.arg modification} must be one of the following: \"go_darker\",",
@@ -277,7 +277,7 @@ warn_if_no_room <- function(
     return(invisible())
   }
 
-  mr_warn(
+  monochromeR_warn(
     no_room_message(reason),
     class = "no_room",
     .envir = rlang::env(col_hex = rgb_to_hex(col_rgb), blend_arg = blend_arg)
