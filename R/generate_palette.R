@@ -86,57 +86,20 @@ generate_palette <- function(
     if (missing(modification)) NULL else modification,
     blend_colour
   )
-  modification <- resolved$modification
-  bg_col <- switch(
-    modification,
-    go_darker = "black",
-    go_lighter = "white",
-    blend = resolved$blend_rgb
-  )
-
-  generated_palette <- c()
-
-  if (modification == "go_both_ways") {
-    # Take every other alpha value from an evenly spaced sequence. With an odd
-    # n_colours, this keeps alpha = 1 (the starting colour), which sits in the
-    # middle of the palette. With an even n_colours, the starting colour is
-    # split, with n_colours/2 colours either side of it.
-    # Note: for odd n_colours, these alpha values are identical (to the last
-    # floating point bit) to those used before the even-number change.
-    all_alphas <- seq(from = 1, to = 0.2, length.out = n_colours)
-    side_alphas <- all_alphas[seq(
-      from = 2 - n_colours %% 2,
-      to = n_colours,
-      by = 2
-    )]
-    lighter_alphas <- rev(side_alphas)
-    darker_alphas <- if (n_colours %% 2 == 1) side_alphas[-1] else side_alphas
-
-    for (alpha_value in lighter_alphas) {
-      generated_palette <- c(
-        generated_palette,
-        rgba_to_hex(c(col_rgb, alpha_value), "white")
-      )
-    }
-    for (alpha_value in darker_alphas) {
-      generated_palette <- c(
-        generated_palette,
-        rgba_to_hex(c(col_rgb, alpha_value), "black")
-      )
-    }
-  } else {
-    alpha_values <- seq(from = 1, to = 0.2, length.out = n_colours)
-    for (alpha_value in alpha_values) {
-      generated_palette <- c(
-        generated_palette,
-        rgba_to_hex(c(col_rgb, alpha_value), bg_col)
-      )
-    }
+  if (resolved$blend_overrides_direction) {
+    inform_blend_override()
   }
+
+  palette <- build_palette(
+    col_rgb,
+    resolved$modification,
+    n_colours,
+    blend_rgb = resolved$blend_rgb
+  )
 
   warn_if_no_room(
     col_rgb,
-    modification,
+    resolved$modification,
     n_colours,
     blend_rgb = resolved$blend_rgb,
     blend_arg = resolved$blend_arg
@@ -144,13 +107,13 @@ generate_palette <- function(
 
   if (view_palette) {
     print(build_palette_plot(
-      generated_palette,
+      palette,
       view_labels = view_labels,
       view_contrast = view_contrast
     ))
   }
 
-  return(generated_palette)
+  palette
 }
 
 # Work out which way the palette goes, from `modification` (NULL if missing)
@@ -158,6 +121,8 @@ generate_palette <- function(
 # - modification: "go_darker", "go_lighter", "go_both_ways" or "blend"
 # - blend_rgb: the rgb values to blend towards (NULL unless blending)
 # - blend_arg: the argument the blend colour came from, for warnings
+# - blend_overrides_direction: TRUE if blend_colour overrode a go_* keyword
+# Errors if they can't be resolved.
 resolve_modification <- function(
   modification,
   blend_colour,
@@ -170,21 +135,11 @@ resolve_modification <- function(
 
   if (!is.null(blend_colour)) {
     blend_rgb <- colour_to_rgb(blend_colour, "blend_colour", call = call)
-    if (is_direction) {
-      mr_inform(
-        c(
-          paste(
-            "Because you supplied a {.arg blend_colour}, the",
-            "{.arg modification} variable is set to \"blend\"."
-          ),
-          "i" = paste(
-            "To use other modification options (\"go_darker\", \"go_lighter\"",
-            "or \"go_both_ways\"), leave {.arg blend_colour} as {.code NULL}."
-          )
-        ),
-        class = "blend"
-      )
-    } else if (!is.null(modification) && !identical(modification, "blend")) {
+    if (
+      !is_direction &&
+        !is.null(modification) &&
+        !identical(modification, "blend")
+    ) {
       if (!looks_like_colour(modification)) {
         abort_invalid_modification(modification, directions, call)
       }
@@ -206,7 +161,8 @@ resolve_modification <- function(
     return(list(
       modification = "blend",
       blend_rgb = blend_rgb,
-      blend_arg = "blend_colour"
+      blend_arg = "blend_colour",
+      blend_overrides_direction = is_direction
     ))
   }
 
@@ -248,7 +204,8 @@ resolve_modification <- function(
     return(list(
       modification = modification,
       blend_rgb = NULL,
-      blend_arg = NULL
+      blend_arg = NULL,
+      blend_overrides_direction = FALSE
     ))
   }
 
@@ -256,11 +213,28 @@ resolve_modification <- function(
     return(list(
       modification = "blend",
       blend_rgb = colour_to_rgb(modification, "modification", call = call),
-      blend_arg = "modification"
+      blend_arg = "modification",
+      blend_overrides_direction = FALSE
     ))
   }
 
   abort_invalid_modification(modification, directions, call)
+}
+
+inform_blend_override <- function() {
+  mr_inform(
+    c(
+      paste(
+        "Because you supplied a {.arg blend_colour}, the",
+        "{.arg modification} variable is set to \"blend\"."
+      ),
+      "i" = paste(
+        "To use other modification options (\"go_darker\", \"go_lighter\"",
+        "or \"go_both_ways\"), leave {.arg blend_colour} as {.code NULL}."
+      )
+    ),
+    class = "blend"
+  )
 }
 
 abort_invalid_modification <- function(modification, directions, call) {
@@ -287,6 +261,8 @@ abort_invalid_modification <- function(modification, directions, call) {
   )
 }
 
+# No room to go lighter / darker ----------------------------------------------
+
 # Warn when the palette can't go in the requested direction, e.g. lighter than
 # white or darker than black, so some or all of its colours are identical
 warn_if_no_room <- function(
@@ -296,16 +272,53 @@ warn_if_no_room <- function(
   blend_rgb = NULL,
   blend_arg = "blend_colour"
 ) {
-  if (n_colours < 2) {
+  reason <- no_room_reason(col_rgb, modification, n_colours, blend_rgb)
+  if (is.null(reason)) {
     return(invisible())
+  }
+
+  mr_warn(
+    no_room_message(reason),
+    class = "no_room",
+    .envir = rlang::env(col_hex = rgb_to_hex(col_rgb), blend_arg = blend_arg)
+  )
+  invisible()
+}
+
+# Why some or all of the palette's colours are identical, or NULL if they
+# aren't
+no_room_reason <- function(
+  col_rgb,
+  modification,
+  n_colours,
+  blend_rgb = NULL
+) {
+  if (n_colours < 2) {
+    return(NULL)
   }
 
   is_white <- all(col_rgb == 255)
   is_black <- all(col_rgb == 0)
-  col_hex <- rgb_to_hex(col_rgb)
 
-  no_room_msg <- if (modification == "go_lighter" && is_white) {
-    c(
+  if (modification == "go_lighter" && is_white) {
+    "lighter_than_white"
+  } else if (modification == "go_darker" && is_black) {
+    "darker_than_black"
+  } else if (modification == "go_both_ways" && is_white) {
+    "lighter_half"
+  } else if (modification == "go_both_ways" && is_black) {
+    "darker_half"
+  } else if (modification == "blend" && all(col_rgb == blend_rgb)) {
+    "same_colour"
+  }
+}
+
+# The warning text for each no_room_reason(). warn_if_no_room() supplies
+# `col_hex` and `blend_arg` when it interpolates it.
+no_room_message <- function(reason) {
+  switch(
+    reason,
+    lighter_than_white = c(
       paste(
         "There are no colours lighter than white, so all the colours in your",
         "palette are {.val {col_hex}}."
@@ -314,9 +327,8 @@ warn_if_no_room <- function(
         "To create a palette from white, try",
         "{.code modification = \"go_darker\"} or supply a {.arg blend_colour}."
       )
-    )
-  } else if (modification == "go_darker" && is_black) {
-    c(
+    ),
+    darker_than_black = c(
       paste(
         "There are no colours darker than black, so all the colours in your",
         "palette are {.val {col_hex}}."
@@ -325,9 +337,8 @@ warn_if_no_room <- function(
         "To create a palette from black, try",
         "{.code modification = \"go_lighter\"} or supply a {.arg blend_colour}."
       )
-    )
-  } else if (modification == "go_both_ways" && is_white) {
-    c(
+    ),
+    lighter_half = c(
       paste(
         "There are no colours lighter than white, so the lighter half of your",
         "palette is all {.val {col_hex}}."
@@ -336,9 +347,8 @@ warn_if_no_room <- function(
         "To create a palette from white, try",
         "{.code modification = \"go_darker\"}."
       )
-    )
-  } else if (modification == "go_both_ways" && is_black) {
-    c(
+    ),
+    darker_half = c(
       paste(
         "There are no colours darker than black, so the darker half of your",
         "palette is all {.val {col_hex}}."
@@ -347,9 +357,8 @@ warn_if_no_room <- function(
         "To create a palette from black, try",
         "{.code modification = \"go_lighter\"}."
       )
-    )
-  } else if (modification == "blend" && all(col_rgb == blend_rgb)) {
-    c(
+    ),
+    same_colour = c(
       paste(
         "{.arg colour} and {.arg {blend_arg}} are the same, so all the",
         "colours in your palette are {.val {col_hex}}."
@@ -359,11 +368,5 @@ warn_if_no_room <- function(
         "different {.arg {blend_arg}}."
       )
     )
-  }
-
-  if (!is.null(no_room_msg)) {
-    mr_warn(no_room_msg, class = "no_room")
-  }
-
-  invisible()
+  )
 }
