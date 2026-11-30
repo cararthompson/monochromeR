@@ -1,6 +1,6 @@
 Package: monochromeR
 Title: Easily Create, View and Use Monochrome Colour Palettes
-Version: 0.2.0
+Version: 0.2.0.9000
 Authors@R: c(
     person(given = "Cara",
            family = "Thompson",
@@ -20,10 +20,14 @@ Roxygen: list(markdown = TRUE)
 URL: https://github.com/cararthompson/monochromeR
 BugReports: https://github.com/cararthompson/monochromeR/issues
 Maintainer: Cara Thompson <packages@cararthompson.com>
+Depends:
+    R (>= 4.1.0)
 Imports:
+    cli (>= 3.6.0),
     ggplot2,
     lifecycle (>= 1.0.3),
     magrittr,
+    rlang (>= 1.1.0),
     systemfonts (>= 1.0.0)
 Suggests:
     covr,

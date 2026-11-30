@@ -18,16 +18,15 @@
 #'
 #' rgba_to_hex(c(52, 46, 39, 0.8), "#032cfc")
 #'
-rgba_to_hex <- function(colour_rgba,  background_colour = "#ffffff", ...){
-
+rgba_to_hex <- function(colour_rgba, background_colour = "#ffffff", ...) {
   # Allows for US spelling input
   check_dots <- list(...)
 
-  if(missing(colour_rgba) & "color_rgba" %in% names(check_dots)) {
+  if (missing(colour_rgba) & "color_rgba" %in% names(check_dots)) {
     colour_rgba <- check_dots$color_rgba
   }
 
-  if("background_color" %in% names(check_dots)) {
+  if ("background_color" %in% names(check_dots)) {
     background_colour <- check_dots$background_color
   }
 
@@ -36,5 +35,4 @@ rgba_to_hex <- function(colour_rgba,  background_colour = "#ffffff", ...){
   new_col_hex <- rgb_to_hex(new_col)
 
   return(new_col_hex)
-
 }

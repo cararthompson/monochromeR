@@ -40,10 +40,14 @@ test_that("named palettes are labelled with names and hex codes", {
 test_that("view_contrast adds contrast with black/white text to the matching label", {
   built <- ggplot2::ggplot_build(view_palette(c("#FF0000", "#FFFFFF"), view_contrast = TRUE))
   # Layer 2 is the black text, layer 3 the white text
-  expect_equal(built$data[[2]]$label,
-               c("#FF0000\nvs black\n5.2:1", "#FFFFFF\nvs black\n21.0:1"))
-  expect_equal(built$data[[3]]$label,
-               c("#FF0000\nvs white\n3.9:1", "#FFFFFF\nvs white\n1.0:1"))
+  expect_equal(
+    built$data[[2]]$label,
+    c("#FF0000\nvs black\n5.2:1", "#FFFFFF\nvs black\n21.0:1")
+  )
+  expect_equal(
+    built$data[[3]]$label,
+    c("#FF0000\nvs white\n3.9:1", "#FFFFFF\nvs white\n1.0:1")
+  )
 })
 
 test_that("view_contrast works with named palettes", {
@@ -122,6 +126,7 @@ test_that("palettes with contrast ratios render as expected", {
   vdiffr::expect_doppelganger(
     "generated palette with contrast",
     view_palette(generate_palette("steelblue", "go_both_ways", n_colours = 7),
-                 view_contrast = TRUE)
+      view_contrast = TRUE
+    )
   )
 })

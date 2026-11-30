@@ -56,13 +56,19 @@ ways from the starting colour. The function also allows users to create
 a palette that goes from one colour to another, by providing a \code{blend_colour}.
 }
 \examples{
-generate_palette("red", modification = "go_lighter",
-n_colours = 5, view_palette = TRUE, view_labels = TRUE)
+generate_palette("red",
+  modification = "go_lighter",
+  n_colours = 5, view_palette = TRUE, view_labels = TRUE
+)
 
-generate_palette(c(15, 75, 99), modification = "go_both_ways",
-n_colours = 12, view_palette = TRUE, view_labels = FALSE)
+generate_palette(c(15, 75, 99),
+  modification = "go_both_ways",
+  n_colours = 12, view_palette = TRUE, view_labels = FALSE
+)
 
-generate_palette("red", blend_colour = "blue",
-n_colours = 6, view_palette = TRUE)
+generate_palette("red",
+  blend_colour = "blue",
+  n_colours = 6, view_palette = TRUE
+)
 
 }

@@ -1,5 +1,3 @@
-
-
 #' Generate a monochrome palette
 #'
 #' This function allows users generate a monochrome colour palette
@@ -34,56 +32,61 @@
 #' @return A vector of hex colour codes making up the generated palette
 #' @export
 #'
-#' @examples generate_palette("red", modification = "go_lighter",
-#' n_colours = 5, view_palette = TRUE, view_labels = TRUE)
+#' @examples generate_palette("red",
+#'   modification = "go_lighter",
+#'   n_colours = 5, view_palette = TRUE, view_labels = TRUE
+#' )
 #'
-#' generate_palette(c(15, 75, 99), modification = "go_both_ways",
-#' n_colours = 12, view_palette = TRUE, view_labels = FALSE)
+#' generate_palette(c(15, 75, 99),
+#'   modification = "go_both_ways",
+#'   n_colours = 12, view_palette = TRUE, view_labels = FALSE
+#' )
 #'
-#' generate_palette("red", blend_colour = "blue",
-#' n_colours = 6, view_palette = TRUE)
+#' generate_palette("red",
+#'   blend_colour = "blue",
+#'   n_colours = 6, view_palette = TRUE
+#' )
 #'
 generate_palette <- function(colour, modification, n_colours = 3,
                              blend_colour = NULL,
                              view_palette = FALSE, view_labels = TRUE,
                              view_contrast = TRUE, ...) {
-
   # Allows for US spelling input
   check_dots <- list(...)
 
-  if(missing(colour) & "color" %in% names(check_dots)) {
+  if (missing(colour) & "color" %in% names(check_dots)) {
     colour <- check_dots$color
   }
 
-  if(missing(n_colours) & "n_colors" %in% names(check_dots)) {
+  if (missing(n_colours) & "n_colors" %in% names(check_dots)) {
     n_colours <- check_dots$n_colors
   }
 
-  if("blend_color" %in% names(check_dots)) {
-   blend_colour <- check_dots$blend_color
+  if ("blend_color" %in% names(check_dots)) {
+    blend_colour <- check_dots$blend_color
   }
 
   col_rgb <- colour_to_rgb(colour, "colour")
-  if(!is.null(blend_colour)){
+  if (!is.null(blend_colour)) {
     bg_col <- colour_to_rgb(blend_colour, "blend_colour")
     message("
 Because you supplied a blend_colour, the modification variable is set to \"blend\".
 To use other modification options (\"go_darker\", \"go_lighter\" or \"go_both_ways\"),
 leave blend_colour as NULL.")
     modification <- "blend"
-  } else if(modification == "go_darker") {
+  } else if (modification == "go_darker") {
     bg_col <- "black"
-  } else if(modification == "go_lighter") {
+  } else if (modification == "go_lighter") {
     bg_col <- "white"
   }
 
-  if(!modification %in% c("go_darker", "go_lighter", "go_both_ways", "blend")) {
+  if (!modification %in% c("go_darker", "go_lighter", "go_both_ways", "blend")) {
     stop("modification must be one of the following: \"go_darker\", \"go_lighter\", \"go_both_ways\", or \"blend\"")
   }
 
   generated_palette <- c()
 
-  if(modification == "go_both_ways"){
+  if (modification == "go_both_ways") {
     # Take every other alpha value from an evenly spaced sequence. With an odd
     # n_colours, this keeps alpha = 1 (the starting colour), which sits in the
     # middle of the palette. With an even n_colours, the starting colour is
@@ -93,7 +96,7 @@ leave blend_colour as NULL.")
     all_alphas <- seq(from = 1, to = 0.2, length.out = n_colours)
     side_alphas <- all_alphas[seq(from = 2 - n_colours %% 2, to = n_colours, by = 2)]
     lighter_alphas <- rev(side_alphas)
-    darker_alphas <- if(n_colours %% 2 == 1) side_alphas[-1] else side_alphas
+    darker_alphas <- if (n_colours %% 2 == 1) side_alphas[-1] else side_alphas
 
     for (alpha_value in lighter_alphas) {
       generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), "white"))
@@ -101,7 +104,6 @@ leave blend_colour as NULL.")
     for (alpha_value in darker_alphas) {
       generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), "black"))
     }
-
   } else {
     alpha_values <- seq(from = 1, to = 0.2, length.out = n_colours)
     for (alpha_value in alpha_values) {
@@ -110,21 +112,23 @@ leave blend_colour as NULL.")
   }
 
   warn_if_no_room(col_rgb, modification, n_colours,
-                  blend_rgb = if(modification == "blend") bg_col else NULL)
+    blend_rgb = if (modification == "blend") bg_col else NULL
+  )
 
-  if(view_palette == TRUE) {
-    print(view_palette(generated_palette, view_labels = view_labels,
-                       view_contrast = view_contrast))
+  if (view_palette == TRUE) {
+    print(view_palette(generated_palette,
+      view_labels = view_labels,
+      view_contrast = view_contrast
+    ))
   }
 
   return(generated_palette)
-
 }
 
 # Warn when the palette can't go in the requested direction, e.g. lighter than
 # white or darker than black, so some or all of its colours are identical
 warn_if_no_room <- function(col_rgb, modification, n_colours, blend_rgb = NULL) {
-  if(n_colours < 2) {
+  if (n_colours < 2) {
     return(invisible())
   }
 
@@ -132,31 +136,36 @@ warn_if_no_room <- function(col_rgb, modification, n_colours, blend_rgb = NULL) 
   is_black <- all(col_rgb == 0)
   col_hex <- rgb_to_hex(col_rgb)
 
-  if(modification == "go_lighter" & is_white) {
+  if (modification == "go_lighter" & is_white) {
     warning("
 There are no colours lighter than white, so all the colours in your palette are \"#FFFFFF\".
 To create a palette from white, try modification = \"go_darker\" or supply a blend_colour.",
-            call. = FALSE)
-  } else if(modification == "go_darker" & is_black) {
+      call. = FALSE
+    )
+  } else if (modification == "go_darker" & is_black) {
     warning("
 There are no colours darker than black, so all the colours in your palette are \"#000000\".
 To create a palette from black, try modification = \"go_lighter\" or supply a blend_colour.",
-            call. = FALSE)
-  } else if(modification == "go_both_ways" & is_white) {
+      call. = FALSE
+    )
+  } else if (modification == "go_both_ways" & is_white) {
     warning("
 There are no colours lighter than white, so the lighter half of your palette is all \"#FFFFFF\".
 To create a palette from white, try modification = \"go_darker\".",
-            call. = FALSE)
-  } else if(modification == "go_both_ways" & is_black) {
+      call. = FALSE
+    )
+  } else if (modification == "go_both_ways" & is_black) {
     warning("
 There are no colours darker than black, so the darker half of your palette is all \"#000000\".
 To create a palette from black, try modification = \"go_lighter\".",
-            call. = FALSE)
-  } else if(modification == "blend" && all(col_rgb == blend_rgb)) {
+      call. = FALSE
+    )
+  } else if (modification == "blend" && all(col_rgb == blend_rgb)) {
     warning(paste0("
 colour and blend_colour are the same, so all the colours in your palette are \"", col_hex, "\".
 To create a palette that goes from one colour to another, choose a different blend_colour."),
-            call. = FALSE)
+      call. = FALSE
+    )
   }
 
   invisible()

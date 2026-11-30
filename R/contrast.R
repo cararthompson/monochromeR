@@ -26,18 +26,18 @@
 #' @examples contrast_ratio("#767676")
 #'
 #' contrast_ratio(c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41"),
-#'                against = "black")
+#'   against = "black"
+#' )
 #'
 #' contrast_ratio(generate_palette("steelblue", "go_both_ways", n_colours = 5))
 #'
 #' contrast_ratio(c(15, 75, 99), against = c(255, 255, 255))
 #'
 contrast_ratio <- function(colour, against = "white", ...) {
-
   # Allows for US spelling input
   check_dots <- list(...)
 
-  if(missing(colour) & "color" %in% names(check_dots)) {
+  if (missing(colour) & "color" %in% names(check_dots)) {
     colour <- check_dots$color
   }
 
@@ -47,7 +47,7 @@ contrast_ratio <- function(colour, against = "white", ...) {
   ratio <- (pmax(colour_luminance, against_luminance) + 0.05) /
     (pmin(colour_luminance, against_luminance) + 0.05)
 
-  if(is.character(colour)) {
+  if (is.character(colour)) {
     names(ratio) <- names(colour)
   }
 
@@ -59,11 +59,12 @@ contrast_ratio <- function(colour, against = "white", ...) {
 # Validate a vector of colour names / hex codes (or a single rgb vector) with
 # the package's usual error messages, and return unnamed hex codes
 colours_to_hex <- function(colour, colour_variable_name) {
-  if(is.character(colour)) {
+  if (is.character(colour)) {
     vapply(colour,
-           function(single_colour) rgb_to_hex(colour_to_rgb(single_colour, colour_variable_name)),
-           character(1),
-           USE.NAMES = FALSE)
+      function(single_colour) rgb_to_hex(colour_to_rgb(single_colour, colour_variable_name)),
+      character(1),
+      USE.NAMES = FALSE
+    )
   } else {
     rgb_to_hex(colour_to_rgb(colour, colour_variable_name))
   }

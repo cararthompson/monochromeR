@@ -1,0 +1,3 @@
+linters: linters_with_defaults()
+exclusions: list("tests/testthat/_snaps", "inst/logo.R")
+encoding: "UTF-8"

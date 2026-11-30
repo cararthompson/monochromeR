@@ -1,4 +1,3 @@
-
 #' Checks colour variables are either RGB values, hex colour codes or a recognised colour name
 #' and converts to rgb (helper funct)
 #'
@@ -13,7 +12,9 @@
 #' @export
 #'
 #' @examples check_colour_return_rgb("White", "test_colour")
-#' \dontrun{check_colour_return_rgb("foo", "test_colour")}
+#' \dontrun{
+#' check_colour_return_rgb("foo", "test_colour")
+#' }
 #'
 check_colour_return_rgb <- function(colour, colour_variable_name) {
   lifecycle::deprecate_soft(
@@ -30,18 +31,18 @@ check_colour_return_rgb <- function(colour, colour_variable_name) {
 # Internal version of check_colour_return_rgb(), used throughout the package so
 # that internal calls don't trigger the deprecation warning above.
 colour_to_rgb <- function(colour, colour_variable_name) {
-  if(is.character(colour) & length(colour) == 1) {
+  if (is.character(colour) & length(colour) == 1) {
     # Catch any col2rgb() error, whatever language/spelling R reports it in
     col_rgb <- tryCatch(grDevices::col2rgb(colour), error = function(e) NULL)
-    if(is.null(col_rgb)) {
+    if (is.null(col_rgb)) {
       stop(paste0("
 \nThe string you provided for ", colour_variable_name, " is neither a hex colour code (e.g. \"#ffffff\")
 nor a recognised colour name (e.g. \"white\")."))
     }
-  } else if(is.vector(colour) &
-            is.numeric(colour) &
-            length(colour) == 3) {
-    if(any(is.na(colour)) || any(colour < 0 | colour > 255)) {
+  } else if (is.vector(colour) &
+    is.numeric(colour) &
+    length(colour) == 3) {
+    if (any(is.na(colour)) || any(colour < 0 | colour > 255)) {
       stop(paste0("
 \nThe values you provided for ", colour_variable_name, " (", paste(colour, collapse = ", "), ")
 are not all between 0 and 255. RGB values must be between 0 and 255 (e.g. c(15, 75, 99))."))
@@ -53,9 +54,11 @@ are not all between 0 and 255. RGB values must be between 0 and 255 (e.g. c(15, 
 a hex colour code (e.g. \"#ffffff\") or vector of length 3 (red value,
 green value, blue value), with all values between 0 and 255."))
   }
-  c(r = as.numeric(col_rgb[1]),
+  c(
+    r = as.numeric(col_rgb[1]),
     g = as.numeric(col_rgb[2]),
-    b = as.numeric(col_rgb[3]))
+    b = as.numeric(col_rgb[3])
+  )
 }
 
 
@@ -79,21 +82,20 @@ green value, blue value), with all values between 0 and 255."))
 #'
 #' rgba_to_rgb(c(52, 46, 39, 0.8), "#032cfc")
 #'
-rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...){
-
+rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
   # Allows for US spelling input
   check_dots <- list(...)
 
-  if(missing(colour_rgba) & "color_rgba" %in% names(check_dots)) {
+  if (missing(colour_rgba) & "color_rgba" %in% names(check_dots)) {
     colour_rgba <- check_dots$color_rgba
   }
 
-  if("background_color" %in% names(check_dots)) {
+  if ("background_color" %in% names(check_dots)) {
     background_colour <- check_dots$background_color
   }
 
   # get alpha
-  if(length(colour_rgba) != 4) {
+  if (length(colour_rgba) != 4) {
     stop("
 colour_rgba must be vector of length 4: c(red value, green value, blue value, alpha).
 All colour values must be between 0 and 255.
@@ -105,13 +107,15 @@ Alpha must be between 0 and 1.")
   bg_col_rgb <- colour_to_rgb(background_colour, "background_colour")
 
   # get new colour
-  new_col <- matrix(c(
-    (1 - alpha) * bg_col_rgb[1] + alpha * colour_rgba[1],
-    (1 - alpha) * bg_col_rgb[2] + alpha * colour_rgba[2],
-    (1 - alpha) * bg_col_rgb[3] + alpha * colour_rgba[3]),
+  new_col <- matrix(
+    c(
+      (1 - alpha) * bg_col_rgb[1] + alpha * colour_rgba[1],
+      (1 - alpha) * bg_col_rgb[2] + alpha * colour_rgba[2],
+      (1 - alpha) * bg_col_rgb[3] + alpha * colour_rgba[3]
+    ),
     nrow = 3,
     ncol = 1,
-    dimnames = list(c("red","green","blue"))
+    dimnames = list(c("red", "green", "blue"))
   )
   return(new_col)
 }
@@ -127,7 +131,7 @@ Alpha must be between 0 and 1.")
 #' @examples temp_rgb_matrix <- rgba_to_rgb(c(52, 46, 39, 0.8))
 #' rgb_to_hex(temp_rgb_matrix)
 #'
-rgb_to_hex <- function(x){
+rgb_to_hex <- function(x) {
   grDevices::rgb(x[1], x[2], x[3], maxColorValue = 255)
 }
 
@@ -143,16 +147,15 @@ rgb_to_hex <- function(x){
 #' hex_to_rgb("#fafafa")
 #' hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f"))
 #'
-hex_to_rgb <- function(x){
-
+hex_to_rgb <- function(x) {
   rgb_matrix <- grDevices::col2rgb(x, alpha = FALSE)
 
-  rgb_strings <- paste0("r = ", rgb_matrix["red", ],
-                        ", g = ", rgb_matrix["green", ],
-                        ", b = ", rgb_matrix["blue", ])
+  rgb_strings <- paste0(
+    "r = ", rgb_matrix["red", ],
+    ", g = ", rgb_matrix["green", ],
+    ", b = ", rgb_matrix["blue", ]
+  )
   names(rgb_strings) <- names(x)
 
   rgb_strings
 }
-
-

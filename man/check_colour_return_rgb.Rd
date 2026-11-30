@@ -25,6 +25,8 @@ and converts to rgb (helper funct)
 }
 \examples{
 check_colour_return_rgb("White", "test_colour")
-\dontrun{check_colour_return_rgb("foo", "test_colour")}
+\dontrun{
+check_colour_return_rgb("foo", "test_colour")
+}
 
 }

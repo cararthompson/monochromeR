@@ -36,7 +36,7 @@ test_that("RStudio's device supports Karla only with the AGG backend", {
 test_that("current_device_name() uses the open device, or the default device", {
   with_null_device(expect_equal(current_device_name(), "pdf"))
 
-  if(names(grDevices::dev.cur()) == "null device") {
+  if (names(grDevices::dev.cur()) == "null device") {
     withr::local_options(device = "agg_png")
     expect_equal(current_device_name(), "agg_png")
     withr::local_options(device = function(...) NULL)

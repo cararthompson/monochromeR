@@ -226,18 +226,30 @@ test_that("view_palette = TRUE draws the palette", {
   skip_if_not_installed("vdiffr")
   vdiffr::expect_doppelganger(
     "generate_palette view labels",
-    function() generate_palette("red", "go_lighter", n_colours = 5, view_palette = TRUE,
-                                view_contrast = FALSE)
+    function() {
+      generate_palette("red", "go_lighter",
+        n_colours = 5, view_palette = TRUE,
+        view_contrast = FALSE
+      )
+    }
   )
   vdiffr::expect_doppelganger(
     "generate_palette view no labels",
-    function() generate_palette(c(15, 75, 99), "go_both_ways", n_colours = 12,
-                                view_palette = TRUE, view_labels = FALSE)
+    function() {
+      generate_palette(c(15, 75, 99), "go_both_ways",
+        n_colours = 12,
+        view_palette = TRUE, view_labels = FALSE
+      )
+    }
   )
   vdiffr::expect_doppelganger(
     "generate_palette view contrast",
-    function() generate_palette("red", "go_lighter", n_colours = 5,
-                                view_palette = TRUE, view_contrast = TRUE)
+    function() {
+      generate_palette("red", "go_lighter",
+        n_colours = 5,
+        view_palette = TRUE, view_contrast = TRUE
+      )
+    }
   )
 })
 
@@ -264,10 +276,14 @@ test_that("going darker from black warns", {
 })
 
 test_that("going both ways from white or black warns about the half that's stuck", {
-  expect_warning(generate_palette("white", "go_both_ways", n_colours = 5),
-                 "lighter half of your palette is all \"#FFFFFF\"")
-  expect_warning(generate_palette("black", "go_both_ways", n_colours = 4),
-                 "darker half of your palette is all \"#000000\"")
+  expect_warning(
+    generate_palette("white", "go_both_ways", n_colours = 5),
+    "lighter half of your palette is all \"#FFFFFF\""
+  )
+  expect_warning(
+    generate_palette("black", "go_both_ways", n_colours = 4),
+    "darker half of your palette is all \"#000000\""
+  )
 })
 
 test_that("blending a colour with itself warns", {

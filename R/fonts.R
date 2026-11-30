@@ -32,24 +32,24 @@ register_karla <- function() {
 # otherwise "" (the device default)
 palette_font <- function() {
   user_font <- getOption("monochromeR.font")
-  if(!is.null(user_font)) {
+  if (!is.null(user_font)) {
     return(user_font)
   }
-  if(device_supports_registered_fonts(current_device_name())) "Karla" else ""
+  if (device_supports_registered_fonts(current_device_name())) "Karla" else ""
 }
 
 # Name of the open device, or of the device that will open when a plot is drawn
 current_device_name <- function() {
   device <- names(grDevices::dev.cur())
-  if(device == "null device") {
+  if (device == "null device") {
     default_device <- getOption("device")
-    device <- if(is.character(default_device)) default_device else ""
+    device <- if (is.character(default_device)) default_device else ""
   }
   device
 }
 
 device_supports_registered_fonts <- function(device) {
-  if(identical(device, "RStudioGD")) {
+  if (identical(device, "RStudioGD")) {
     return(identical(getOption("RStudioGD.backend"), "ragg"))
   }
   grepl("^agg_|svg", device, ignore.case = TRUE)

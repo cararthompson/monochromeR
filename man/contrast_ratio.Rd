@@ -38,7 +38,8 @@ before comparing with these thresholds, round down.
 contrast_ratio("#767676")
 
 contrast_ratio(c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41"),
-               against = "black")
+  against = "black"
+)
 
 contrast_ratio(generate_palette("steelblue", "go_both_ways", n_colours = 5))
 

@@ -41,8 +41,10 @@ test_that("colour and against accept names, hex codes and rgb vectors", {
   expected <- contrast_ratio("#0F4B63", "#000000")
   expect_equal(contrast_ratio(c(15, 75, 99), "black"), expected)
   expect_equal(contrast_ratio("#0f4b63", c(0, 0, 0)), expected)
-  expect_equal(contrast_ratio(c("black", "#FFFFFF", "red"), "white"),
-               c(21, 1, 1.05 / 0.2626))
+  expect_equal(
+    contrast_ratio(c("black", "#FFFFFF", "red"), "white"),
+    c(21, 1, 1.05 / 0.2626)
+  )
 })
 
 test_that("names are kept, and unnamed input gives unnamed output", {

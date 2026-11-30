@@ -1,6 +1,8 @@
 expected_rgb <- function(r, g, b) {
-  matrix(c(r, g, b), nrow = 3, ncol = 1,
-         dimnames = list(c("red", "green", "blue"), NULL))
+  matrix(c(r, g, b),
+    nrow = 3, ncol = 1,
+    dimnames = list(c("red", "green", "blue"), NULL)
+  )
 }
 
 test_that("rgba is blended with white by default", {
@@ -32,8 +34,10 @@ test_that("US spelling arguments are accepted", {
 
 test_that("background_color overrides background_colour", {
   expect_equal(
-    rgba_to_rgb(c(52, 46, 39, 0.8), background_colour = "white",
-                background_color = "blue"),
+    rgba_to_rgb(c(52, 46, 39, 0.8),
+      background_colour = "white",
+      background_color = "blue"
+    ),
     rgba_to_rgb(c(52, 46, 39, 0.8), "blue")
   )
 })
