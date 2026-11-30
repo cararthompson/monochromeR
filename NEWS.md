@@ -2,10 +2,12 @@
 
 ## Breaking changes
 
-* `check_colour_return_rgb()` now always returns a named numeric vector,
-  `c(r = , g = , b = )`. Previously, colour names and hex codes returned a
-  one-column matrix. A deprecation warning is shown when it is called directly;
-  use `as.matrix()` on the result if you need the old format.
+* `check_colour_return_rgb()` is deprecated and will be removed in a future
+  version. It was designed for use inside the package; use
+  `grDevices::col2rgb()` to get a colour's red, green and blue values instead.
+  It also now always returns a named numeric vector, `c(r = , g = , b = )`.
+  Previously, colour names and hex codes returned a one-column matrix; use
+  `as.matrix()` on the result if you need the old format.
 
 * `generate_palette(modification = "go_both_ways")` with an even `n_colours`
   now splits the starting colour, giving `n_colours / 2` colours either side of

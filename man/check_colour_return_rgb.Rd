@@ -2,31 +2,35 @@
 % Please edit documentation in R/checks.R
 \name{check_colour_return_rgb}
 \alias{check_colour_return_rgb}
-\title{Checks colour variables are either RGB values, hex colour codes or a recognised colour name
-and converts to rgb (helper funct)}
+\title{Check a colour and convert it to RGB values}
 \usage{
 check_colour_return_rgb(colour, colour_variable_name)
 }
 \arguments{
-\item{colour}{The colour string / rgb vector to check}
+\item{colour}{A recognised colour name (e.g. "white"), a hex colour code
+(e.g. "#ffffff") or a vector of length 3 (red value, green value, blue
+value), with all values between 0 and 255.}
 
-\item{colour_variable_name}{The name of the variable, for readability of error messages}
+\item{colour_variable_name}{The name of the variable, for readability of
+error messages.}
 }
 \value{
-A named numeric vector, \code{c(r = , g = , b = )}. An error message if the
-colour value can't be interpreted.
+A named numeric vector, \code{c(r = , g = , b = )}. An error if the
+colour can't be interpreted.
 
 Before monochromeR 0.3.0, colour names and hex codes returned a one-column
 matrix. If you need that format, use \code{as.matrix()} on the result.
 }
 \description{
-Checks colour variables are either RGB values, hex colour codes or a recognised colour name
-and converts to rgb (helper funct)
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+\code{check_colour_return_rgb()} is deprecated as of monochromeR 0.3.0 and will
+be removed in a future version. It was designed for use inside the package.
+To get the red, green and blue values of a colour, use
+\code{\link[grDevices:col2rgb]{grDevices::col2rgb()}} instead.
 }
 \examples{
-check_colour_return_rgb("White", "test_colour")
-\dontrun{
-check_colour_return_rgb("foo", "test_colour")
+# Instead of check_colour_return_rgb("white", "my_colour"):
+grDevices::col2rgb("white")
 }
-
-}
+\keyword{internal}

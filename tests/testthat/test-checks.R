@@ -1,11 +1,16 @@
-# Exported (deprecated return type) -------------------------------------------
+# Exported (deprecated) -------------------------------------------------------
 
-test_that("check_colour_return_rgb() signals the change of return type", {
+test_that("check_colour_return_rgb() is deprecated", {
   lifecycle::expect_deprecated(check_colour_return_rgb("white", "test_colour"))
   lifecycle::expect_deprecated(check_colour_return_rgb(
     c(15, 75, 99),
     "test_colour"
   ))
+})
+
+test_that("the deprecation warning suggests grDevices::col2rgb()", {
+  withr::local_options(lifecycle_verbosity = "warning")
+  expect_snapshot(out <- check_colour_return_rgb("white", "test_colour"))
 })
 
 test_that("check_colour_return_rgb() returns a named rgb vector", {

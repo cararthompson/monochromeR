@@ -1,28 +1,38 @@
-#' Checks colour variables are either RGB values, hex colour codes or a recognised colour name
-#' and converts to rgb (helper funct)
+#' Check a colour and convert it to RGB values
 #'
-#' @param colour The colour string / rgb vector to check
-#' @param colour_variable_name The name of the variable, for readability of error messages
+#' @description
+#' `r lifecycle::badge("deprecated")`
 #'
-#' @return A named numeric vector, `c(r = , g = , b = )`. An error message if the
-#' colour value can't be interpreted.
+#' `check_colour_return_rgb()` is deprecated as of monochromeR 0.3.0 and will
+#' be removed in a future version. It was designed for use inside the package.
+#' To get the red, green and blue values of a colour, use
+#' [grDevices::col2rgb()] instead.
+#'
+#' @param colour A recognised colour name (e.g. "white"), a hex colour code
+#' (e.g. "#ffffff") or a vector of length 3 (red value, green value, blue
+#' value), with all values between 0 and 255.
+#' @param colour_variable_name The name of the variable, for readability of
+#' error messages.
+#'
+#' @return A named numeric vector, `c(r = , g = , b = )`. An error if the
+#' colour can't be interpreted.
 #'
 #' Before monochromeR 0.3.0, colour names and hex codes returned a one-column
 #' matrix. If you need that format, use `as.matrix()` on the result.
+#' @keywords internal
 #' @export
 #'
-#' @examples check_colour_return_rgb("White", "test_colour")
-#' \dontrun{
-#' check_colour_return_rgb("foo", "test_colour")
-#' }
-#'
+#' @examples
+#' # Instead of check_colour_return_rgb("white", "my_colour"):
+#' grDevices::col2rgb("white")
 check_colour_return_rgb <- function(colour, colour_variable_name) {
-  lifecycle::deprecate_soft(
+  lifecycle::deprecate_warn(
     when = "0.3.0",
-    what = I("Returning a matrix from `check_colour_return_rgb()`"),
+    what = "check_colour_return_rgb()",
+    with = I("`grDevices::col2rgb()`"),
     details = paste(
-      "It now returns a named vector, `c(r = , g = , b = )`.",
-      "Use `as.matrix()` on the result if you need a one-column matrix."
+      "It also now returns a named vector, `c(r = , g = , b = )`, rather",
+      "than a matrix."
     )
   )
   colour_to_rgb(colour, colour_variable_name)
