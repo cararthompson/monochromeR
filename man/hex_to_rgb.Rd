@@ -7,10 +7,11 @@
 hex_to_rgb(x)
 }
 \arguments{
-\item{x}{A hex colour code}
+\item{x}{A hex colour code or recognised colour name, or a vector of them}
 }
 \value{
-A corresponding matrix of red, blue and green values
+A character vector the same length as \code{x}, with one
+"r = , g = , b = " string per colour. Names of \code{x} are kept.
 }
 \description{
 Converts Hex codes values to RGB vectors
@@ -18,5 +19,6 @@ Converts Hex codes values to RGB vectors
 \examples{
 hex_to_rgb("purple")
 hex_to_rgb("#fafafa")
+hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f"))
 
 }

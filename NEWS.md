@@ -1,0 +1,53 @@
+# monochromeR (development version)
+
+## Breaking changes
+
+* `check_colour_return_rgb()` now always returns a named numeric vector,
+  `c(r = , g = , b = )`. Previously, colour names and hex codes returned a
+  one-column matrix. A deprecation warning is shown when it is called directly;
+  use `as.matrix()` on the result if you need the old format.
+
+* `generate_palette(modification = "go_both_ways")` with an even `n_colours`
+  now splits the starting colour, giving `n_colours / 2` colours either side of
+  it. Odd `n_colours` give the same palettes as before. Palettes never contain
+  `NA`s, even for very light or dark starting colours.
+
+## New features
+
+* New `contrast_ratio()` calculates the WCAG 2 contrast ratio between each
+  colour in a palette and a comparison colour (white by default), e.g.
+  `contrast_ratio(generate_palette("steelblue", "go_darker", 5), against = "black")`.
+
+* `view_palette()` and `generate_palette()` gain `view_contrast`. When `TRUE`,
+  each label shows the colour's WCAG contrast ratio with its text colour,
+  labelled "vs black" (black text, above) and "vs white" (white text, below).
+  A "Contrast check" title explains what to aim for: over 7:1 for text, over
+  3:1 for shapes (otherwise, consider adding an outline).
+
+* Palettes are now displayed in Karla, which is bundled with the package
+  (SIL Open Font License 1.1), on graphics devices that support it (ragg,
+  including RStudio's AGG backend, and svglite). Other devices, such as `pdf()`,
+  use their default font. Set `options(monochromeR.font = )` to choose. Ratios are rounded down so accessibility
+  thresholds are never overstated.
+
+## Changes to defaults
+
+* `generate_palette()` now gives 3 colours by default (`n_colours = 3`).
+
+* `view_palette()` and `generate_palette()` now show contrast ratios by default
+  (`view_contrast = TRUE`). Use `view_contrast = FALSE` for the previous labels.
+
+## Improvements
+
+* `generate_palette()` warns when the palette can't go in the requested
+  direction, e.g. going lighter from white, darker from black, or blending a
+  colour with itself, as the palette's colours would be identical.
+
+* `hex_to_rgb()` now accepts a vector of colours and keeps their names.
+
+* Out-of-range (including negative) RGB values now give a helpful error.
+
+* The error for unrecognised colour names is now shown whatever the language
+  R is running in.
+
+* Added a test suite, including visual tests of `view_palette()` with vdiffr.

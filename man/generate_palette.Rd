@@ -7,10 +7,11 @@
 generate_palette(
   colour,
   modification,
-  n_colours,
+  n_colours = 3,
   blend_colour = NULL,
   view_palette = FALSE,
   view_labels = TRUE,
+  view_contrast = TRUE,
   ...
 )
 }
@@ -20,9 +21,14 @@ a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value
 with all values between 0 and 255.}
 
 \item{modification}{One of the following: "go_darker", "go_lighter", "go_both_ways", or "blend".
-If a \code{blend_colour} is supplied, \code{modification} is automatically set to "blend".}
+If a \code{blend_colour} is supplied, \code{modification} is automatically set to "blend".
+With "go_both_ways", an odd \code{n_colours} puts the starting colour in the middle of the
+palette; an even \code{n_colours} splits it, giving \code{n_colours / 2} lighter and
+\code{n_colours / 2} darker colours either side of it.}
 
-\item{n_colours}{Number of colours (levels) required in the palette}
+\item{n_colours}{Number of colours (levels) required in the palette. Defaults to 3.
+A warning is given if the palette can't go in the requested direction (e.g.
+going lighter from white, or darker from black), as its colours would be identical.}
 
 \item{blend_colour}{Optional. Can be either be a recognised colour name (e.g. "white"),
 a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value, e.g. c(15, 75, 99)),
@@ -32,6 +38,10 @@ with all values between 0 and 255.}
 
 \item{view_labels}{Logical. If view_palette is set to TRUE, view_labels = FALSE determines whether or
 not the hex colour codes are shown on the palette displayed in the plot window.}
+
+\item{view_contrast}{Logical. If \code{view_palette} and \code{view_labels} are TRUE,
+\code{view_contrast = TRUE} (the default) adds each colour's contrast ratio with black
+and white text to the labels. See \code{\link[=view_palette]{view_palette()}}.}
 
 \item{...}{Allows for US spelling of color/colour.}
 }

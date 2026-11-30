@@ -13,7 +13,11 @@ check_colour_return_rgb(colour, colour_variable_name)
 \item{colour_variable_name}{The name of the variable, for readability of error messages}
 }
 \value{
-An error message if the colour value can't be interpreted
+A named numeric vector, \code{c(r = , g = , b = )}. An error message if the
+colour value can't be interpreted.
+
+Before monochromeR 0.3.0, colour names and hex codes returned a one-column
+matrix. If you need that format, use \code{as.matrix()} on the result.
 }
 \description{
 Checks colour variables are either RGB values, hex colour codes or a recognised colour name

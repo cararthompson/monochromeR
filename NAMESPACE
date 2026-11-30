@@ -2,6 +2,7 @@
 
 export("%>%")
 export(check_colour_return_rgb)
+export(contrast_ratio)
 export(generate_palette)
 export(hex_to_rgb)
 export(rgb_to_hex)
