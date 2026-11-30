@@ -45,13 +45,13 @@ test_that("background_color overrides background_colour", {
 })
 
 test_that("colour_rgba must have length 4", {
-  expect_error(rgba_to_rgb(c(52, 46, 39)), "colour_rgba must be vector of length 4")
-  expect_error(rgba_to_rgb(c(52, 46, 39, 0.5, 1)), "colour_rgba must be vector of length 4")
+  expect_error(rgba_to_rgb(c(52, 46, 39)), class = "monochromeR_error_rgba_length")
+  expect_error(rgba_to_rgb(c(52, 46, 39, 0.5, 1)), class = "monochromeR_error_rgba_length")
 })
 
 test_that("invalid background colours error", {
-  expect_error(rgba_to_rgb(c(52, 46, 39, 0.8), "foo"), invalid_colour_name_msg)
-  expect_error(rgba_to_rgb(c(52, 46, 39, 0.8), c(1, 2)), "background_colour must either be")
+  expect_error(rgba_to_rgb(c(52, 46, 39, 0.8), "foo"), class = "monochromeR_error_colour_name")
+  expect_error(rgba_to_rgb(c(52, 46, 39, 0.8), c(1, 2)), class = "monochromeR_error_colour_type")
 })
 
 # rgba_to_hex ------------------------------------------------------------
@@ -80,8 +80,8 @@ test_that("US spelling arguments are accepted", {
 })
 
 test_that("errors from rgba_to_rgb are propagated", {
-  expect_error(rgba_to_hex(c(52, 46, 39)), "colour_rgba must be vector of length 4")
-  expect_error(rgba_to_hex(c(52, 46, 39, 0.8), "foo"), invalid_colour_name_msg)
+  expect_error(rgba_to_hex(c(52, 46, 39)), class = "monochromeR_error_rgba_length")
+  expect_error(rgba_to_hex(c(52, 46, 39, 0.8), "foo"), class = "monochromeR_error_colour_name")
 })
 
 # rgb_to_hex ------------------------------------------------------------

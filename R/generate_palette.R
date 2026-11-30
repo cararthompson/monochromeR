@@ -69,10 +69,19 @@ generate_palette <- function(colour, modification, n_colours = 3,
   col_rgb <- colour_to_rgb(colour, "colour")
   if (!is.null(blend_colour)) {
     bg_col <- colour_to_rgb(blend_colour, "blend_colour")
-    message("
-Because you supplied a blend_colour, the modification variable is set to \"blend\".
-To use other modification options (\"go_darker\", \"go_lighter\" or \"go_both_ways\"),
-leave blend_colour as NULL.")
+    mr_inform(
+      c(
+        paste(
+          "Because you supplied a {.arg blend_colour}, the",
+          "{.arg modification} variable is set to \"blend\"."
+        ),
+        "i" = paste(
+          "To use other modification options (\"go_darker\", \"go_lighter\"",
+          "or \"go_both_ways\"), leave {.arg blend_colour} as {.code NULL}."
+        )
+      ),
+      class = "blend"
+    )
     modification <- "blend"
   } else if (modification == "go_darker") {
     bg_col <- "black"
@@ -80,8 +89,18 @@ leave blend_colour as NULL.")
     bg_col <- "white"
   }
 
-  if (!modification %in% c("go_darker", "go_lighter", "go_both_ways", "blend")) {
-    stop("modification must be one of the following: \"go_darker\", \"go_lighter\", \"go_both_ways\", or \"blend\"")
+  modifications <- c("go_darker", "go_lighter", "go_both_ways", "blend")
+  if (!modification %in% modifications) {
+    mr_abort(
+      c(
+        paste(
+          "{.arg modification} must be one of the following: \"go_darker\",",
+          "\"go_lighter\", \"go_both_ways\", or \"blend\"."
+        ),
+        "x" = "You supplied {.val {modification}}."
+      ),
+      class = "modification"
+    )
   }
 
   generated_palette <- c()
@@ -136,36 +155,65 @@ warn_if_no_room <- function(col_rgb, modification, n_colours, blend_rgb = NULL) 
   is_black <- all(col_rgb == 0)
   col_hex <- rgb_to_hex(col_rgb)
 
-  if (modification == "go_lighter" & is_white) {
-    warning("
-There are no colours lighter than white, so all the colours in your palette are \"#FFFFFF\".
-To create a palette from white, try modification = \"go_darker\" or supply a blend_colour.",
-      call. = FALSE
+  no_room_msg <- if (modification == "go_lighter" && is_white) {
+    c(
+      paste(
+        "There are no colours lighter than white, so all the colours in your",
+        "palette are {.val {col_hex}}."
+      ),
+      "i" = paste(
+        "To create a palette from white, try",
+        "{.code modification = \"go_darker\"} or supply a {.arg blend_colour}."
+      )
     )
-  } else if (modification == "go_darker" & is_black) {
-    warning("
-There are no colours darker than black, so all the colours in your palette are \"#000000\".
-To create a palette from black, try modification = \"go_lighter\" or supply a blend_colour.",
-      call. = FALSE
+  } else if (modification == "go_darker" && is_black) {
+    c(
+      paste(
+        "There are no colours darker than black, so all the colours in your",
+        "palette are {.val {col_hex}}."
+      ),
+      "i" = paste(
+        "To create a palette from black, try",
+        "{.code modification = \"go_lighter\"} or supply a {.arg blend_colour}."
+      )
     )
-  } else if (modification == "go_both_ways" & is_white) {
-    warning("
-There are no colours lighter than white, so the lighter half of your palette is all \"#FFFFFF\".
-To create a palette from white, try modification = \"go_darker\".",
-      call. = FALSE
+  } else if (modification == "go_both_ways" && is_white) {
+    c(
+      paste(
+        "There are no colours lighter than white, so the lighter half of your",
+        "palette is all {.val {col_hex}}."
+      ),
+      "i" = paste(
+        "To create a palette from white, try",
+        "{.code modification = \"go_darker\"}."
+      )
     )
-  } else if (modification == "go_both_ways" & is_black) {
-    warning("
-There are no colours darker than black, so the darker half of your palette is all \"#000000\".
-To create a palette from black, try modification = \"go_lighter\".",
-      call. = FALSE
+  } else if (modification == "go_both_ways" && is_black) {
+    c(
+      paste(
+        "There are no colours darker than black, so the darker half of your",
+        "palette is all {.val {col_hex}}."
+      ),
+      "i" = paste(
+        "To create a palette from black, try",
+        "{.code modification = \"go_lighter\"}."
+      )
     )
   } else if (modification == "blend" && all(col_rgb == blend_rgb)) {
-    warning(paste0("
-colour and blend_colour are the same, so all the colours in your palette are \"", col_hex, "\".
-To create a palette that goes from one colour to another, choose a different blend_colour."),
-      call. = FALSE
+    c(
+      paste(
+        "{.arg colour} and {.arg blend_colour} are the same, so all the",
+        "colours in your palette are {.val {col_hex}}."
+      ),
+      "i" = paste(
+        "To create a palette that goes from one colour to another, choose a",
+        "different {.arg blend_colour}."
+      )
     )
+  }
+
+  if (!is.null(no_room_msg)) {
+    mr_warn(no_room_msg, class = "no_room")
   }
 
   invisible()

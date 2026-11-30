@@ -50,4 +50,10 @@
 * The error for unrecognised colour names is now shown whatever the language
   R is running in.
 
+* Errors, warnings and messages now use cli formatting and have classes, so
+  they can be caught by type, e.g. `monochromeR_error_colour_name` or
+  `monochromeR_warning_no_room`. Every condition also has a package-wide class
+  (`monochromeR_error`, `monochromeR_warning` or `monochromeR_message`).
+  Errors name the function you called, e.g. `generate_palette()`.
+
 * Added a test suite, including visual tests of `view_palette()` with vdiffr.

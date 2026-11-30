@@ -63,12 +63,12 @@ test_that("empty input returns an empty vector", {
 })
 
 test_that("invalid colours give the package's usual errors", {
-  expect_error(contrast_ratio("foo"), "provided for colour")
-  expect_error(contrast_ratio(c("red", "foo")), invalid_colour_name_msg)
-  expect_error(contrast_ratio("red", against = "foo"), "provided for against")
-  expect_error(contrast_ratio(c(-1, 0, 0)), "must be between 0 and 255")
-  expect_error(contrast_ratio(c(1, 2)), "colour must either be")
-  expect_error(contrast_ratio("red", against = c("black", "white")), "against must either be")
+  expect_error(contrast_ratio("foo"), class = "monochromeR_error_colour_name")
+  expect_error(contrast_ratio(c("red", "foo")), class = "monochromeR_error_colour_name")
+  expect_error(contrast_ratio("red", against = "foo"), class = "monochromeR_error_colour_name")
+  expect_error(contrast_ratio(c(-1, 0, 0)), class = "monochromeR_error_rgb_range")
+  expect_error(contrast_ratio(c(1, 2)), class = "monochromeR_error_colour_type")
+  expect_error(contrast_ratio("red", against = c("black", "white")), class = "monochromeR_error_colour_type")
 })
 
 test_that("contrast ratios are formatted and rounded down", {

@@ -42,7 +42,9 @@ contrast_ratio <- function(colour, against = "white", ...) {
   }
 
   colour_luminance <- relative_luminance(colours_to_hex(colour, "colour"))
-  against_luminance <- relative_luminance(rgb_to_hex(colour_to_rgb(against, "against")))
+  against_luminance <- relative_luminance(
+    rgb_to_hex(colour_to_rgb(against, "against"))
+  )
 
   ratio <- (pmax(colour_luminance, against_luminance) + 0.05) /
     (pmin(colour_luminance, against_luminance) + 0.05)
@@ -58,15 +60,15 @@ contrast_ratio <- function(colour, against = "white", ...) {
 
 # Validate a vector of colour names / hex codes (or a single rgb vector) with
 # the package's usual error messages, and return unnamed hex codes
-colours_to_hex <- function(colour, colour_variable_name) {
+colours_to_hex <- function(colour, colour_variable_name,
+                           call = rlang::caller_env()) {
+  to_hex <- function(single_colour) {
+    rgb_to_hex(colour_to_rgb(single_colour, colour_variable_name, call = call))
+  }
   if (is.character(colour)) {
-    vapply(colour,
-      function(single_colour) rgb_to_hex(colour_to_rgb(single_colour, colour_variable_name)),
-      character(1),
-      USE.NAMES = FALSE
-    )
+    vapply(colour, to_hex, character(1), USE.NAMES = FALSE)
   } else {
-    rgb_to_hex(colour_to_rgb(colour, colour_variable_name))
+    to_hex(colour)
   }
 }
 

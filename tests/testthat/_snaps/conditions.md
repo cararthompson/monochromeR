@@ -1,0 +1,136 @@
+# colour errors are worded helpfully
+
+    Code
+      generate_palette("foo", "go_darker")
+    Condition
+      Error in `generate_palette()`:
+      ! The string you provided for `colour` is neither a hex colour code (e.g. "#ffffff") nor a recognised colour name (e.g. "white").
+      x You supplied "foo".
+
+---
+
+    Code
+      generate_palette(c(-5, 0, 300), "go_darker")
+    Condition
+      Error in `generate_palette()`:
+      ! The values you provided for `colour` (-5, 0, 300) are not all between 0 and 255.
+      i RGB values must be between 0 and 255 (e.g. `c(15, 75, 99)`).
+
+---
+
+    Code
+      generate_palette(c(NA, 0, 0), "go_darker")
+    Condition
+      Error in `generate_palette()`:
+      ! The values you provided for `colour` (NA, 0, 0) are not all between 0 and 255.
+      i RGB values must be between 0 and 255 (e.g. `c(15, 75, 99)`).
+
+---
+
+    Code
+      generate_palette(c(1, 2), "go_darker")
+    Condition
+      Error in `generate_palette()`:
+      ! `colour` must either be a recognised colour name (e.g. "white"), a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value), with all values between 0 and 255.
+
+---
+
+    Code
+      contrast_ratio("red", against = "foo")
+    Condition
+      Error in `contrast_ratio()`:
+      ! The string you provided for `against` is neither a hex colour code (e.g. "#ffffff") nor a recognised colour name (e.g. "white").
+      x You supplied "foo".
+
+# rgba errors are worded helpfully
+
+    Code
+      rgba_to_rgb(c(52, 46, 39))
+    Condition
+      Error in `rgba_to_rgb()`:
+      ! `colour_rgba` must be vector of length 4: `c(red value, green value, blue value, alpha)`.
+      i All colour values must be between 0 and 255.
+      i Alpha must be between 0 and 1.
+
+---
+
+    Code
+      rgba_to_hex(c(52, 46, 39, 0.8), c(1, 2))
+    Condition
+      Error in `rgba_to_rgb()`:
+      ! `background_colour` must either be a recognised colour name (e.g. "white"), a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value), with all values between 0 and 255.
+
+# modification errors are worded helpfully
+
+    Code
+      generate_palette("red", "go_sideways")
+    Condition
+      Error in `generate_palette()`:
+      ! `modification` must be one of the following: "go_darker", "go_lighter", "go_both_ways", or "blend".
+      x You supplied "go_sideways".
+
+# the blend message is worded helpfully
+
+    Code
+      generate_palette("red", "go_darker", blend_colour = "blue")
+    Message
+      Because you supplied a `blend_colour`, the `modification` variable is set to "blend".
+      i To use other modification options ("go_darker", "go_lighter" or "go_both_ways"), leave `blend_colour` as `NULL`.
+    Output
+      [1] "#FF0000" "#990066" "#3300CC"
+
+# no-room warnings are worded helpfully
+
+    Code
+      generate_palette("white", "go_lighter")
+    Condition
+      Warning:
+      There are no colours lighter than white, so all the colours in your palette are "#FFFFFF".
+      i To create a palette from white, try `modification = "go_darker"` or supply a `blend_colour`.
+    Output
+      [1] "#FFFFFF" "#FFFFFF" "#FFFFFF"
+
+---
+
+    Code
+      generate_palette("black", "go_darker")
+    Condition
+      Warning:
+      There are no colours darker than black, so all the colours in your palette are "#000000".
+      i To create a palette from black, try `modification = "go_lighter"` or supply a `blend_colour`.
+    Output
+      [1] "#000000" "#000000" "#000000"
+
+---
+
+    Code
+      generate_palette("white", "go_both_ways")
+    Condition
+      Warning:
+      There are no colours lighter than white, so the lighter half of your palette is all "#FFFFFF".
+      i To create a palette from white, try `modification = "go_darker"`.
+    Output
+      [1] "#FFFFFF" "#FFFFFF" "#333333"
+
+---
+
+    Code
+      generate_palette("black", "go_both_ways")
+    Condition
+      Warning:
+      There are no colours darker than black, so the darker half of your palette is all "#000000".
+      i To create a palette from black, try `modification = "go_lighter"`.
+    Output
+      [1] "#CCCCCC" "#000000" "#000000"
+
+---
+
+    Code
+      suppressMessages(generate_palette("red", blend_colour = "#FF0000"))
+    Condition
+      Warning:
+      `colour` and `blend_colour` are the same, so all the colours in your palette are "#FF0000".
+      i To create a palette that goes from one colour to another, choose a different `blend_colour`.
+    Output
+      [1] "#FF0000" "#FF0000" "#FF0000"
+

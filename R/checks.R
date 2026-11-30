@@ -30,29 +30,56 @@ check_colour_return_rgb <- function(colour, colour_variable_name) {
 
 # Internal version of check_colour_return_rgb(), used throughout the package so
 # that internal calls don't trigger the deprecation warning above.
-colour_to_rgb <- function(colour, colour_variable_name) {
-  if (is.character(colour) & length(colour) == 1) {
+# `call` is the user-facing function to name in error messages.
+colour_to_rgb <- function(colour, colour_variable_name,
+                          call = rlang::caller_env()) {
+  if (is.character(colour) && length(colour) == 1) {
     # Catch any col2rgb() error, whatever language/spelling R reports it in
     col_rgb <- tryCatch(grDevices::col2rgb(colour), error = function(e) NULL)
     if (is.null(col_rgb)) {
-      stop(paste0("
-\nThe string you provided for ", colour_variable_name, " is neither a hex colour code (e.g. \"#ffffff\")
-nor a recognised colour name (e.g. \"white\")."))
+      mr_abort(
+        c(
+          paste(
+            "The string you provided for {.arg {colour_variable_name}} is",
+            "neither a hex colour code (e.g. \"#ffffff\") nor a recognised",
+            "colour name (e.g. \"white\")."
+          ),
+          "x" = "You supplied {.val {colour}}."
+        ),
+        class = "colour_name",
+        call = call
+      )
     }
-  } else if (is.vector(colour) &
-    is.numeric(colour) &
-    length(colour) == 3) {
-    if (any(is.na(colour)) || any(colour < 0 | colour > 255)) {
-      stop(paste0("
-\nThe values you provided for ", colour_variable_name, " (", paste(colour, collapse = ", "), ")
-are not all between 0 and 255. RGB values must be between 0 and 255 (e.g. c(15, 75, 99))."))
+  } else if (is.vector(colour) && is.numeric(colour) && length(colour) == 3) {
+    if (anyNA(colour) || any(colour < 0 | colour > 255)) {
+      supplied <- paste(colour, collapse = ", ")
+      mr_abort(
+        c(
+          paste(
+            "The values you provided for {.arg {colour_variable_name}}",
+            "({supplied}) are not all between 0 and 255."
+          ),
+          "i" = paste(
+            "RGB values must be between 0 and 255",
+            "(e.g. {.code c(15, 75, 99)})."
+          )
+        ),
+        class = "rgb_range",
+        call = call
+      )
     }
     col_rgb <- colour
   } else {
-    stop(paste0("
-\n", colour_variable_name, " must either be a recognised colour name (e.g. \"white\"),
-a hex colour code (e.g. \"#ffffff\") or vector of length 3 (red value,
-green value, blue value), with all values between 0 and 255."))
+    mr_abort(
+      paste(
+        "{.arg {colour_variable_name}} must either be a recognised colour",
+        "name (e.g. \"white\"), a hex colour code (e.g. \"#ffffff\") or",
+        "vector of length 3 (red value, green value, blue value), with all",
+        "values between 0 and 255."
+      ),
+      class = "colour_type",
+      call = call
+    )
   }
   c(
     r = as.numeric(col_rgb[1]),

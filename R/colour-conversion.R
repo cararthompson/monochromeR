@@ -32,10 +32,17 @@ rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
 
   # get alpha
   if (length(colour_rgba) != 4) {
-    stop("
-colour_rgba must be vector of length 4: c(red value, green value, blue value, alpha).
-All colour values must be between 0 and 255.
-Alpha must be between 0 and 1.")
+    mr_abort(
+      c(
+        paste(
+          "{.arg colour_rgba} must be vector of length 4:",
+          "{.code c(red value, green value, blue value, alpha)}."
+        ),
+        "i" = "All colour values must be between 0 and 255.",
+        "i" = "Alpha must be between 0 and 1."
+      ),
+      class = "rgba_length"
+    )
   }
 
   alpha <- colour_rgba[4]
