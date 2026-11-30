@@ -17,7 +17,8 @@
 #' single recognised colour name (e.g. "black"), hex colour code (e.g. "#000000")
 #' or vector of length 3 (red value, green value, blue value), with all values
 #' between 0 and 255.
-#' @param ... Allows for US spelling of color/colour.
+#' @param ... `color`, the US spelling of `colour`. Other argument names give
+#' an error.
 #'
 #' @return A numeric vector of contrast ratios, one per colour in `colour`,
 #' between 1 (no contrast) and 21 (black vs white). Names of `colour` are kept.
@@ -34,12 +35,7 @@
 #' contrast_ratio(c(15, 75, 99), against = c(255, 255, 255))
 #'
 contrast_ratio <- function(colour, against = "white", ...) {
-  # Allows for US spelling input
-  check_dots <- list(...)
-
-  if (missing(colour) & "color" %in% names(check_dots)) {
-    colour <- check_dots$color
-  }
+  apply_us_spellings(list(...), c(color = "colour"))
 
   colour_luminance <- relative_luminance(colours_to_hex(colour, "colour"))
   against_luminance <- relative_luminance(

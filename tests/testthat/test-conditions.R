@@ -52,6 +52,19 @@ test_that("modification errors are worded helpfully", {
   expect_snapshot(error = TRUE, generate_palette("red", "go_sideways"))
 })
 
+test_that("argument errors are worded helpfully", {
+  expect_snapshot(error = TRUE, generate_palette("red", "go_darker", n_colurs = 5))
+  expect_snapshot(
+    error = TRUE,
+    generate_palette("red", "go_darker", n_colurs = 5, palette_size = 2)
+  )
+  expect_snapshot(
+    error = TRUE,
+    generate_palette("red", "go_darker", 3, NULL, FALSE, TRUE, TRUE, "extra")
+  )
+  expect_snapshot(error = TRUE, generate_palette("red", "go_darker", color = "blue"))
+})
+
 test_that("the blend message is worded helpfully", {
   expect_snapshot(generate_palette("red", "go_darker", blend_colour = "blue"))
 })

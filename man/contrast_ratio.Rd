@@ -17,7 +17,8 @@ single recognised colour name (e.g. "black"), hex colour code (e.g. "#000000")
 or vector of length 3 (red value, green value, blue value), with all values
 between 0 and 255.}
 
-\item{...}{Allows for US spelling of color/colour.}
+\item{...}{\code{color}, the US spelling of \code{colour}. Other argument names give
+an error.}
 }
 \value{
 A numeric vector of contrast ratios, one per colour in \code{colour},

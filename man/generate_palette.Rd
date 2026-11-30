@@ -43,7 +43,8 @@ not the hex colour codes are shown on the palette displayed in the plot window.}
 \code{view_contrast = TRUE} (the default) adds each colour's contrast ratio with black
 and white text to the labels. See \code{\link[=view_palette]{view_palette()}}.}
 
-\item{...}{Allows for US spelling of color/colour.}
+\item{...}{US spellings of the arguments above: \code{color}, \code{n_colors} and
+\code{blend_color}. Other argument names give an error.}
 }
 \value{
 A vector of hex colour codes making up the generated palette

@@ -27,7 +27,8 @@
 #' @param view_contrast Logical. If `view_palette` and `view_labels` are TRUE,
 #' `view_contrast = TRUE` (the default) adds each colour's contrast ratio with black
 #' and white text to the labels. See [view_palette()].
-#' @param ... Allows for US spelling of color/colour.
+#' @param ... US spellings of the arguments above: `color`, `n_colors` and
+#' `blend_color`. Other argument names give an error.
 #'
 #' @return A vector of hex colour codes making up the generated palette
 #' @export
@@ -51,20 +52,10 @@ generate_palette <- function(colour, modification, n_colours = 3,
                              blend_colour = NULL,
                              view_palette = FALSE, view_labels = TRUE,
                              view_contrast = TRUE, ...) {
-  # Allows for US spelling input
-  check_dots <- list(...)
-
-  if (missing(colour) & "color" %in% names(check_dots)) {
-    colour <- check_dots$color
-  }
-
-  if (missing(n_colours) & "n_colors" %in% names(check_dots)) {
-    n_colours <- check_dots$n_colors
-  }
-
-  if ("blend_color" %in% names(check_dots)) {
-    blend_colour <- check_dots$blend_color
-  }
+  apply_us_spellings(
+    list(...),
+    c(color = "colour", n_colors = "n_colours", blend_color = "blend_colour")
+  )
 
   col_rgb <- colour_to_rgb(colour, "colour")
   if (!is.null(blend_colour)) {

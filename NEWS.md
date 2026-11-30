@@ -56,4 +56,12 @@
   (`monochromeR_error`, `monochromeR_warning` or `monochromeR_message`).
   Errors name the function you called, e.g. `generate_palette()`.
 
+* Misspelled or unknown argument names now give an error, with a suggestion
+  for likely typos (e.g. `n_colurs = 5` suggests `n_colours`). Previously,
+  they were silently ignored. US spellings (`color`, `n_colors`,
+  `blend_color`, `color_rgba`, `background_color`) still work, but supplying
+  both spellings of the same argument (e.g. `background_colour` and
+  `background_color`) is now an error rather than one silently taking
+  priority.
+
 * Added a test suite, including visual tests of `view_palette()` with vdiffr.

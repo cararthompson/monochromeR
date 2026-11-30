@@ -7,7 +7,8 @@
 #' `background_colour` must either be a recognised colour name (e.g. "white"),
 #' a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value),
 #' with all values between 0 and 255. The default value is white ("#ffffff").
-#' @param ... Allows for US spelling of color/colour.
+#' @param ... US spellings of the arguments above: `color_rgba` and
+#' `background_color`. Other argument names give an error.
 #'
 #' @return A matrix of red, green and blue values
 #' @export
@@ -19,16 +20,10 @@
 #' rgba_to_rgb(c(52, 46, 39, 0.8), "#032cfc")
 #'
 rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
-  # Allows for US spelling input
-  check_dots <- list(...)
-
-  if (missing(colour_rgba) & "color_rgba" %in% names(check_dots)) {
-    colour_rgba <- check_dots$color_rgba
-  }
-
-  if ("background_color" %in% names(check_dots)) {
-    background_colour <- check_dots$background_color
-  }
+  apply_us_spellings(
+    list(...),
+    c(color_rgba = "colour_rgba", background_color = "background_colour")
+  )
 
   # get alpha
   if (length(colour_rgba) != 4) {
@@ -113,7 +108,8 @@ hex_to_rgb <- function(x) {
 #' `background_colour` must either be a recognised colour name (e.g. "white"),
 #' a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value),
 #' with all values between 0 and 255. The default value is white ("#ffffff").
-#' @param ... Allows for US spelling of color/colour.
+#' @param ... US spellings of the arguments above: `color_rgba` and
+#' `background_color`. Other argument names give an error.
 #'
 #' @return Returns the corresponding hex colour code
 #' @export
@@ -125,16 +121,10 @@ hex_to_rgb <- function(x) {
 #' rgba_to_hex(c(52, 46, 39, 0.8), "#032cfc")
 #'
 rgba_to_hex <- function(colour_rgba, background_colour = "#ffffff", ...) {
-  # Allows for US spelling input
-  check_dots <- list(...)
-
-  if (missing(colour_rgba) & "color_rgba" %in% names(check_dots)) {
-    colour_rgba <- check_dots$color_rgba
-  }
-
-  if ("background_color" %in% names(check_dots)) {
-    background_colour <- check_dots$background_color
-  }
+  apply_us_spellings(
+    list(...),
+    c(color_rgba = "colour_rgba", background_color = "background_colour")
+  )
 
   new_col <- rgba_to_rgb(colour_rgba, background_colour)
 

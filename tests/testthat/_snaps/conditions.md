@@ -69,6 +69,42 @@
       ! `modification` must be one of the following: "go_darker", "go_lighter", "go_both_ways", or "blend".
       x You supplied "go_sideways".
 
+# argument errors are worded helpfully
+
+    Code
+      generate_palette("red", "go_darker", n_colurs = 5)
+    Condition
+      Error in `generate_palette()`:
+      ! There is no argument called `n_colurs`.
+      i Did you mean `n_colours` instead of `n_colurs`?
+
+---
+
+    Code
+      generate_palette("red", "go_darker", n_colurs = 5, palette_size = 2)
+    Condition
+      Error in `generate_palette()`:
+      ! There are no arguments called `n_colurs` and `palette_size`.
+      i Did you mean `n_colours` instead of `n_colurs`?
+
+---
+
+    Code
+      generate_palette("red", "go_darker", 3, NULL, FALSE, TRUE, TRUE, "extra")
+    Condition
+      Error in `generate_palette()`:
+      ! You supplied 1 more value than there are arguments for.
+      i Check the order of your arguments, or name them.
+
+---
+
+    Code
+      generate_palette("red", "go_darker", color = "blue")
+    Condition
+      Error in `generate_palette()`:
+      ! You supplied both `colour` and `color`.
+      i These are the same argument spelled two ways; use just one.
+
 # the blend message is worded helpfully
 
     Code

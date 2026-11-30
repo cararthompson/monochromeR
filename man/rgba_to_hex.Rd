@@ -16,7 +16,8 @@ the hex code for their original colour blended with a specified background colou
 a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value),
 with all values between 0 and 255. The default value is white ("#ffffff").}
 
-\item{...}{Allows for US spelling of color/colour.}
+\item{...}{US spellings of the arguments above: \code{color_rgba} and
+\code{background_color}. Other argument names give an error.}
 }
 \value{
 Returns the corresponding hex colour code

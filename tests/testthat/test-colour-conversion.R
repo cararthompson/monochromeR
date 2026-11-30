@@ -34,13 +34,13 @@ test_that("US spelling arguments are accepted", {
   )
 })
 
-test_that("background_color overrides background_colour", {
-  expect_equal(
+test_that("supplying both background_colour and background_color errors", {
+  expect_error(
     rgba_to_rgb(c(52, 46, 39, 0.8),
       background_colour = "white",
       background_color = "blue"
     ),
-    rgba_to_rgb(c(52, 46, 39, 0.8), "blue")
+    class = "monochromeR_error_spelling_clash"
   )
 })
 
