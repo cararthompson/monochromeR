@@ -9,9 +9,12 @@
 # about (suggesting the closest argument name for typos), then assigns each
 # US-spelled value to its UK-spelled argument in the calling function.
 
-apply_us_spellings <- function(dots, spellings,
-                               env = rlang::caller_env(),
-                               call = rlang::caller_env()) {
+apply_us_spellings <- function(
+  dots,
+  spellings,
+  env = rlang::caller_env(),
+  call = rlang::caller_env()
+) {
   valid <- c(
     setdiff(rlang::fn_fmls_names(rlang::caller_fn()), "..."),
     names(spellings)
@@ -25,7 +28,10 @@ apply_us_spellings <- function(dots, spellings,
       mr_abort(
         c(
           "You supplied both {.arg {uk}} and {.arg {us}}.",
-          "i" = "These are the same argument spelled two ways; use just one."
+          "i" = paste(
+            "These are the same argument spelled two ways, so I don't know",
+            "which to choose; please use just one."
+          )
         ),
         class = "spelling_clash",
         call = call
@@ -45,8 +51,11 @@ check_dots_known <- function(dots, spellings, valid, call) {
   if (n_unnamed > 0) {
     mr_abort(
       c(
-        "You supplied {n_unnamed} more value{?s} than there are arguments for.",
-        "i" = "Check the order of your arguments, or name them."
+        paste(
+          "You supplied {n_unnamed} more value{?s} than there are arguments",
+          "in this function."
+        ),
+        "i" = "Please check the order of your arguments, or name them."
       ),
       class = "unknown_argument",
       call = call

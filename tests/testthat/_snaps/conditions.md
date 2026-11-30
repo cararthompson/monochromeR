@@ -93,8 +93,8 @@
       generate_palette("red", "go_darker", 3, NULL, FALSE, TRUE, TRUE, "extra")
     Condition
       Error in `generate_palette()`:
-      ! You supplied 1 more value than there are arguments for.
-      i Check the order of your arguments, or name them.
+      ! You supplied 1 more value than there are arguments in this function.
+      i Please check the order of your arguments, or name them.
 
 ---
 
@@ -103,7 +103,7 @@
     Condition
       Error in `generate_palette()`:
       ! You supplied both `colour` and `color`.
-      i These are the same argument spelled two ways; use just one.
+      i These are the same argument spelled two ways, so I don't know which to choose; please use just one.
 
 # the blend message is worded helpfully
 
