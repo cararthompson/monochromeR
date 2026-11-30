@@ -9,10 +9,6 @@
 # the device's default font. Users can override this with
 # options(monochromeR.font = "Karla") or options(monochromeR.font = "").
 
-.onLoad <- function(libname, pkgname) {
-  register_karla()
-}
-
 register_karla <- function() {
   font_dir <- system.file("fonts", "karla", package = "monochromeR")
   # register_font() errors if Karla is already installed on the system or
