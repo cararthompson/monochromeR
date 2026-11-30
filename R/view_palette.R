@@ -27,9 +27,11 @@
 #' view_palette(c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41"))
 #' view_palette(generate_palette("pink", "go_darker", n_colours = 3))
 #' view_palette(c("#464E69", "#8C90A1", "#D1D2D9"), view_contrast = FALSE)
-view_palette <- function(monochrome_palette,
-                         view_labels = TRUE,
-                         view_contrast = TRUE) {
+view_palette <- function(
+  monochrome_palette,
+  view_labels = TRUE,
+  view_contrast = TRUE
+) {
   font <- palette_font()
 
   palette_tiles <- ggplot2::ggplot() +
@@ -47,18 +49,25 @@ view_palette <- function(monochrome_palette,
   if (is.null(names(monochrome_palette))) {
     label_vector <- monochrome_palette
   } else {
-    label_vector <- paste0("\"", names(monochrome_palette), "\"\n", monochrome_palette)
+    label_vector <- paste0(
+      "\"",
+      names(monochrome_palette),
+      "\"\n",
+      monochrome_palette
+    )
   }
 
   black_labels <- label_vector
   white_labels <- label_vector
   if (view_contrast == TRUE) {
     black_labels <- paste0(
-      label_vector, "\nvs black\n",
+      label_vector,
+      "\nvs black\n",
       format_contrast_ratio(contrast_ratio(monochrome_palette, "black"))
     )
     white_labels <- paste0(
-      label_vector, "\nvs white\n",
+      label_vector,
+      "\nvs white\n",
       format_contrast_ratio(contrast_ratio(monochrome_palette, "white"))
     )
   }

@@ -48,10 +48,16 @@
 #'   n_colours = 6, view_palette = TRUE
 #' )
 #'
-generate_palette <- function(colour, modification, n_colours = 3,
-                             blend_colour = NULL,
-                             view_palette = FALSE, view_labels = TRUE,
-                             view_contrast = TRUE, ...) {
+generate_palette <- function(
+  colour,
+  modification,
+  n_colours = 3,
+  blend_colour = NULL,
+  view_palette = FALSE,
+  view_labels = TRUE,
+  view_contrast = TRUE,
+  ...
+) {
   apply_us_spellings(
     list(...),
     c(color = "colour", n_colors = "n_colours", blend_color = "blend_colour")
@@ -104,29 +110,46 @@ generate_palette <- function(colour, modification, n_colours = 3,
     # Note: for odd n_colours, these alpha values are identical (to the last
     # floating point bit) to those used before the even-number change.
     all_alphas <- seq(from = 1, to = 0.2, length.out = n_colours)
-    side_alphas <- all_alphas[seq(from = 2 - n_colours %% 2, to = n_colours, by = 2)]
+    side_alphas <- all_alphas[seq(
+      from = 2 - n_colours %% 2,
+      to = n_colours,
+      by = 2
+    )]
     lighter_alphas <- rev(side_alphas)
     darker_alphas <- if (n_colours %% 2 == 1) side_alphas[-1] else side_alphas
 
     for (alpha_value in lighter_alphas) {
-      generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), "white"))
+      generated_palette <- c(
+        generated_palette,
+        rgba_to_hex(c(col_rgb, alpha_value), "white")
+      )
     }
     for (alpha_value in darker_alphas) {
-      generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), "black"))
+      generated_palette <- c(
+        generated_palette,
+        rgba_to_hex(c(col_rgb, alpha_value), "black")
+      )
     }
   } else {
     alpha_values <- seq(from = 1, to = 0.2, length.out = n_colours)
     for (alpha_value in alpha_values) {
-      generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), bg_col))
+      generated_palette <- c(
+        generated_palette,
+        rgba_to_hex(c(col_rgb, alpha_value), bg_col)
+      )
     }
   }
 
-  warn_if_no_room(col_rgb, modification, n_colours,
+  warn_if_no_room(
+    col_rgb,
+    modification,
+    n_colours,
     blend_rgb = if (modification == "blend") bg_col else NULL
   )
 
   if (view_palette == TRUE) {
-    print(view_palette(generated_palette,
+    print(view_palette(
+      generated_palette,
       view_labels = view_labels,
       view_contrast = view_contrast
     ))
@@ -137,7 +160,12 @@ generate_palette <- function(colour, modification, n_colours = 3,
 
 # Warn when the palette can't go in the requested direction, e.g. lighter than
 # white or darker than black, so some or all of its colours are identical
-warn_if_no_room <- function(col_rgb, modification, n_colours, blend_rgb = NULL) {
+warn_if_no_room <- function(
+  col_rgb,
+  modification,
+  n_colours,
+  blend_rgb = NULL
+) {
   if (n_colours < 2) {
     return(invisible())
   }

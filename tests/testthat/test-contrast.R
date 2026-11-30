@@ -22,18 +22,30 @@ test_that("contrast ratios match WCAG reference values", {
 })
 
 test_that("contrast ratio is symmetric and at least 1", {
-  expect_equal(contrast_ratio("#89973d", "white"), contrast_ratio("white", "#89973d"))
-  ratios <- contrast_ratio(generate_palette("steelblue", "go_both_ways", n_colours = 9), "black")
+  expect_equal(
+    contrast_ratio("#89973d", "white"),
+    contrast_ratio("white", "#89973d")
+  )
+  ratios <- contrast_ratio(
+    generate_palette("steelblue", "go_both_ways", n_colours = 9),
+    "black"
+  )
   expect_true(all(ratios >= 1))
 })
 
 test_that("contrast ratio is vectorised over colour", {
   expect_equal(contrast_ratio(c("black", "white"), "white"), c(21, 1))
-  expect_length(contrast_ratio(generate_palette("red", "go_lighter", n_colours = 5)), 5)
+  expect_length(
+    contrast_ratio(generate_palette("red", "go_lighter", n_colours = 5)),
+    5
+  )
 })
 
 test_that("against defaults to white", {
-  expect_equal(contrast_ratio("#FF0000"), contrast_ratio("#FF0000", against = "white"))
+  expect_equal(
+    contrast_ratio("#FF0000"),
+    contrast_ratio("#FF0000", against = "white")
+  )
   expect_equal(contrast_ratio("black"), 21)
 })
 
@@ -64,16 +76,31 @@ test_that("empty input returns an empty vector", {
 
 test_that("invalid colours give the package's usual errors", {
   expect_error(contrast_ratio("foo"), class = "monochromeR_error_colour_name")
-  expect_error(contrast_ratio(c("red", "foo")), class = "monochromeR_error_colour_name")
-  expect_error(contrast_ratio("red", against = "foo"), class = "monochromeR_error_colour_name")
-  expect_error(contrast_ratio(c(-1, 0, 0)), class = "monochromeR_error_rgb_range")
+  expect_error(
+    contrast_ratio(c("red", "foo")),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_error(
+    contrast_ratio("red", against = "foo"),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_error(
+    contrast_ratio(c(-1, 0, 0)),
+    class = "monochromeR_error_rgb_range"
+  )
   expect_error(contrast_ratio(c(1, 2)), class = "monochromeR_error_colour_type")
-  expect_error(contrast_ratio("red", against = c("black", "white")), class = "monochromeR_error_colour_type")
+  expect_error(
+    contrast_ratio("red", against = c("black", "white")),
+    class = "monochromeR_error_colour_type"
+  )
 })
 
 test_that("contrast ratios are formatted and rounded down", {
   expect_equal(format_contrast_ratio(21), "21.0:1")
-  expect_equal(format_contrast_ratio(contrast_ratio("black", "white")), "21.0:1")
+  expect_equal(
+    format_contrast_ratio(contrast_ratio("black", "white")),
+    "21.0:1"
+  )
   expect_equal(format_contrast_ratio(1), "1.0:1")
   expect_equal(format_contrast_ratio(4.49), "4.4:1")
   expect_equal(format_contrast_ratio(3.9985), "3.9:1")

@@ -6,7 +6,10 @@ test_that("Karla is bundled with the package, with its licence", {
 })
 
 test_that("Karla is available to systemfonts after loading", {
-  available <- c(systemfonts::registry_fonts()$family, systemfonts::system_fonts()$family)
+  available <- c(
+    systemfonts::registry_fonts()$family,
+    systemfonts::system_fonts()$family
+  )
   expect_true("Karla" %in% available)
 })
 
@@ -84,14 +87,20 @@ test_that("Karla plots render on a supporting device", {
   withr::local_options(monochromeR.font = "Karla")
   file <- withr::local_tempfile(fileext = ".png")
   ragg::agg_png(file)
-  expect_no_error(print(view_palette(c("#464E69", "#8C90A1"), view_contrast = TRUE)))
+  expect_no_error(print(view_palette(
+    c("#464E69", "#8C90A1"),
+    view_contrast = TRUE
+  )))
   grDevices::dev.off()
   expect_true(file.size(file) > 0)
 })
 
 test_that("plots created for an unsupported device render without error", {
   withr::local_options(monochromeR.font = NULL)
-  expect_no_error(with_null_device(print(view_palette(c("#464E69", "#8C90A1")))))
+  expect_no_error(with_null_device(print(view_palette(c(
+    "#464E69",
+    "#8C90A1"
+  )))))
   expect_no_error(with_null_device(
     generate_palette("red", "go_lighter", n_colours = 3, view_palette = TRUE)
   ))

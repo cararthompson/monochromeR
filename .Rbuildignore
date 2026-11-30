@@ -4,3 +4,4 @@
 ^README.Rmd
 ^README_files
 ^\.lintr$
+^air\.toml$

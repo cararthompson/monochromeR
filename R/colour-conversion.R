@@ -89,9 +89,12 @@ hex_to_rgb <- function(x) {
   rgb_matrix <- grDevices::col2rgb(x, alpha = FALSE)
 
   rgb_strings <- paste0(
-    "r = ", rgb_matrix["red", ],
-    ", g = ", rgb_matrix["green", ],
-    ", b = ", rgb_matrix["blue", ]
+    "r = ",
+    rgb_matrix["red", ],
+    ", g = ",
+    rgb_matrix["green", ],
+    ", b = ",
+    rgb_matrix["blue", ]
   )
   names(rgb_strings) <- names(x)
 

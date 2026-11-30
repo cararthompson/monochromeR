@@ -7,7 +7,10 @@ f <- function(colour, n_colours = 3, ...) {
 test_that("US spellings are assigned to the UK-spelled arguments", {
   expect_equal(f(color = "red"), list(colour = "red", n_colours = 3))
   expect_equal(f("red", n_colors = 5), list(colour = "red", n_colours = 5))
-  expect_equal(f(color = "red", n_colors = 5), list(colour = "red", n_colours = 5))
+  expect_equal(
+    f(color = "red", n_colors = 5),
+    list(colour = "red", n_colours = 5)
+  )
 })
 
 test_that("UK spellings work as normal", {
@@ -16,7 +19,10 @@ test_that("UK spellings work as normal", {
 })
 
 test_that("supplying both spellings errors", {
-  expect_error(f("red", color = "blue"), class = "monochromeR_error_spelling_clash")
+  expect_error(
+    f("red", color = "blue"),
+    class = "monochromeR_error_spelling_clash"
+  )
   expect_error(
     f("red", n_colours = 5, n_colors = 5),
     class = "monochromeR_error_spelling_clash"
@@ -24,8 +30,14 @@ test_that("supplying both spellings errors", {
 })
 
 test_that("unknown arguments error", {
-  expect_error(f("red", n_colurs = 5), class = "monochromeR_error_unknown_argument")
-  expect_error(f("red", 5, "extra"), class = "monochromeR_error_unknown_argument")
+  expect_error(
+    f("red", n_colurs = 5),
+    class = "monochromeR_error_unknown_argument"
+  )
+  expect_error(
+    f("red", 5, "extra"),
+    class = "monochromeR_error_unknown_argument"
+  )
 })
 
 test_that("typos get a suggestion, unrelated names don't", {
@@ -37,7 +49,10 @@ test_that("typos get a suggestion, unrelated names don't", {
     suggest_arguments("colors", c("colour", "n_colours", "color")),
     c(i = "Did you mean `color` instead of `colors`?")
   )
-  expect_equal(suggest_arguments("palette_size", c("colour", "n_colours")), character())
+  expect_equal(
+    suggest_arguments("palette_size", c("colour", "n_colours")),
+    character()
+  )
 })
 
 test_that("suggestions are escaped for cli", {

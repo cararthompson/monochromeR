@@ -1,8 +1,10 @@
 # rgba_to_rgb ------------------------------------------------------------
 
 expected_rgb <- function(r, g, b) {
-  matrix(c(r, g, b),
-    nrow = 3, ncol = 1,
+  matrix(
+    c(r, g, b),
+    nrow = 3,
+    ncol = 1,
     dimnames = list(c("red", "green", "blue"), NULL)
   )
 }
@@ -36,7 +38,8 @@ test_that("US spelling arguments are accepted", {
 
 test_that("supplying both background_colour and background_color errors", {
   expect_error(
-    rgba_to_rgb(c(52, 46, 39, 0.8),
+    rgba_to_rgb(
+      c(52, 46, 39, 0.8),
       background_colour = "white",
       background_color = "blue"
     ),
@@ -45,13 +48,25 @@ test_that("supplying both background_colour and background_color errors", {
 })
 
 test_that("colour_rgba must have length 4", {
-  expect_error(rgba_to_rgb(c(52, 46, 39)), class = "monochromeR_error_rgba_length")
-  expect_error(rgba_to_rgb(c(52, 46, 39, 0.5, 1)), class = "monochromeR_error_rgba_length")
+  expect_error(
+    rgba_to_rgb(c(52, 46, 39)),
+    class = "monochromeR_error_rgba_length"
+  )
+  expect_error(
+    rgba_to_rgb(c(52, 46, 39, 0.5, 1)),
+    class = "monochromeR_error_rgba_length"
+  )
 })
 
 test_that("invalid background colours error", {
-  expect_error(rgba_to_rgb(c(52, 46, 39, 0.8), "foo"), class = "monochromeR_error_colour_name")
-  expect_error(rgba_to_rgb(c(52, 46, 39, 0.8), c(1, 2)), class = "monochromeR_error_colour_type")
+  expect_error(
+    rgba_to_rgb(c(52, 46, 39, 0.8), "foo"),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_error(
+    rgba_to_rgb(c(52, 46, 39, 0.8), c(1, 2)),
+    class = "monochromeR_error_colour_type"
+  )
 })
 
 # rgba_to_hex ------------------------------------------------------------
@@ -80,8 +95,14 @@ test_that("US spelling arguments are accepted", {
 })
 
 test_that("errors from rgba_to_rgb are propagated", {
-  expect_error(rgba_to_hex(c(52, 46, 39)), class = "monochromeR_error_rgba_length")
-  expect_error(rgba_to_hex(c(52, 46, 39, 0.8), "foo"), class = "monochromeR_error_colour_name")
+  expect_error(
+    rgba_to_hex(c(52, 46, 39)),
+    class = "monochromeR_error_rgba_length"
+  )
+  expect_error(
+    rgba_to_hex(c(52, 46, 39, 0.8), "foo"),
+    class = "monochromeR_error_colour_name"
+  )
 })
 
 # rgb_to_hex ------------------------------------------------------------
@@ -122,15 +143,25 @@ test_that("single unnamed input returns an unnamed string", {
 test_that("vectors of colours return one string per colour", {
   expect_equal(
     hex_to_rgb(c("#fafafa", "purple", "#0F4B63")),
-    c("r = 250, g = 250, b = 250", "r = 160, g = 32, b = 240", "r = 15, g = 75, b = 99")
+    c(
+      "r = 250, g = 250, b = 250",
+      "r = 160, g = 32, b = 240",
+      "r = 15, g = 75, b = 99"
+    )
   )
-  expect_length(hex_to_rgb(generate_palette("red", "go_lighter", n_colours = 5)), 5)
+  expect_length(
+    hex_to_rgb(generate_palette("red", "go_lighter", n_colours = 5)),
+    5
+  )
 })
 
 test_that("names are kept", {
   expect_equal(
     hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f")),
-    c("unripe" = "r = 137, g = 151, b = 61", "ripe" = "r = 232, g = 185, b = 47")
+    c(
+      "unripe" = "r = 137, g = 151, b = 61",
+      "ripe" = "r = 232, g = 185, b = 47"
+    )
   )
 })
 

@@ -31,8 +31,11 @@ check_colour_return_rgb <- function(colour, colour_variable_name) {
 # Internal version of check_colour_return_rgb(), used throughout the package so
 # that internal calls don't trigger the deprecation warning above.
 # `call` is the user-facing function to name in error messages.
-colour_to_rgb <- function(colour, colour_variable_name,
-                          call = rlang::caller_env()) {
+colour_to_rgb <- function(
+  colour,
+  colour_variable_name,
+  call = rlang::caller_env()
+) {
   if (is.character(colour) && length(colour) == 1) {
     # Catch any col2rgb() error, whatever language/spelling R reports it in
     col_rgb <- tryCatch(grDevices::col2rgb(colour), error = function(e) NULL)

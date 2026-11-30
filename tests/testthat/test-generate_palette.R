@@ -7,26 +7,41 @@ red_darker_5 <- c("#FF0000", "#CC0000", "#990000", "#650000", "#330000")
 # go_darker / go_lighter ------------------------------------------------------
 
 test_that("go_lighter blends towards white", {
-  expect_equal(generate_palette("red", "go_lighter", n_colours = 5), red_lighter_5)
+  expect_equal(
+    generate_palette("red", "go_lighter", n_colours = 5),
+    red_lighter_5
+  )
 })
 
 test_that("go_darker blends towards black", {
-  expect_equal(generate_palette("red", "go_darker", n_colours = 5), red_darker_5)
+  expect_equal(
+    generate_palette("red", "go_darker", n_colours = 5),
+    red_darker_5
+  )
 })
 
 test_that("palette always starts with the input colour", {
-  expect_equal(generate_palette("red", "go_lighter", n_colours = 2), c("#FF0000", "#FFCCCC"))
+  expect_equal(
+    generate_palette("red", "go_lighter", n_colours = 2),
+    c("#FF0000", "#FFCCCC")
+  )
   expect_equal(generate_palette("red", "go_darker", n_colours = 1), "#FF0000")
 })
 
 test_that("n_colours defaults to 3", {
-  expect_equal(generate_palette("red", "go_lighter"), c("#FF0000", "#FF6666", "#FFCCCC"))
+  expect_equal(
+    generate_palette("red", "go_lighter"),
+    c("#FF0000", "#FF6666", "#FFCCCC")
+  )
   expect_equal(
     generate_palette("red", "go_lighter"),
     generate_palette("red", "go_lighter", n_colours = 3)
   )
   expect_length(generate_palette("red", "go_both_ways"), 3)
-  expect_length(suppressMessages(generate_palette("red", blend_colour = "blue")), 3)
+  expect_length(
+    suppressMessages(generate_palette("red", blend_colour = "blue")),
+    3
+  )
 })
 
 test_that("n_colors still works now that n_colours has a default", {
@@ -43,8 +58,14 @@ test_that("returns a character vector of the requested length", {
 
 test_that("colour can be a name, hex code or rgb vector", {
   expected <- c("#0F4B63", "#092D3B", "#030F13")
-  expect_equal(generate_palette(c(15, 75, 99), "go_darker", n_colours = 3), expected)
-  expect_equal(generate_palette("#0F4B63", "go_darker", n_colours = 3), expected)
+  expect_equal(
+    generate_palette(c(15, 75, 99), "go_darker", n_colours = 3),
+    expected
+  )
+  expect_equal(
+    generate_palette("#0F4B63", "go_darker", n_colours = 3),
+    expected
+  )
   expect_equal(
     generate_palette("#FF0000", "go_lighter", n_colours = 5),
     generate_palette("red", "go_lighter", n_colours = 5)
@@ -73,20 +94,32 @@ test_that("go_both_ways with an even number of colours splits the input colour",
     generate_palette("red", "go_both_ways", n_colours = 6),
     c("#FFCCCC", "#FF7A7A", "#FF2828", "#D60000", "#840000", "#330000")
   )
-  expect_false("#FF0000" %in% generate_palette("red", "go_both_ways", n_colours = 4))
+  expect_false(
+    "#FF0000" %in% generate_palette("red", "go_both_ways", n_colours = 4)
+  )
 })
 
 test_that("go_both_ways with an odd number of colours is unchanged from v0.2.0", {
   # The pre-0.3.0 algorithm, kept here to prove odd-n palettes are identical
   old_go_both_ways <- function(colour, n_colours) {
     col_rgb <- colour_to_rgb(colour, "colour")
-    alpha_values <- seq(from = 1, to = 0.2, length.out = floor(n_colours / 2) + 1)
+    alpha_values <- seq(
+      from = 1,
+      to = 0.2,
+      length.out = floor(n_colours / 2) + 1
+    )
     generated_palette <- c()
     for (alpha_value in sort(alpha_values)) {
-      generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), "white"))
+      generated_palette <- c(
+        generated_palette,
+        rgba_to_hex(c(col_rgb, alpha_value), "white")
+      )
     }
     for (alpha_value in alpha_values) {
-      generated_palette <- c(generated_palette, rgba_to_hex(c(col_rgb, alpha_value), "black"))
+      generated_palette <- c(
+        generated_palette,
+        rgba_to_hex(c(col_rgb, alpha_value), "black")
+      )
     }
     unique(generated_palette)[1:n_colours]
   }
@@ -114,20 +147,34 @@ test_that("go_both_ways is symmetric in lightness either side of the input colou
 })
 
 test_that("go_both_ways with a single colour returns the input colour", {
-  expect_equal(generate_palette("red", "go_both_ways", n_colours = 1), "#FF0000")
+  expect_equal(
+    generate_palette("red", "go_both_ways", n_colours = 1),
+    "#FF0000"
+  )
 })
 
 test_that("go_both_ways returns the requested number of colours", {
-  expect_length(generate_palette(c(15, 75, 99), "go_both_ways", n_colours = 12), 12)
+  expect_length(
+    generate_palette(c(15, 75, 99), "go_both_ways", n_colours = 12),
+    12
+  )
 })
 
 test_that("go_both_ways never returns NA, even for very light or dark colours", {
-  white <- suppressWarnings(generate_palette("white", "go_both_ways", n_colours = 4))
+  white <- suppressWarnings(generate_palette(
+    "white",
+    "go_both_ways",
+    n_colours = 4
+  ))
   expect_equal(white, c("#FFFFFF", "#FFFFFF", "#BBBBBB", "#333333"))
 
   for (colour in c("white", "black", "#fafafa")) {
     for (n in 1:12) {
-      out <- suppressWarnings(generate_palette(colour, "go_both_ways", n_colours = n))
+      out <- suppressWarnings(generate_palette(
+        colour,
+        "go_both_ways",
+        n_colours = n
+      ))
       expect_length(out, n)
       expect_false(anyNA(out))
     }
@@ -147,18 +194,31 @@ test_that("blend_colour blends from colour towards blend_colour", {
 test_that("blend_colour can be a hex code or rgb vector", {
   expected <- c("#FF0000", "#990066", "#3300CC")
   expect_equal(
-    suppressMessages(generate_palette("red", blend_colour = "#0000FF", n_colours = 3)),
+    suppressMessages(generate_palette(
+      "red",
+      blend_colour = "#0000FF",
+      n_colours = 3
+    )),
     expected
   )
   expect_equal(
-    suppressMessages(generate_palette("red", blend_colour = c(0, 0, 255), n_colours = 3)),
+    suppressMessages(generate_palette(
+      "red",
+      blend_colour = c(0, 0, 255),
+      n_colours = 3
+    )),
     expected
   )
 })
 
 test_that("blend_colour overrides the modification argument", {
   expect_message(
-    out <- generate_palette("red", "go_darker", n_colours = 3, blend_colour = "blue"),
+    out <- generate_palette(
+      "red",
+      "go_darker",
+      n_colours = 3,
+      blend_colour = "blue"
+    ),
     class = "monochromeR_message_blend"
   )
   expect_equal(out, c("#FF0000", "#990066", "#3300CC"))
@@ -177,7 +237,11 @@ test_that("US spelling arguments are accepted", {
     red_lighter_5
   )
   expect_equal(
-    suppressMessages(generate_palette("red", n_colours = 3, blend_color = "blue")),
+    suppressMessages(generate_palette(
+      "red",
+      n_colours = 3,
+      blend_color = "blue"
+    )),
     c("#FF0000", "#990066", "#3300CC")
   )
 })
@@ -239,8 +303,11 @@ test_that("view_palette = TRUE draws the palette", {
   vdiffr::expect_doppelganger(
     "generate_palette view labels",
     function() {
-      generate_palette("red", "go_lighter",
-        n_colours = 5, view_palette = TRUE,
+      generate_palette(
+        "red",
+        "go_lighter",
+        n_colours = 5,
+        view_palette = TRUE,
         view_contrast = FALSE
       )
     }
@@ -248,18 +315,24 @@ test_that("view_palette = TRUE draws the palette", {
   vdiffr::expect_doppelganger(
     "generate_palette view no labels",
     function() {
-      generate_palette(c(15, 75, 99), "go_both_ways",
+      generate_palette(
+        c(15, 75, 99),
+        "go_both_ways",
         n_colours = 12,
-        view_palette = TRUE, view_labels = FALSE
+        view_palette = TRUE,
+        view_labels = FALSE
       )
     }
   )
   vdiffr::expect_doppelganger(
     "generate_palette view contrast",
     function() {
-      generate_palette("red", "go_lighter",
+      generate_palette(
+        "red",
+        "go_lighter",
         n_colours = 5,
-        view_palette = TRUE, view_contrast = TRUE
+        view_palette = TRUE,
+        view_contrast = TRUE
       )
     }
   )
@@ -314,7 +387,10 @@ test_that("possible directions don't warn", {
   expect_no_warning(generate_palette("black", "go_lighter"))
   expect_no_warning(generate_palette("red", "go_both_ways"))
   expect_no_warning(generate_palette("#fefefe", "go_lighter"))
-  expect_no_warning(suppressMessages(generate_palette("white", blend_colour = "black")))
+  expect_no_warning(suppressMessages(generate_palette(
+    "white",
+    blend_colour = "black"
+  )))
 })
 
 test_that("a single colour palette never warns", {
@@ -324,7 +400,11 @@ test_that("a single colour palette never warns", {
 })
 
 test_that("view_contrast is on by default when viewing the palette", {
-  local_mocked_bindings(view_palette = function(monochrome_palette, view_labels, view_contrast) {
+  local_mocked_bindings(view_palette = function(
+    monochrome_palette,
+    view_labels,
+    view_contrast
+  ) {
     expect_true(view_contrast)
     ggplot2::ggplot()
   })

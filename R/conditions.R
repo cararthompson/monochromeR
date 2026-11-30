@@ -10,8 +10,12 @@
 # "i" for hints and "x" for what went wrong. It's interpolated in the caller's
 # environment.
 
-mr_abort <- function(message, class, call = rlang::caller_env(),
-                     .envir = parent.frame()) {
+mr_abort <- function(
+  message,
+  class,
+  call = rlang::caller_env(),
+  .envir = parent.frame()
+) {
   cli::cli_abort(
     message,
     class = c(paste0("monochromeR_error_", class), "monochromeR_error"),

@@ -56,8 +56,11 @@ contrast_ratio <- function(colour, against = "white", ...) {
 
 # Validate a vector of colour names / hex codes (or a single rgb vector) with
 # the package's usual error messages, and return unnamed hex codes
-colours_to_hex <- function(colour, colour_variable_name,
-                           call = rlang::caller_env()) {
+colours_to_hex <- function(
+  colour,
+  colour_variable_name,
+  call = rlang::caller_env()
+) {
   to_hex <- function(single_colour) {
     rgb_to_hex(colour_to_rgb(single_colour, colour_variable_name, call = call))
   }
