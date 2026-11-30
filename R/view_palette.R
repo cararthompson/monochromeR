@@ -98,91 +98,106 @@ inform_unused_view_args <- function(
   invisible()
 }
 
+# Plot building ---------------------------------------------------------------
+#
+# build_palette_plot() puts the plot together from small pieces: the data
+# (one row per colour), the tiles, the labels, the contrast title and the
+# font. Only build_palette_plot() decides which pieces are needed.
+
 build_palette_plot <- function(monochrome_palette, view_labels, view_contrast) {
   font <- palette_font()
+  plot_data <- palette_plot_data(monochrome_palette, view_contrast)
 
-  palette_tiles <- ggplot2::ggplot() +
+  plot <- palette_tiles(plot_data)
+  if (view_labels) {
+    plot <- plot + palette_label_layers(font)
+    if (view_contrast) {
+      plot <- plot + contrast_title_layers()
+    }
+  }
+  if (nzchar(font)) {
+    plot <- plot + ggplot2::theme(text = ggplot2::element_text(family = font))
+  }
+
+  plot
+}
+
+# One row per colour: its position, fill and the labels shown on it in black
+# text (above) and white text (below)
+palette_plot_data <- function(monochrome_palette, view_contrast) {
+  labels <- palette_labels(monochrome_palette)
+  black_label <- labels
+  white_label <- labels
+  if (view_contrast) {
+    black_label <- contrast_labels(labels, monochrome_palette, "black")
+    white_label <- contrast_labels(labels, monochrome_palette, "white")
+  }
+
+  data.frame(
+    x = seq_along(monochrome_palette),
+    fill = unname(monochrome_palette),
+    black_label = black_label,
+    white_label = white_label
+  )
+}
+
+# The hex code, with the colour's name above it for named palettes
+palette_labels <- function(monochrome_palette) {
+  if (is.null(names(monochrome_palette))) {
+    return(unname(monochrome_palette))
+  }
+  paste0("\"", names(monochrome_palette), "\"\n", monochrome_palette)
+}
+
+# Labels with each colour's contrast ratio against black or white text added
+contrast_labels <- function(labels, monochrome_palette, text_colour) {
+  ratios <- contrast_ratio(monochrome_palette, text_colour)
+  paste0(labels, "\nvs ", text_colour, "\n", format_contrast_ratio(ratios))
+}
+
+palette_tiles <- function(plot_data) {
+  ggplot2::ggplot(plot_data) +
     ggplot2::geom_tile(
-      ggplot2::aes(
-        x = c(1:length(monochrome_palette)),
-        y = rep(1, length(monochrome_palette)),
-        fill = monochrome_palette
-      ),
-      show.legend = F
+      ggplot2::aes(x = .data$x, y = 1, fill = .data$fill),
+      show.legend = FALSE
     ) +
     ggplot2::scale_fill_identity() +
     ggplot2::theme_void()
+}
 
-  if (is.null(names(monochrome_palette))) {
-    label_vector <- monochrome_palette
-  } else {
-    label_vector <- paste0(
-      "\"",
-      names(monochrome_palette),
-      "\"\n",
-      monochrome_palette
+# Black labels above the middle of each tile, white labels below. They use
+# the plot's data, from palette_plot_data().
+palette_label_layers <- function(font) {
+  list(
+    ggplot2::geom_text(
+      ggplot2::aes(x = .data$x, y = 1.2, label = .data$black_label),
+      show.legend = FALSE,
+      family = font,
+      fontface = "bold"
+    ),
+    ggplot2::geom_text(
+      ggplot2::aes(x = .data$x, y = 0.8, label = .data$white_label),
+      show.legend = FALSE,
+      colour = "white",
+      family = font,
+      fontface = "bold"
     )
-  }
+  )
+}
 
-  black_labels <- label_vector
-  white_labels <- label_vector
-  if (view_contrast == TRUE) {
-    black_labels <- paste0(
-      label_vector,
-      "\nvs black\n",
-      format_contrast_ratio(contrast_ratio(monochrome_palette, "black"))
+contrast_title_layers <- function() {
+  list(
+    ggplot2::labs(title = contrast_title, subtitle = contrast_subtitle),
+    ggplot2::theme(
+      plot.title = ggplot2::element_text(face = "bold"),
+      plot.margin = ggplot2::margin(10, 10, 10, 10)
     )
-    white_labels <- paste0(
-      label_vector,
-      "\nvs white\n",
-      format_contrast_ratio(contrast_ratio(monochrome_palette, "white"))
-    )
-  }
-
-  if (view_labels == TRUE) {
-    palette_tiles <- palette_tiles +
-      ggplot2::geom_text(
-        ggplot2::aes(
-          x = c(1:length(monochrome_palette)),
-          y = rep(1.2, length(monochrome_palette)),
-          label = black_labels
-        ),
-        show.legend = F,
-        family = font,
-        fontface = "bold"
-      ) +
-      ggplot2::geom_text(
-        ggplot2::aes(
-          x = c(1:length(monochrome_palette)),
-          y = rep(0.8, length(monochrome_palette)),
-          label = white_labels
-        ),
-        show.legend = F,
-        colour = "white",
-        family = font,
-        fontface = "bold"
-      )
-
-    if (view_contrast == TRUE) {
-      palette_tiles <- palette_tiles +
-        ggplot2::labs(title = contrast_title, subtitle = contrast_subtitle) +
-        ggplot2::theme(
-          plot.title = ggplot2::element_text(face = "bold"),
-          plot.margin = ggplot2::margin(10, 10, 10, 10)
-        )
-    }
-  }
-
-  if (nzchar(font)) {
-    palette_tiles <- palette_tiles +
-      ggplot2::theme(text = ggplot2::element_text(family = font))
-  }
-
-  palette_tiles
+  )
 }
 
 contrast_title <- "Contrast check"
 contrast_subtitle <- paste0(
-  "For text, aim for a contrast over 7:1. For shapes, aim for a contrast over 3:1.\n",
+  "For text, aim for a contrast over 7:1. ",
+  "For shapes, aim for a contrast over 3:1.\n",
   "If the contrast is lower, consider adding an outline to the shape."
 )

@@ -10,6 +10,60 @@ test_that("returns a ggplot", {
   expect_s3_class(view_palette(unnamed_palette, view_labels = FALSE), "ggplot")
 })
 
+# Internal helpers ------------------------------------------------------------
+
+test_that("palette_plot_data() has one row per colour", {
+  plot_data <- palette_plot_data(unnamed_palette, view_contrast = FALSE)
+  expect_s3_class(plot_data, "data.frame")
+  expect_named(plot_data, c("x", "fill", "black_label", "white_label"))
+  expect_identical(plot_data$x, 1:3)
+  expect_identical(plot_data$fill, unnamed_palette)
+  expect_identical(plot_data$black_label, unnamed_palette)
+  expect_identical(plot_data$white_label, unnamed_palette)
+})
+
+test_that("palette_plot_data() adds contrast ratios to the labels", {
+  plot_data <- palette_plot_data(c("#FF0000", "#FFFFFF"), view_contrast = TRUE)
+  expect_identical(
+    plot_data$black_label,
+    c("#FF0000\nvs black\n5.2:1", "#FFFFFF\nvs black\n21.0:1")
+  )
+  expect_identical(
+    plot_data$white_label,
+    c("#FF0000\nvs white\n3.9:1", "#FFFFFF\nvs white\n1.0:1")
+  )
+})
+
+test_that("palette_plot_data() uses names in labels, not fills", {
+  plot_data <- palette_plot_data(named_palette, view_contrast = FALSE)
+  expect_null(names(plot_data$fill))
+  expect_identical(plot_data$fill, unname(named_palette))
+  expect_identical(plot_data$black_label[1], "\"unripe\"\n#89973d")
+})
+
+test_that("palette_labels() shows any names above the hex codes", {
+  expect_identical(palette_labels(unnamed_palette), unnamed_palette)
+  expect_identical(
+    palette_labels(named_palette),
+    c("\"unripe\"\n#89973d", "\"ripe\"\n#e8b92f", "\"overripe\"\n#a45e41")
+  )
+})
+
+test_that("the label and title layers are lists of plot components", {
+  expect_length(palette_label_layers(""), 2)
+  expect_length(contrast_title_layers(), 2)
+})
+
+test_that("generate_palette() and view_palette() draw the same plot", {
+  palette <- generate_palette("steelblue", "go_both_ways", n_colours = 5)
+  expect_identical(
+    ggplot2::ggplot_build(build_palette_plot(palette, TRUE, TRUE))$data,
+    ggplot2::ggplot_build(view_palette(palette))$data
+  )
+})
+
+# Plots -----------------------------------------------------------------------
+
 test_that("labels add two text layers on top of the tiles", {
   with_labels <- view_palette(unnamed_palette)
   without_labels <- view_palette(unnamed_palette, view_labels = FALSE)
