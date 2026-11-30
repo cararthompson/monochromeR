@@ -12,7 +12,27 @@
   it. Odd `n_colours` give the same palettes as before. Palettes never contain
   `NA`s, even for very light or dark starting colours.
 
+* Arguments are now checked up front, with helpful errors: `n_colours` must
+  be a whole number of 1 or more; `view_palette`, `view_labels` and
+  `view_contrast` must be `TRUE` or `FALSE`; alpha values must be between 0
+  and 1; and `NA` is no longer read as a colour (previously transparent
+  white). Code that relied on invalid values happening to work will now
+  error.
+
 ## New features
+
+* `generate_palette()` can blend from one colour to another by giving the
+  second colour as the `modification`, e.g. `generate_palette("red", "blue")`.
+  `blend_colour` and `modification = "blend"` still work. The "Because you
+  supplied a blend_colour" message now only appears when `blend_colour`
+  overrides a "go_darker", "go_lighter" or "go_both_ways" `modification`.
+
+* Clearer errors when `modification` is missing, when `modification = "blend"`
+  is used without a `blend_colour`, and when `modification` isn't recognised
+  (with a suggestion for likely typos, e.g. "go_lighte").
+
+* Setting `view_labels` or `view_contrast` where they have no effect (e.g.
+  without `view_palette = TRUE`) now gives a short message.
 
 * New `contrast_ratio()` calculates the WCAG 2 contrast ratio between each
   colour in a palette and a comparison colour (white by default), e.g.

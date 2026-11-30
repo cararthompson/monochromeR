@@ -60,14 +60,137 @@
       Error in `rgba_to_rgb()`:
       ! `background_colour` must either be a recognised colour name (e.g. "white"), a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value), with all values between 0 and 255.
 
+---
+
+    Code
+      rgba_to_rgb(c(52, 46, 39, 1.5))
+    Condition
+      Error in `rgba_to_rgb()`:
+      ! The alpha value you provided in `colour_rgba` (1.5) is not between 0 and 1.
+      i Alpha must be between 0 (transparent) and 1 (opaque), e.g. `c(52, 46, 39, 0.8)`.
+
+---
+
+    Code
+      rgb_to_hex(c(1, 2))
+    Condition
+      Error in `rgb_to_hex()`:
+      ! `x` must be red, green and blue values between 0 and 255 (e.g. `c(15, 75, 99)`).
+
+---
+
+    Code
+      hex_to_rgb(c(15, 75, 99))
+    Condition
+      Error in `hex_to_rgb()`:
+      ! `x` must be hex colour codes (e.g. "#ffffff") and/or recognised colour names (e.g. "white").
+
 # modification errors are worded helpfully
 
     Code
       generate_palette("red", "go_sideways")
     Condition
       Error in `generate_palette()`:
-      ! `modification` must be one of the following: "go_darker", "go_lighter", "go_both_ways", or "blend".
+      ! `modification` must be one of the following: "go_darker", "go_lighter", "go_both_ways", or a colour to blend towards (e.g. "blue").
       x You supplied "go_sideways".
+
+---
+
+    Code
+      generate_palette("red", "go_lighte")
+    Condition
+      Error in `generate_palette()`:
+      ! `modification` must be one of the following: "go_darker", "go_lighter", "go_both_ways", or a colour to blend towards (e.g. "blue").
+      x You supplied "go_lighte".
+      i Did you mean "go_lighter"?
+
+---
+
+    Code
+      generate_palette("red")
+    Condition
+      Error in `generate_palette()`:
+      ! Please tell me which way to take the palette with `modification`.
+      i Use "go_darker", "go_lighter" or "go_both_ways", or a colour to blend towards (e.g. `generate_palette("red", "blue")`).
+
+---
+
+    Code
+      generate_palette("red", "blend")
+    Condition
+      Error in `generate_palette()`:
+      ! To use `modification = "blend"`, please also supply a `blend_colour`.
+      i Or give the colour to blend towards as `modification`, e.g. `generate_palette("red", "blue")`.
+
+---
+
+    Code
+      generate_palette("red", "green", blend_colour = "blue")
+    Condition
+      Error in `generate_palette()`:
+      ! You supplied two colours to blend towards: `modification` and `blend_colour`.
+      i Please supply just one, e.g. `generate_palette("red", "blue")`.
+
+# validation errors are worded helpfully
+
+    Code
+      generate_palette("red", "go_darker", 2.5)
+    Condition
+      Error in `generate_palette()`:
+      ! `n_colours` must be a whole number of 1 or more (e.g. 5).
+      x You supplied 2.5.
+
+---
+
+    Code
+      generate_palette("red", "go_darker", "5")
+    Condition
+      Error in `generate_palette()`:
+      ! `n_colours` must be a whole number of 1 or more (e.g. 5).
+      x You supplied "5".
+
+---
+
+    Code
+      generate_palette("red", "go_darker", view_palette = "yes")
+    Condition
+      Error in `generate_palette()`:
+      ! `view_palette` must be either TRUE or FALSE.
+      x You supplied "yes".
+
+---
+
+    Code
+      view_palette(c(15, 75, 99))
+    Condition
+      Error in `view_palette()`:
+      ! `monochrome_palette` must be a vector of hex colour codes and/or colour names, such as the output of `generate_palette()`.
+      x You supplied a double vector.
+
+# unused argument messages are worded helpfully
+
+    Code
+      generate_palette("red", "go_darker", view_labels = FALSE)
+    Message
+      `view_labels` only has an effect when `view_palette = TRUE`.
+    Output
+      [1] "#FF0000" "#990000" "#330000"
+
+---
+
+    Code
+      generate_palette("red", "go_darker", view_labels = FALSE, view_contrast = FALSE)
+    Message
+      `view_labels` and `view_contrast` only have an effect when `view_palette = TRUE`.
+    Output
+      [1] "#FF0000" "#990000" "#330000"
+
+---
+
+    Code
+      p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE)
+    Message
+      `view_contrast` only has an effect when `view_labels = TRUE`.
 
 # argument errors are worded helpfully
 
@@ -167,6 +290,17 @@
       Warning:
       `colour` and `blend_colour` are the same, so all the colours in your palette are "#FF0000".
       i To create a palette that goes from one colour to another, choose a different `blend_colour`.
+    Output
+      [1] "#FF0000" "#FF0000" "#FF0000"
+
+---
+
+    Code
+      generate_palette("red", "#FF0000")
+    Condition
+      Warning:
+      `colour` and `modification` are the same, so all the colours in your palette are "#FF0000".
+      i To create a palette that goes from one colour to another, choose a different `modification`.
     Output
       [1] "#FF0000" "#FF0000" "#FF0000"
 

@@ -46,10 +46,45 @@ test_that("colour errors are worded helpfully", {
 test_that("rgba errors are worded helpfully", {
   expect_snapshot(error = TRUE, rgba_to_rgb(c(52, 46, 39)))
   expect_snapshot(error = TRUE, rgba_to_hex(c(52, 46, 39, 0.8), c(1, 2)))
+  expect_snapshot(error = TRUE, rgba_to_rgb(c(52, 46, 39, 1.5)))
+  expect_snapshot(error = TRUE, rgb_to_hex(c(1, 2)))
+  expect_snapshot(error = TRUE, hex_to_rgb(c(15, 75, 99)))
 })
 
 test_that("modification errors are worded helpfully", {
   expect_snapshot(error = TRUE, generate_palette("red", "go_sideways"))
+  expect_snapshot(error = TRUE, generate_palette("red", "go_lighte"))
+  expect_snapshot(error = TRUE, generate_palette("red"))
+  expect_snapshot(error = TRUE, generate_palette("red", "blend"))
+  expect_snapshot(
+    error = TRUE,
+    generate_palette("red", "green", blend_colour = "blue")
+  )
+})
+
+test_that("validation errors are worded helpfully", {
+  expect_snapshot(error = TRUE, generate_palette("red", "go_darker", 2.5))
+  expect_snapshot(error = TRUE, generate_palette("red", "go_darker", "5"))
+  expect_snapshot(
+    error = TRUE,
+    generate_palette("red", "go_darker", view_palette = "yes")
+  )
+  expect_snapshot(error = TRUE, view_palette(c(15, 75, 99)))
+})
+
+test_that("unused argument messages are worded helpfully", {
+  expect_snapshot(generate_palette("red", "go_darker", view_labels = FALSE))
+  expect_snapshot(
+    generate_palette(
+      "red",
+      "go_darker",
+      view_labels = FALSE,
+      view_contrast = FALSE
+    )
+  )
+  expect_snapshot(
+    p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE)
+  )
 })
 
 test_that("argument errors are worded helpfully", {
@@ -83,4 +118,5 @@ test_that("no-room warnings are worded helpfully", {
   expect_snapshot(
     suppressMessages(generate_palette("red", blend_colour = "#FF0000"))
   )
+  expect_snapshot(generate_palette("red", "#FF0000"))
 })

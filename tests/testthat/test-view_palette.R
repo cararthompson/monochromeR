@@ -101,11 +101,47 @@ test_that("view_contrast adds a title explaining what to aim for", {
   expect_match(p$labels$subtitle, "consider adding an outline to the shape")
 })
 
-test_that("view_contrast has no effect without labels", {
-  p <- view_palette(unnamed_palette, view_labels = FALSE, view_contrast = TRUE)
+test_that("view_contrast has no effect without labels, with a message", {
+  expect_message(
+    p <- view_palette(unnamed_palette, view_labels = FALSE, view_contrast = TRUE),
+    class = "monochromeR_message_unused_argument"
+  )
+  expect_no_message(view_palette(unnamed_palette, view_labels = FALSE))
   expect_length(p$layers, 1)
   expect_null(p$labels$title)
   expect_null(p$labels$subtitle)
+})
+
+test_that("invalid palettes error", {
+  expect_error(
+    view_palette(c(15, 75, 99)),
+    class = "monochromeR_error_palette"
+  )
+  expect_error(view_palette(character(0)), class = "monochromeR_error_palette")
+  expect_error(view_palette(NULL), class = "monochromeR_error_palette")
+  expect_error(
+    view_palette(c("red", "foo")),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_error(
+    view_palette(c("red", NA)),
+    class = "monochromeR_error_colour_name"
+  )
+})
+
+test_that("logical arguments must be TRUE or FALSE", {
+  expect_error(
+    view_palette(unnamed_palette, view_labels = "no"),
+    class = "monochromeR_error_not_flag"
+  )
+  expect_error(
+    view_palette(unnamed_palette, view_contrast = NULL),
+    class = "monochromeR_error_not_flag"
+  )
+})
+
+test_that("colour names are accepted in palettes", {
+  expect_s3_class(view_palette(c("red", "#00FF00")), "ggplot")
 })
 
 test_that("contrast is shown by default", {

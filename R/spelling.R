@@ -96,6 +96,5 @@ suggest_arguments <- function(unknown, valid, max_distance = 3) {
     }
   }
   # The hints are interpolated again by cli_abort(), so escape any braces
-  hints <- gsub("{", "{{", hints, fixed = TRUE)
-  gsub("}", "}}", hints, fixed = TRUE)
+  cli_escape(hints)
 }

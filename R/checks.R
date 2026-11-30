@@ -37,9 +37,7 @@ colour_to_rgb <- function(
   call = rlang::caller_env()
 ) {
   if (is.character(colour) && length(colour) == 1) {
-    # Catch any col2rgb() error, whatever language/spelling R reports it in
-    col_rgb <- tryCatch(grDevices::col2rgb(colour), error = function(e) NULL)
-    if (is.null(col_rgb)) {
+    if (!is_colour_string(colour)) {
       mr_abort(
         c(
           paste(
@@ -53,6 +51,7 @@ colour_to_rgb <- function(
         call = call
       )
     }
+    col_rgb <- grDevices::col2rgb(colour)
   } else if (is.vector(colour) && is.numeric(colour) && length(colour) == 3) {
     if (anyNA(colour) || any(colour < 0 | colour > 255)) {
       supplied <- paste(colour, collapse = ", ")
@@ -89,4 +88,70 @@ colour_to_rgb <- function(
     g = as.numeric(col_rgb[2]),
     b = as.numeric(col_rgb[3])
   )
+}
+
+# TRUE for a single hex code or recognised colour name. NA is rejected:
+# col2rgb() would otherwise read it as transparent white.
+is_colour_string <- function(x) {
+  if (!is.character(x) || length(x) != 1 || is.na(x)) {
+    return(FALSE)
+  }
+  # Catch any col2rgb() error, whatever language/spelling R reports it in
+  !is.null(tryCatch(grDevices::col2rgb(x), error = function(e) NULL))
+}
+
+# TRUE for anything colour_to_rgb() would try to read as a colour. Numeric
+# vectors of length 3 count, even if out of range, so that they get the
+# range error rather than a less specific one.
+looks_like_colour <- function(x) {
+  is_colour_string(x) || (is.vector(x) && is.numeric(x) && length(x) == 3)
+}
+
+check_n_colours <- function(n_colours, call = rlang::caller_env()) {
+  is_count <- is.numeric(n_colours) &&
+    length(n_colours) == 1 &&
+    !is.na(n_colours) &&
+    is.finite(n_colours) &&
+    n_colours >= 1 &&
+    n_colours == round(n_colours)
+
+  if (!is_count) {
+    mr_abort(
+      c(
+        "{.arg n_colours} must be a whole number of 1 or more (e.g. 5).",
+        "x" = supplied_description(n_colours)
+      ),
+      class = "n_colours",
+      call = call
+    )
+  }
+  invisible()
+}
+
+check_flag <- function(
+  x,
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
+) {
+  if (!rlang::is_bool(x)) {
+    mr_abort(
+      c(
+        "{.arg {arg}} must be either TRUE or FALSE.",
+        "x" = supplied_description(x)
+      ),
+      class = "not_flag",
+      call = call
+    )
+  }
+  invisible()
+}
+
+# "You supplied 2.5." for single values, "You supplied a character vector."
+# for anything else
+supplied_description <- function(x) {
+  if (is.atomic(x) && length(x) == 1) {
+    cli_escape(cli::format_inline("You supplied {.val {x}}."))
+  } else {
+    cli_escape(cli::format_inline("You supplied {.obj_type_friendly {x}}."))
+  }
 }

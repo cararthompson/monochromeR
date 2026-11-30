@@ -56,6 +56,32 @@ test_that("colour_rgba must have length 4", {
     rgba_to_rgb(c(52, 46, 39, 0.5, 1)),
     class = "monochromeR_error_rgba_length"
   )
+  expect_error(
+    rgba_to_rgb(c("52", "46", "39", "0.5")),
+    class = "monochromeR_error_rgba_length"
+  )
+})
+
+test_that("rgb values in colour_rgba must be between 0 and 255", {
+  expect_error(
+    rgba_to_rgb(c(52, 46, 300, 0.5)),
+    class = "monochromeR_error_rgb_range"
+  )
+  expect_error(
+    rgba_to_rgb(c(-1, 46, 39, 0.5)),
+    class = "monochromeR_error_rgb_range"
+  )
+})
+
+test_that("alpha must be between 0 and 1", {
+  for (bad_alpha in c(-0.1, 1.5, 80, NA)) {
+    expect_error(
+      rgba_to_rgb(c(52, 46, 39, bad_alpha)),
+      class = "monochromeR_error_alpha_range"
+    )
+  }
+  expect_no_error(rgba_to_rgb(c(52, 46, 39, 0)))
+  expect_no_error(rgba_to_rgb(c(52, 46, 39, 1)))
 })
 
 test_that("invalid background colours error", {
@@ -124,6 +150,18 @@ test_that("non-integer values are truncated, not rounded", {
   expect_equal(rgb_to_hex(c(50.9999, 0, 0)), "#320000")
 })
 
+test_that("floating point error just above 255 is accepted, as before", {
+  expect_equal(rgb_to_hex(c(255 + 1e-12, 0, 0)), "#FF0000")
+})
+
+test_that("invalid rgb values error", {
+  expect_error(rgb_to_hex(c(1, 2)), class = "monochromeR_error_rgb_length")
+  expect_error(rgb_to_hex("red"), class = "monochromeR_error_rgb_length")
+  expect_error(rgb_to_hex(c(256, 0, 0)), class = "monochromeR_error_rgb_range")
+  expect_error(rgb_to_hex(c(-1, 0, 0)), class = "monochromeR_error_rgb_range")
+  expect_error(rgb_to_hex(c(NA, 0, 0)), class = "monochromeR_error_rgb_range")
+})
+
 # hex_to_rgb ------------------------------------------------------------
 
 test_that("hex codes are converted to an rgb string", {
@@ -174,6 +212,11 @@ test_that("round trips with rgb_to_hex", {
 })
 
 test_that("invalid colours error", {
-  expect_error(hex_to_rgb("foo"))
-  expect_error(hex_to_rgb(c("red", "foo")))
+  expect_error(hex_to_rgb("foo"), class = "monochromeR_error_colour_name")
+  expect_error(
+    hex_to_rgb(c("red", "foo")),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_error(hex_to_rgb(NA_character_), class = "monochromeR_error_colour_name")
+  expect_error(hex_to_rgb(c(15, 75, 99)), class = "monochromeR_error_colour_type")
 })

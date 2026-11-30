@@ -18,7 +18,9 @@ ratio with black text ("vs black"), and the white label its contrast ratio with
 white text ("vs white"). A title explains what to aim for: a contrast over 7:1 for
 text and over 3:1 for shapes. See \code{\link[=contrast_ratio]{contrast_ratio()}}.
 Ratios are rounded down to one decimal place, so they never overstate the contrast
-(e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).}
+(e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
+Setting \code{view_contrast} with \code{view_labels = FALSE} gives a message, as it
+has no effect.}
 }
 \value{
 A plot showing all the colours in the palette on the same row

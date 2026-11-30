@@ -10,6 +10,12 @@
 # "i" for hints and "x" for what went wrong. It's interpolated in the caller's
 # environment.
 
+# Escape text that has already been formatted (e.g. with cli::format_inline()),
+# so cli doesn't interpolate it a second time
+cli_escape <- function(x) {
+  gsub("}", "}}", gsub("{", "{{", x, fixed = TRUE), fixed = TRUE)
+}
+
 mr_abort <- function(
   message,
   class,

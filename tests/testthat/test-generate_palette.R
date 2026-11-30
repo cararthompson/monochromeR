@@ -184,11 +184,47 @@ test_that("go_both_ways never returns NA, even for very light or dark colours", 
 # blend -----------------------------------------------------------------------
 
 test_that("blend_colour blends from colour towards blend_colour", {
-  expect_message(
-    out <- generate_palette("red", blend_colour = "blue", n_colours = 3),
-    class = "monochromeR_message_blend"
+  expect_no_message(
+    out <- generate_palette("red", blend_colour = "blue", n_colours = 3)
   )
   expect_equal(out, c("#FF0000", "#990066", "#3300CC"))
+  expect_no_message(
+    generate_palette("red", "blend", n_colours = 3, blend_colour = "blue")
+  )
+})
+
+test_that("a colour as the modification blends towards it", {
+  expected <- c("#FF0000", "#990066", "#3300CC")
+  expect_no_message(out <- generate_palette("red", "blue", n_colours = 3))
+  expect_equal(out, expected)
+  expect_equal(generate_palette("red", "#0000FF", n_colours = 3), expected)
+  expect_equal(generate_palette("red", c(0, 0, 255), n_colours = 3), expected)
+  expect_equal(
+    generate_palette("red", "blue", n_colours = 3),
+    generate_palette("red", blend_colour = "blue", n_colours = 3)
+  )
+  expect_equal(
+    generate_palette(c(15, 75, 99), "#e8b92f", n_colours = 6),
+    generate_palette(c(15, 75, 99), blend_colour = "#e8b92f", n_colours = 6)
+  )
+})
+
+test_that("blending towards an out-of-range rgb colour errors", {
+  expect_error(
+    generate_palette("red", c(0, 0, 300)),
+    class = "monochromeR_error_rgb_range"
+  )
+})
+
+test_that("a colour modification and a blend_colour together error", {
+  expect_error(
+    generate_palette("red", "green", blend_colour = "blue"),
+    class = "monochromeR_error_modification_clash"
+  )
+  expect_error(
+    generate_palette("red", "go_sideways", blend_colour = "blue"),
+    class = "monochromeR_error_modification"
+  )
 })
 
 test_that("blend_colour can be a hex code or rgb vector", {
@@ -225,8 +261,10 @@ test_that("blend_colour overrides the modification argument", {
 })
 
 test_that("modification = 'blend' without blend_colour errors", {
-  # bg_col is never set in this case
-  expect_error(generate_palette("red", "blend", n_colours = 3))
+  expect_error(
+    generate_palette("red", "blend", n_colours = 3),
+    class = "monochromeR_error_blend_without_colour"
+  )
 })
 
 # US spelling -----------------------------------------------------------------
@@ -253,10 +291,90 @@ test_that("invalid modification errors", {
     generate_palette("red", "go_sideways", n_colours = 3),
     class = "monochromeR_error_modification"
   )
+  expect_error(
+    generate_palette("red", c("go_darker", "go_lighter")),
+    class = "monochromeR_error_modification"
+  )
+  expect_error(
+    generate_palette("red", NA),
+    class = "monochromeR_error_modification"
+  )
+  expect_error(
+    generate_palette("red", c(1, 2)),
+    class = "monochromeR_error_modification"
+  )
 })
 
 test_that("missing modification without blend_colour errors", {
-  expect_error(generate_palette("red", n_colours = 3))
+  expect_error(
+    generate_palette("red", n_colours = 3),
+    class = "monochromeR_error_missing_modification"
+  )
+})
+
+test_that("n_colours must be a whole number of 1 or more", {
+  for (bad in list(0, -1, 2.5, NA, Inf, "5", c(3, 4), NULL)) {
+    expect_error(
+      generate_palette("red", "go_darker", n_colours = bad),
+      class = "monochromeR_error_n_colours"
+    )
+  }
+  expect_length(generate_palette("red", "go_darker", n_colours = 1), 1)
+  expect_length(generate_palette("red", "go_darker", n_colours = 4L), 4)
+  expect_length(generate_palette("red", "go_darker", n_colours = 4.0), 4)
+})
+
+test_that("logical arguments must be TRUE or FALSE", {
+  expect_error(
+    generate_palette("red", "go_darker", view_palette = "yes"),
+    class = "monochromeR_error_not_flag"
+  )
+  expect_error(
+    generate_palette("red", "go_darker", view_labels = NA),
+    class = "monochromeR_error_not_flag"
+  )
+  expect_error(
+    generate_palette("red", "go_darker", view_contrast = c(TRUE, FALSE)),
+    class = "monochromeR_error_not_flag"
+  )
+})
+
+test_that("view arguments set without view_palette = TRUE give a message", {
+  expect_message(
+    generate_palette("red", "go_darker", view_labels = FALSE),
+    class = "monochromeR_message_unused_argument"
+  )
+  expect_message(
+    generate_palette("red", "go_darker", view_contrast = TRUE),
+    class = "monochromeR_message_unused_argument"
+  )
+  expect_message(
+    with_null_device(generate_palette(
+      "red",
+      "go_darker",
+      view_palette = TRUE,
+      view_labels = FALSE,
+      view_contrast = TRUE
+    )),
+    class = "monochromeR_message_unused_argument"
+  )
+})
+
+test_that("defaults and meaningful settings don't give a message", {
+  expect_no_message(generate_palette("red", "go_darker"))
+  expect_no_message(with_null_device(
+    generate_palette("red", "go_darker", view_palette = TRUE)
+  ))
+  expect_no_message(with_null_device(
+    generate_palette("red", "go_darker", view_palette = TRUE, view_labels = FALSE)
+  ))
+  expect_no_message(with_null_device(generate_palette(
+    "red",
+    "go_darker",
+    view_palette = TRUE,
+    view_labels = TRUE,
+    view_contrast = FALSE
+  )))
 })
 
 test_that("invalid colour errors", {
@@ -382,6 +500,13 @@ test_that("blending a colour with itself warns", {
   )
 })
 
+test_that("blending towards the same colour via modification warns", {
+  expect_warning(
+    generate_palette("red", "#FF0000"),
+    class = "monochromeR_warning_no_room"
+  )
+})
+
 test_that("possible directions don't warn", {
   expect_no_warning(generate_palette("white", "go_darker"))
   expect_no_warning(generate_palette("black", "go_lighter"))
@@ -400,7 +525,7 @@ test_that("a single colour palette never warns", {
 })
 
 test_that("view_contrast is on by default when viewing the palette", {
-  local_mocked_bindings(view_palette = function(
+  local_mocked_bindings(build_palette_plot = function(
     monochrome_palette,
     view_labels,
     view_contrast

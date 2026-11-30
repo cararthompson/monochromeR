@@ -70,6 +70,36 @@ test_that("numeric rgb vectors are returned as named doubles", {
   )
 })
 
+test_that("NA is not read as a colour", {
+  # col2rgb(NA) would otherwise give transparent white
+  expect_error(
+    colour_to_rgb(NA_character_, "x"),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_false(is_colour_string(NA_character_))
+})
+
+test_that("is_colour_string() and looks_like_colour() recognise colours", {
+  expect_true(is_colour_string("red"))
+  expect_true(is_colour_string("#FF0000"))
+  expect_false(is_colour_string("go_darker"))
+  expect_false(is_colour_string(c("red", "blue")))
+  expect_false(is_colour_string(1))
+  expect_true(looks_like_colour("red"))
+  expect_true(looks_like_colour(c(0, 0, 300)))
+  expect_false(looks_like_colour(c(0, 0)))
+  expect_false(looks_like_colour(NULL))
+})
+
+test_that("check_flag() and check_n_colours() name the argument", {
+  my_flag <- "yes"
+  err <- rlang::catch_cnd(check_flag(my_flag))
+  expect_s3_class(err, "monochromeR_error_not_flag")
+  expect_match(conditionMessage(err), "my_flag")
+  expect_no_error(check_flag(TRUE))
+  expect_no_error(check_n_colours(7))
+})
+
 test_that("unrecognised colour strings error", {
   expect_error(
     colour_to_rgb("foo", "test_colour"),

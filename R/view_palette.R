@@ -10,6 +10,8 @@
 #' text and over 3:1 for shapes. See [contrast_ratio()].
 #' Ratios are rounded down to one decimal place, so they never overstate the contrast
 #' (e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
+#' Setting `view_contrast` with `view_labels = FALSE` gives a message, as it
+#' has no effect.
 #'
 #' @section Font:
 #' Text is shown in Karla, which is bundled with the package, when the plot is
@@ -32,6 +34,71 @@ view_palette <- function(
   view_labels = TRUE,
   view_contrast = TRUE
 ) {
+  check_palette(monochrome_palette)
+  check_flag(view_labels)
+  check_flag(view_contrast)
+  inform_unused_view_args(
+    view_palette = TRUE,
+    view_labels,
+    labels_set = FALSE,
+    contrast_set = !missing(view_contrast)
+  )
+
+  build_palette_plot(monochrome_palette, view_labels, view_contrast)
+}
+
+# Internal helpers ------------------------------------------------------------
+
+check_palette <- function(monochrome_palette, call = rlang::caller_env()) {
+  if (!is.character(monochrome_palette) || length(monochrome_palette) == 0) {
+    mr_abort(
+      c(
+        paste(
+          "{.arg monochrome_palette} must be a vector of hex colour codes",
+          "and/or colour names, such as the output of {.fn generate_palette}."
+        ),
+        "x" = supplied_description(monochrome_palette)
+      ),
+      class = "palette",
+      call = call
+    )
+  }
+  colours_to_hex(monochrome_palette, "monochrome_palette", call = call)
+  invisible()
+}
+
+# Let users know when view_labels / view_contrast have been set explicitly
+# but have no effect. Defaults never trigger this.
+inform_unused_view_args <- function(
+  view_palette,
+  view_labels,
+  labels_set,
+  contrast_set
+) {
+  if (!view_palette) {
+    unused <- c("view_labels", "view_contrast")[c(labels_set, contrast_set)]
+    if (length(unused) > 0) {
+      mr_inform(
+        paste(
+          "{.arg {unused}} only {?has/have} an effect when",
+          "{.code view_palette = TRUE}."
+        ),
+        class = "unused_argument"
+      )
+    }
+  } else if (!view_labels && contrast_set) {
+    mr_inform(
+      paste(
+        "{.arg view_contrast} only has an effect when",
+        "{.code view_labels = TRUE}."
+      ),
+      class = "unused_argument"
+    )
+  }
+  invisible()
+}
+
+build_palette_plot <- function(monochrome_palette, view_labels, view_contrast) {
   font <- palette_font()
 
   palette_tiles <- ggplot2::ggplot() +

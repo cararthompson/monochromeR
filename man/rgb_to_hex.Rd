@@ -7,7 +7,8 @@
 rgb_to_hex(x)
 }
 \arguments{
-\item{x}{A matrix of red, blue and green values}
+\item{x}{Red, green and blue values between 0 and 255: either a vector of
+length 3 (e.g. \code{c(15, 75, 99)}) or the matrix returned by \code{\link[=rgba_to_rgb]{rgba_to_rgb()}}.}
 }
 \value{
 A corresponding hex colour code
@@ -18,5 +19,7 @@ Converts RGB values to hex colour code
 \examples{
 temp_rgb_matrix <- rgba_to_rgb(c(52, 46, 39, 0.8))
 rgb_to_hex(temp_rgb_matrix)
+
+rgb_to_hex(c(15, 75, 99))
 
 }
