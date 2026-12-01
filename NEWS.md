@@ -55,6 +55,15 @@
   3:1 for shapes (otherwise, consider adding an outline). Ratios are rounded
   down, so accessibility thresholds are never overstated.
 
+* `view_palette()` and `generate_palette()` gain `contrast_colours`, to check
+  the palette's contrast against your own colours rather than black and white,
+  e.g. `view_palette(palette, contrast_colours = c("#2C3D4F", "#F5F0E6"))`.
+  Give one or two colours: the labels are written in those colours and show
+  the contrast ratio against each (e.g. 'vs #2C3D4F'), or the colours' names
+  if the vector is named (e.g. `c(text = , background = )`). Using your
+  plot's background colour shows how well shapes in each colour would stand
+  out against it.
+
 * Palettes are now displayed in Karla, which is bundled with the package
   (SIL Open Font License 1.1), on graphics devices that support it (ragg,
   including RStudio's AGG backend, and svglite). Other devices, such as
