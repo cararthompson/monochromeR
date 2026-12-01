@@ -21,10 +21,10 @@ a second colour. Colours can be provided as a vector of rgb values
 (e.g. `c(15, 75, 99)`), a hex colour code (e.g. `#0F4B63`) or a
 recognised colour name (e.g. `"purple"`).
 
-The package can also display any palette in the plot window, with or
-without hex colour code labels. By default, the labels show how well
-black and white text contrast with each colour, to help you check your
-palette is accessible.
+The package can also be use to display any palette as a ggplot object in
+the plot window, with or without hex colour code labels. By default, the
+labels also show how well black and white contrast with each colour, to
+help you check the accessibility of your palette.
 
 ## How can I use it?
 
@@ -47,7 +47,7 @@ recognised colour names rather than hex codes or rgb values.
 library(monochromeR)
 
 generate_palette(
-  "purple",
+  "navy",
   modification = "go_lighter",
   n_colours = 5,
   view_palette = TRUE
@@ -56,14 +56,14 @@ generate_palette(
 
 ![](README_files/figure-gfm/unnamed-chunk-1-1.png)<!-- -->
 
-    ## [1] "#A020F0" "#B34CF3" "#C679F6" "#D9A5F9" "#ECD2FC"
+    ## [1] "#000080" "#323299" "#6666B2" "#9999CC" "#CCCCE5"
 
 The functions allow for British spelling and US spelling of
 colour/color.
 
 ``` r
 generate_palette(
-  "purple",
+  "navy",
   modification = "go_darker",
   n_colors = 5,
   view_palette = TRUE,
@@ -73,15 +73,15 @@ generate_palette(
 
 ![](README_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
 
-    ## [1] "#A020F0" "#8019C0" "#601390" "#3F0C5F" "#200630"
+    ## [1] "#000080" "#000066" "#00004C" "#000033" "#000019"
 
 With more colours, the hex codes get harder to view in the plot. They
 are printed in the console when the function is called on its own, and
 can also be assigned to an object for later use.
 
 ``` r
-purple_palette <- generate_palette(
-  "purple",
+navy_palette <- generate_palette(
+  "navy",
   modification = "go_both_ways",
   n_colours = 20,
   view_palette = TRUE,
@@ -92,20 +92,20 @@ purple_palette <- generate_palette(
 ![](README_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
 
 ``` r
-purple_palette
+navy_palette
 ```
 
-    ##  [1] "#ECD2FC" "#E4BFFA" "#DCACF9" "#D49AF8" "#CC87F6" "#C474F5" "#BC61F4"
-    ##  [8] "#B44EF3" "#AB3CF1" "#A429F0" "#991EE5" "#8B1BD1" "#7E19BD" "#7016A9"
-    ## [15] "#631395" "#551180" "#480E6C" "#3A0B58" "#2D0944" "#200630"
+    ##  [1] "#CCCCE5" "#B6B6DA" "#A1A1D0" "#8B8BC5" "#7676BA" "#6060B0" "#4B4BA5"
+    ##  [8] "#35359A" "#202090" "#0A0A85" "#00007A" "#00006F" "#000065" "#00005A"
+    ## [15] "#00004F" "#000044" "#000039" "#00002F" "#000024" "#000019"
 
 To blend two colours together, give the second colour as the
 `modification`:
 
 ``` r
 generate_palette(
-  "purple",
-  "green",
+  "navy",
+  "pink",
   n_colours = 10,
   view_palette = TRUE,
   view_labels = FALSE
@@ -114,8 +114,8 @@ generate_palette(
 
 ![](README_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
 
-    ##  [1] "#A020F0" "#9133DA" "#8347C5" "#755BB0" "#676F9A" "#588385" "#4A9670"
-    ##  [8] "#3CAA5A" "#2EBE45" "#20D230"
+    ##  [1] "#000080" "#161186" "#2D228D" "#433394" "#5A449A" "#7155A1" "#8866A8"
+    ##  [8] "#9E77AE" "#B588B5" "#CC99BC"
 
 If you ask for something that isn’t possible, such as going lighter from
 white, `generate_palette()` will let you know, and the error messages
@@ -174,10 +174,17 @@ rgba_to_hex(c(hex_to_rgb("#0F4B63"), 0.7))
 
     ## [1] "#578191"
 
+``` r
+colours <- c("pink", "#2c3d4f")
+purrr::map_vec(colours, \(x) rgba_to_hex(c(hex_to_rgb(x), 0.7)))
+```
+
+    ## [1] "#FFD2DA" "#6B7783"
+
 ### View any palette, with or without labels
 
 ``` r
-view_palette(c("red", "yellow", "purple", "green"), view_labels = FALSE)
+view_palette(c("pink", "#2c3d4f", "orange", "darkgreen"), view_labels = FALSE)
 ```
 
 ![](README_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
@@ -211,11 +218,9 @@ view_palette(banana_palette)
 
 From version 0.3.0 onwards, the labels show the [WCAG contrast
 ratio](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
-between each colour and the black text above it (“vs black”) and the
-white text below it (“vs white”). For text, aim for a contrast over 7:1;
-for shapes, aim for a contrast over 3:1. If the contrast is lower,
-consider adding an outline to the shape. The ratios are rounded down, so
-they never overstate the contrast. To hide them, use
+between each colour and black and white. For text, aim for a contrast
+over 7:1; for shapes, aim for a contrast over 3:1. The ratios are
+rounded down, so they never overstate the contrast. To hide them, use
 `view_contrast = FALSE`.
 
 ``` r
@@ -242,10 +247,9 @@ contrast_ratio(banana_palette, against = "black")
     ##    unripe      ripe  overripe 
     ##  6.557701 11.411793  4.255915
 
-Palettes are displayed in
-[Karla](https://fonts.google.com/specimen/Karla), which comes bundled
-with the package, on graphics devices that support it (such as ragg,
-including RStudio’s AGG backend).
+Where colours have a contrast ratio lower than 3, adding an outline
+which does have sufficient contrast to the shape allows you to use them
+in a way that remains accessible (e.g. `geom_point` with `shape = 21`).
 
 ## Easily pass the output to functions which check accessibility
 
@@ -256,7 +260,7 @@ perceived by people with different visual perception. With
 of the colour, to allow users to easily see how readable the text is.
 
 ``` r
-view_palette(c("red", "yellow", "purple", "green"), view_labels = TRUE)
+view_palette(c("pink", "#2c3d4f", "orange", "darkgreen"), view_labels = TRUE)
 ```
 
 ![](README_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
@@ -332,19 +336,20 @@ Here’s a simple example, using `{monochromeR}`’s `generate_palette()` to
 create a colour palette on the fly within `ggplot()`.
 
 ``` r
-library(tidyverse)
+library(ggplot2)
 library(monochromeR)
 
-penguin_plot <- palmerpenguins::penguins %>%
+penguin_plot <- penguins |>
   ggplot() +
   geom_point(
     aes(
-      x = flipper_length_mm,
-      y = bill_length_mm,
-      colour = species,
-      size = body_mass_g
+      x = flipper_len,
+      y = bill_len,
+      fill = species,
+      size = body_mass
     ),
-    alpha = 0.8
+    alpha = 0.8,
+    shape = 21
   ) +
   labs(
     title = "Perfectly proportional penguins",
@@ -356,9 +361,13 @@ penguin_plot <- palmerpenguins::penguins %>%
     y = "Bill length (mm)"
   ) +
   scale_size(guide = "none") +
-  guides(colour = guide_legend(title = "")) +
   theme_minimal() +
-  theme(plot.subtitle = element_text(margin = margin(6, 0, 12, 0)))
+  theme(
+    text = element_text(family = "Karla"),
+    plot.subtitle = element_text(margin = margin(6, 0, 12, 0)),
+    legend.title = element_blank(),
+    legend.position = "top"
+  )
 
 penguin_plot
 ```
@@ -367,10 +376,10 @@ penguin_plot
 
 ``` r
 penguin_plot <- penguin_plot +
-  scale_colour_manual(
+  scale_fill_manual(
     values = generate_palette(
-      c(15, 75, 99),
-      modification = "go_both_ways",
+      "orange",
+      "go_both_ways",
       n_colours = 3
     )
   )
@@ -399,10 +408,37 @@ penguin_palette <- generate_palette(
 ![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
 
 ``` r
-penguin_plot +
-  scale_colour_manual(values = penguin_palette[c(1, 3, 5)]) +
+penguins |>
+  ggplot() +
+  geom_point(
+    aes(
+      x = flipper_len,
+      y = bill_len,
+      fill = species,
+      colour = species,
+      size = body_mass
+    ),
+    alpha = 0.8,
+    shape = 21,
+    stroke = 0.2
+  ) +
+  labs(
+    title = "Perfectly proportional penguins",
+    subtitle = paste(
+      "Each dot represents a penguin.",
+      "The bigger the dot, the heavier the penguin. Look at them go!"
+    ),
+    x = "Flipper length (mm)",
+    y = "Bill length (mm)"
+  ) +
+  scale_size(guide = "none") +
+  scale_fill_manual(values = penguin_palette[c(1, 3, 5)]) +
+  scale_colour_manual(values = penguin_palette[c(8, 8, 1)]) +
   theme_minimal() +
   theme(
+    text = element_text(family = "Karla", colour = penguin_palette[2]),
+    legend.title = element_blank(),
+    legend.position = "top",
     plot.background = element_rect(
       fill = penguin_palette[8],
       colour = penguin_palette[8]
@@ -412,20 +448,34 @@ penguin_plot +
       fill = penguin_palette[8],
       colour = penguin_palette[8]
     ),
-    text = element_text(colour = penguin_palette[3]),
     axis.text = element_text(colour = penguin_palette[3]),
     plot.title = element_text(
       colour = penguin_palette[1],
       hjust = 0,
-      size = 16
+      size = rel(1.5),
+      face = "bold"
     ),
-    plot.subtitle = element_text(colour = penguin_palette[2], hjust = 0)
+    plot.subtitle = ggtext::element_textbox_simple(
+      colour = penguin_palette[2],
+      margin = margin(6, 0, 12, 0),
+      hjust = 0
+    ),
+    plot.margin = margin_auto(24)
   )
 ```
 
 ![](README_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
 
 ## Extra resources
+
+<h3>
+
+Accessibility in dataviz
+</h3>
+
+- Here’s [a talk I gave on the
+  topic](https://www.cararthompson.com/talks/on-brand-accessibility/),
+  with a bunch of resources listed under the slides
 
 ### Here are some resources I found helpful in making this package
 
