@@ -198,9 +198,9 @@ view_palette(c(
 
 ![](README_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
 
-From version 0.2.0 onwards, if you have created a named vector for your
-colours (which I highly recommend!), the names you have provided are
-displayed alongside the hex codes.
+If you have created a named vector for your colours (which I highly
+recommend!), the names you have provided are displayed alongside the hex
+codes.
 
 ``` r
 banana_palette <- c(
@@ -218,16 +218,30 @@ view_palette(banana_palette)
 
 From version 0.3.0 onwards, the labels show the [WCAG contrast
 ratio](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)
-between each colour and black and white. For text, aim for a contrast
-over 7:1; for shapes, aim for a contrast over 3:1. The ratios are
-rounded down, so they never overstate the contrast. To hide them, use
-`view_contrast = FALSE`.
+between each colour and black and white by default. For text, aim for a
+contrast over 7:1; for shapes, aim for a contrast over 3:1. The ratios
+are rounded down, so they never overstate the contrast. To hide them,
+use `view_contrast = FALSE`.
 
 ``` r
 view_palette(banana_palette, view_contrast = FALSE)
 ```
 
 ![](README_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
+
+To check the contrast ratios with other colours, specify up to two
+colours as `contrast_colours`. The labels are written in those colours,
+and show the contrast ratio against each. If you name them, the labels
+use the names you provide.
+
+``` r
+view_palette(
+  banana_palette,
+  contrast_colours = c(my_brand_blue = "#2c3d4f", "#ffffff")
+)
+```
+
+![](README_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
 
 To get the contrast ratios themselves, use `contrast_ratio()`. It
 compares each colour against white by default, or against any other
@@ -247,86 +261,37 @@ contrast_ratio(banana_palette, against = "black")
     ##    unripe      ripe  overripe 
     ##  6.557701 11.411793  4.255915
 
+``` r
+contrast_ratio(banana_palette, against = "#2c3d4f")
+```
+
+    ##   unripe     ripe overripe 
+    ## 3.474289 6.046000 2.254796
+
 Where colours have a contrast ratio lower than 3, adding an outline
 which does have sufficient contrast to the shape allows you to use them
 in a way that remains accessible (e.g. `geom_point` with `shape = 21`).
 
 ## Easily pass the output to functions which check accessibility
 
-Version 0.1.3 onwards exports a ggplot object, which can be passed to
-functions such as colorblindr::cvd_grid() to check how the palette is
-perceived by people with different visual perception. With
-`view_labels = TRUE`, the labels are displayed in black and white on top
-of the colour, to allow users to easily see how readable the text is.
+The exported palette-viewing plot is a ggplot object, which can be
+passed to functions such as `colorblindr::cvd_grid()` to check how the
+palette is perceived by people with different types of colour blindness.
+With `view_labels = TRUE`, the labels are displayed in black and white
+on top of the colour, to allow users to easily see how readable the text
+is.
 
 ``` r
 view_palette(c("pink", "#2c3d4f", "orange", "darkgreen"), view_labels = TRUE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
 
 ``` r
 colorblindr::cvd_grid()
 ```
 
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-    ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
-    ## 'Karla' not found in PostScript font database
-
-![](README_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ## Worked examples: using `monochromeR` within datavisualisations
 
@@ -372,7 +337,7 @@ penguin_plot <- penguins |>
 penguin_plot
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
 
 ``` r
 penguin_plot <- penguin_plot +
@@ -387,7 +352,7 @@ penguin_plot <- penguin_plot +
 penguin_plot
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-15-2.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-16-2.png)<!-- -->
 
 ### Creating a unified aesthetic across all aspects of the dataviz
 
@@ -405,7 +370,7 @@ penguin_palette <- generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
 
 ``` r
 penguins |>
@@ -464,7 +429,7 @@ penguins |>
   )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
 
 ## Extra resources
 

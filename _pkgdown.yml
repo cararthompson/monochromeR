@@ -1,5 +1,14 @@
 template:
   bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    pkgdown-nav-height: 100px
+    primary: "#2C3D4F"
+    link: "#28A569"
+    dropdown-link-color: "#FFFFFF"
+    fg: "#2C3D4F"
+    bg: "#FFFFFF"
+    heading_font: {google: "Bricolage Grotesque"}
 
 reference:
   - title: Create and view palettes

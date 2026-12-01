@@ -15,30 +15,55 @@ test_that("returns a ggplot", {
 test_that("palette_plot_data() has one row per colour", {
   plot_data <- palette_plot_data(unnamed_palette, view_contrast = FALSE)
   expect_s3_class(plot_data, "data.frame")
-  expect_named(plot_data, c("x", "fill", "black_label", "white_label"))
+  expect_named(plot_data, c("x", "fill", "label_1", "label_2"))
   expect_identical(plot_data$x, 1:3)
   expect_identical(plot_data$fill, unnamed_palette)
-  expect_identical(plot_data$black_label, unnamed_palette)
-  expect_identical(plot_data$white_label, unnamed_palette)
+  expect_identical(plot_data$label_1, unnamed_palette)
+  expect_identical(plot_data$label_2, unnamed_palette)
 })
 
 test_that("palette_plot_data() adds contrast ratios to the labels", {
   plot_data <- palette_plot_data(c("#FF0000", "#FFFFFF"), view_contrast = TRUE)
   expect_identical(
-    plot_data$black_label,
+    plot_data$label_1,
     c("#FF0000\nvs black\n5.2:1", "#FFFFFF\nvs black\n21.0:1")
   )
   expect_identical(
-    plot_data$white_label,
+    plot_data$label_2,
     c("#FF0000\nvs white\n3.9:1", "#FFFFFF\nvs white\n1.0:1")
   )
+})
+
+test_that("palette_plot_data() has one label column per contrast colour", {
+  one <- palette_plot_data("#FF0000", TRUE, contrast_colours = "#FFFFFF")
+  expect_named(one, c("x", "fill", "label_1"))
+  expect_identical(one$label_1, "#FF0000\nvs #FFFFFF\n3.9:1")
+
+  named <- palette_plot_data(
+    "#FF0000",
+    TRUE,
+    contrast_colours = c(text = "black", "white")
+  )
+  expect_identical(named$label_1, "#FF0000\nvs text\n5.2:1")
+  expect_identical(named$label_2, "#FF0000\nvs white\n3.9:1")
 })
 
 test_that("palette_plot_data() uses names in labels, not fills", {
   plot_data <- palette_plot_data(named_palette, view_contrast = FALSE)
   expect_null(names(plot_data$fill))
   expect_identical(plot_data$fill, unname(named_palette))
-  expect_identical(plot_data$black_label[1], "\"unripe\"\n#89973d")
+  expect_identical(plot_data$label_1[1], "\"unripe\"\n#89973d")
+})
+
+test_that("contrast_colour_names() uses names where given", {
+  expect_identical(
+    contrast_colour_names(c("black", "#F5F0E6")),
+    c("black", "#F5F0E6")
+  )
+  expect_identical(
+    unname(contrast_colour_names(c(text = "black", "#F5F0E6"))),
+    c("text", "#F5F0E6")
+  )
 })
 
 test_that("palette_labels() shows any names above the hex codes", {
@@ -50,7 +75,8 @@ test_that("palette_labels() shows any names above the hex codes", {
 })
 
 test_that("the label and title layers are lists of plot components", {
-  expect_length(palette_label_layers(""), 2)
+  expect_length(palette_label_layers(c("black", "white"), ""), 2)
+  expect_length(palette_label_layers("black", ""), 1)
   expect_length(contrast_title_layers(), 2)
 })
 
@@ -218,6 +244,97 @@ test_that("view_contrast = FALSE hides the contrast ratios and title", {
   expect_null(p$labels$subtitle)
 })
 
+# contrast_colours ------------------------------------------------------------
+
+test_that("labels are written in the contrast colours", {
+  built <- ggplot2::ggplot_build(view_palette(
+    c("#FF0000", "#FFFFFF"),
+    contrast_colours = c("#2C3D4F", "#F5F0E6")
+  ))
+  expect_equal(unique(built$data[[2]]$colour), "#2C3D4F")
+  expect_equal(unique(built$data[[3]]$colour), "#F5F0E6")
+  expect_equal(unique(built$data[[2]]$y), 1.2)
+  expect_equal(unique(built$data[[3]]$y), 0.8)
+  expect_equal(
+    built$data[[2]]$label,
+    paste0(
+      c("#FF0000", "#FFFFFF"),
+      "\nvs #2C3D4F\n",
+      format_contrast_ratio(contrast_ratio(c("#FF0000", "#FFFFFF"), "#2C3D4F"))
+    )
+  )
+})
+
+test_that("default contrast colours are black and white", {
+  built <- ggplot2::ggplot_build(view_palette(unnamed_palette))
+  expect_equal(unique(built$data[[2]]$colour), "black")
+  expect_equal(unique(built$data[[3]]$colour), "white")
+})
+
+test_that("a single contrast colour gives one label in the middle", {
+  p <- view_palette(
+    unnamed_palette,
+    contrast_colours = c(background = "#F5F0E6")
+  )
+  built <- ggplot2::ggplot_build(p)
+  expect_length(p$layers, 2)
+  expect_equal(unique(built$data[[2]]$y), 1)
+  expect_true(all(grepl("vs background\n", built$data[[2]]$label)))
+})
+
+test_that("contrast colours are used without contrast ratios", {
+  built <- ggplot2::ggplot_build(view_palette(
+    unnamed_palette,
+    view_contrast = FALSE,
+    contrast_colours = "#F5F0E6"
+  ))
+  expect_equal(built$data[[2]]$label, unnamed_palette)
+  expect_equal(unique(built$data[[2]]$colour), "#F5F0E6")
+})
+
+test_that("contrast_colors works as the US spelling", {
+  expect_identical(
+    ggplot2::ggplot_build(view_palette(
+      unnamed_palette,
+      contrast_colors = "navy"
+    ))$data,
+    ggplot2::ggplot_build(view_palette(
+      unnamed_palette,
+      contrast_colours = "navy"
+    ))$data
+  )
+})
+
+test_that("invalid contrast colours error", {
+  expect_error(
+    view_palette(unnamed_palette, contrast_colours = c("a", "b", "c")),
+    class = "monochromeR_error_contrast_colours"
+  )
+  expect_error(
+    view_palette(unnamed_palette, contrast_colours = c(0, 0, 0)),
+    class = "monochromeR_error_contrast_colours"
+  )
+  expect_error(
+    view_palette(unnamed_palette, contrast_colours = character(0)),
+    class = "monochromeR_error_contrast_colours"
+  )
+  expect_error(
+    view_palette(unnamed_palette, contrast_colours = "foo"),
+    class = "monochromeR_error_colour_name"
+  )
+})
+
+test_that("contrast_colours has no effect without labels, with a message", {
+  expect_message(
+    view_palette(
+      unnamed_palette,
+      view_labels = FALSE,
+      contrast_colours = "navy"
+    ),
+    class = "monochromeR_message_unused_argument"
+  )
+})
+
 test_that("accepts a generate_palette() call", {
   expect_s3_class(
     view_palette(generate_palette("pink", "go_darker", n_colours = 3)),
@@ -272,5 +389,20 @@ test_that("palettes with contrast ratios render as expected", {
       generate_palette("steelblue", "go_both_ways", n_colours = 7),
       view_contrast = TRUE
     )
+  )
+})
+
+test_that("palettes with custom contrast colours render as expected", {
+  skip_if_not_installed("vdiffr")
+  vdiffr::expect_doppelganger(
+    "custom contrast colours",
+    view_palette(
+      named_palette,
+      contrast_colours = c(text = "#2C3D4F", background = "#F5F0E6")
+    )
+  )
+  vdiffr::expect_doppelganger(
+    "single contrast colour",
+    view_palette(named_palette, contrast_colours = "#F5F0E6")
   )
 })

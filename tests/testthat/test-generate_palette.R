@@ -533,9 +533,11 @@ test_that("view_contrast is on by default when viewing the palette", {
   local_mocked_bindings(build_palette_plot = function(
     monochrome_palette,
     view_labels,
-    view_contrast
+    view_contrast,
+    contrast_colours
   ) {
     expect_true(view_contrast)
+    expect_identical(contrast_colours, c("black", "white"))
     ggplot2::ggplot()
   })
   with_null_device(generate_palette("red", "go_lighter", view_palette = TRUE))

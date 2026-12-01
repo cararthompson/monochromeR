@@ -40,9 +40,13 @@
 #' `view_palette = FALSE`) gives a message.
 #' @param view_contrast Logical. If `view_palette` and `view_labels` are TRUE,
 #' `view_contrast = TRUE` (the default) adds each colour's contrast ratio with
-#' black and white text to the labels. See [view_palette()].
-#' @param ... US spellings of the arguments above: `color`, `n_colors` and
-#' `blend_color`. Other argument names give an error.
+#' the label colours to the labels. See [view_palette()].
+#' @param contrast_colours The colours the labels are written in, and that
+#' the contrast ratios are calculated against: one or two recognised colour
+#' names and/or hex colour codes. Defaults to `c("black", "white")`. See
+#' [view_palette()].
+#' @param ... US spellings of the arguments above: `color`, `n_colors`,
+#' `blend_color` and `contrast_colors`. Other argument names give an error.
 #'
 #' @return A vector of hex colour codes making up the generated palette
 #' @export
@@ -67,11 +71,17 @@ generate_palette <- function(
   view_palette = FALSE,
   view_labels = TRUE,
   view_contrast = TRUE,
+  contrast_colours = c("black", "white"),
   ...
 ) {
   apply_us_spellings(
     list(...),
-    c(color = "colour", n_colors = "n_colours", blend_color = "blend_colour")
+    c(
+      color = "colour",
+      n_colors = "n_colours",
+      blend_color = "blend_colour",
+      contrast_colors = "contrast_colours"
+    )
   )
 
   col_rgb <- colour_to_rgb(colour, "colour")
@@ -79,11 +89,13 @@ generate_palette <- function(
   check_flag(view_palette)
   check_flag(view_labels)
   check_flag(view_contrast)
+  check_contrast_colours(contrast_colours)
   inform_unused_view_args(
     view_palette,
     view_labels,
     labels_set = !missing(view_labels),
-    contrast_set = !missing(view_contrast)
+    contrast_set = !missing(view_contrast),
+    contrast_colours_set = !missing(contrast_colours)
   )
 
   resolved <- resolve_modification(
@@ -113,7 +125,8 @@ generate_palette <- function(
     print(build_palette_plot(
       palette,
       view_labels = view_labels,
-      view_contrast = view_contrast
+      view_contrast = view_contrast,
+      contrast_colours = contrast_colours
     ))
   }
 

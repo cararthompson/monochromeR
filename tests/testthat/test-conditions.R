@@ -70,6 +70,10 @@ test_that("validation errors are worded helpfully", {
     generate_palette("red", "go_darker", view_palette = "yes")
   )
   expect_snapshot(error = TRUE, view_palette(c(15, 75, 99)))
+  expect_snapshot(
+    error = TRUE,
+    view_palette("red", contrast_colours = c("black", "white", "red"))
+  )
 })
 
 test_that("unused argument messages are worded helpfully", {
@@ -84,6 +88,14 @@ test_that("unused argument messages are worded helpfully", {
   )
   expect_snapshot(
     p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE)
+  )
+  expect_snapshot(
+    p <- view_palette(
+      "red",
+      view_labels = FALSE,
+      view_contrast = TRUE,
+      contrast_colours = "navy"
+    )
   )
 })
 
