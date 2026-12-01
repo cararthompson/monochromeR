@@ -31,7 +31,7 @@ palette_font <- function() {
   if (!is.null(user_font)) {
     return(user_font)
   }
-  if (device_supports_registered_fonts(current_device_name())) "Karla" else ""
+  if (supports_registered_fonts(current_device_name())) "Karla" else ""
 }
 
 # Name of the open device, or of the device that will open when a plot is drawn
@@ -44,7 +44,7 @@ current_device_name <- function() {
   device
 }
 
-device_supports_registered_fonts <- function(device) {
+supports_registered_fonts <- function(device) {
   if (identical(device, "RStudioGD")) {
     return(identical(getOption("RStudioGD.backend"), "ragg"))
   }

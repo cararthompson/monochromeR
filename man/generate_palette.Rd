@@ -16,41 +16,46 @@ generate_palette(
 )
 }
 \arguments{
-\item{colour}{The starting colour for the palette, which must be either be a recognised colour name (e.g. "white"),
-a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value, e.g. c(15, 75, 99)),
-with all values between 0 and 255.}
+\item{colour}{The starting colour for the palette, which must be either a
+recognised colour name (e.g. "white"), a hex colour code (e.g. "#ffffff")
+or vector of length 3 (red value, green value, blue value, e.g.
+\code{c(15, 75, 99)}), with all values between 0 and 255.}
 
 \item{modification}{Which way to take the palette: "go_darker",
 "go_lighter", "go_both_ways", or a colour to blend towards (a recognised
 colour name, hex colour code or vector of length 3, e.g. "blue"). "blend"
 also works, together with a \code{blend_colour}.
-With "go_both_ways", an odd \code{n_colours} puts the starting colour in the middle of the
-palette; an even \code{n_colours} splits it, giving \code{n_colours / 2} lighter and
-\code{n_colours / 2} darker colours either side of it.}
+With "go_both_ways", an odd \code{n_colours} puts the starting colour in the
+middle of the palette; an even \code{n_colours} splits it, giving
+\code{n_colours / 2} lighter and \code{n_colours / 2} darker colours either side of
+it.}
 
-\item{n_colours}{Number of colours (levels) required in the palette. Defaults to 3.
-A warning is given if the palette can't go in the requested direction (e.g.
-going lighter from white, or darker from black), as its colours would be identical.}
+\item{n_colours}{Number of colours (levels) required in the palette: a
+whole number of 1 or more. Defaults to 3. A warning is given if the palette
+can't go in the requested direction (e.g. going lighter from white, or
+darker from black), as its colours would be identical.}
 
 \item{blend_colour}{Optional. Another way to give the colour to blend
 towards; \code{generate_palette("red", blend_colour = "blue")} is the same as
 \code{generate_palette("red", "blue")}. If you also give a "go_darker",
 "go_lighter" or "go_both_ways" \code{modification}, \code{blend_colour} takes
-priority, with a message.
-Can be either be a recognised colour name (e.g. "white"),
-a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value, e.g. c(15, 75, 99)),
-with all values between 0 and 255.}
+priority, with a message. Can be either a recognised colour name (e.g.
+"white"), a hex colour code (e.g. "#ffffff") or vector of length 3 (red
+value, green value, blue value, e.g. \code{c(15, 75, 99)}), with all values
+between 0 and 255.}
 
-\item{view_palette}{Logical. \code{view_palette = TRUE} displays the palette in the plot window.}
+\item{view_palette}{Logical. \code{view_palette = TRUE} displays the palette in
+the plot window.}
 
-\item{view_labels}{Logical. If view_palette is set to TRUE, view_labels = FALSE determines whether or
-not the hex colour codes are shown on the palette displayed in the plot window.
-Setting \code{view_labels} or \code{view_contrast} when they have no effect (e.g.
-with \code{view_palette = FALSE}) gives a message.}
+\item{view_labels}{Logical. If \code{view_palette} is set to TRUE,
+\code{view_labels} determines whether or not the hex colour codes are shown on
+the palette displayed in the plot window. Setting \code{view_labels} or
+\code{view_contrast} when they have no effect (e.g. with
+\code{view_palette = FALSE}) gives a message.}
 
 \item{view_contrast}{Logical. If \code{view_palette} and \code{view_labels} are TRUE,
-\code{view_contrast = TRUE} (the default) adds each colour's contrast ratio with black
-and white text to the labels. See \code{\link[=view_palette]{view_palette()}}.}
+\code{view_contrast = TRUE} (the default) adds each colour's contrast ratio with
+black and white text to the labels. See \code{\link[=view_palette]{view_palette()}}.}
 
 \item{...}{US spellings of the arguments above: \code{color}, \code{n_colors} and
 \code{blend_color}. Other argument names give an error.}
@@ -60,11 +65,11 @@ A vector of hex colour codes making up the generated palette
 }
 \description{
 This function allows users generate a monochrome colour palette
-containing any number of colours, starting from the colour they specify. The \code{modification}
-parameter can be set to make the palette go darker, lighter, or both
-ways from the starting colour. The function also allows users to create
-a palette that goes from one colour to another, by giving a colour as the
-\code{modification} (e.g. \code{generate_palette("red", "blue")}).
+containing any number of colours, starting from the colour they specify.
+The \code{modification} parameter can be set to make the palette go darker,
+lighter, or both ways from the starting colour. The function also allows
+users to create a palette that goes from one colour to another, by giving a
+colour as the \code{modification} (e.g. \code{generate_palette("red", "blue")}).
 }
 \examples{
 generate_palette("red",

@@ -108,7 +108,7 @@ test_that("named palettes are labelled with names and hex codes", {
   expect_equal(unname(built$data[[3]]$label), expected)
 })
 
-test_that("view_contrast adds contrast with black/white text to the matching label", {
+test_that("view_contrast adds contrast with black/white text to its label", {
   built <- ggplot2::ggplot_build(view_palette(
     c("#FF0000", "#FFFFFF"),
     view_contrast = TRUE
@@ -157,7 +157,11 @@ test_that("view_contrast adds a title explaining what to aim for", {
 
 test_that("view_contrast has no effect without labels, with a message", {
   expect_message(
-    p <- view_palette(unnamed_palette, view_labels = FALSE, view_contrast = TRUE),
+    p <- view_palette(
+      unnamed_palette,
+      view_labels = FALSE,
+      view_contrast = TRUE
+    ),
     class = "monochromeR_message_unused_argument"
   )
   expect_no_message(view_palette(unnamed_palette, view_labels = FALSE))

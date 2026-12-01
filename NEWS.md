@@ -1,4 +1,4 @@
-# monochromeR (development version)
+# monochromeR 0.3.0
 
 ## Breaking changes
 
@@ -21,6 +21,14 @@
   white). Code that relied on invalid values happening to work will now
   error.
 
+* Misspelled or unknown argument names now give an error, with a suggestion
+  for likely typos (e.g. `n_colurs = 5` suggests `n_colours`). Previously,
+  they were silently ignored. US spellings (`color`, `n_colors`,
+  `blend_color`, `color_rgba`, `background_color`) still work, but supplying
+  both spellings of the same argument (e.g. `background_colour` and
+  `background_color`) is now an error rather than one silently taking
+  priority.
+
 ## New features
 
 * `generate_palette()` can blend from one colour to another by giving the
@@ -29,28 +37,22 @@
   supplied a blend_colour" message now only appears when `blend_colour`
   overrides a "go_darker", "go_lighter" or "go_both_ways" `modification`.
 
-* Clearer errors when `modification` is missing, when `modification = "blend"`
-  is used without a `blend_colour`, and when `modification` isn't recognised
-  (with a suggestion for likely typos, e.g. "go_lighte").
-
-* Setting `view_labels` or `view_contrast` where they have no effect (e.g.
-  without `view_palette = TRUE`) now gives a short message.
-
 * New `contrast_ratio()` calculates the WCAG 2 contrast ratio between each
   colour in a palette and a comparison colour (white by default), e.g.
-  `contrast_ratio(generate_palette("steelblue", "go_darker", 5), against = "black")`.
+  `contrast_ratio(generate_palette("steelblue", "go_darker", 5), "black")`.
 
 * `view_palette()` and `generate_palette()` gain `view_contrast`. When `TRUE`,
   each label shows the colour's WCAG contrast ratio with its text colour,
   labelled "vs black" (black text, above) and "vs white" (white text, below).
   A "Contrast check" title explains what to aim for: over 7:1 for text, over
-  3:1 for shapes (otherwise, consider adding an outline).
+  3:1 for shapes (otherwise, consider adding an outline). Ratios are rounded
+  down, so accessibility thresholds are never overstated.
 
 * Palettes are now displayed in Karla, which is bundled with the package
   (SIL Open Font License 1.1), on graphics devices that support it (ragg,
-  including RStudio's AGG backend, and svglite). Other devices, such as `pdf()`,
-  use their default font. Set `options(monochromeR.font = )` to choose. Ratios are rounded down so accessibility
-  thresholds are never overstated.
+  including RStudio's AGG backend, and svglite). Other devices, such as
+  `pdf()`, use their default font. Set `options(monochromeR.font = )` to
+  choose.
 
 ## Changes to defaults
 
@@ -65,6 +67,13 @@
   direction, e.g. going lighter from white, darker from black, or blending a
   colour with itself, as the palette's colours would be identical.
 
+* Clearer errors when `modification` is missing, when `modification = "blend"`
+  is used without a `blend_colour`, and when `modification` isn't recognised
+  (with a suggestion for likely typos, e.g. "go_lighte").
+
+* Setting `view_labels` or `view_contrast` where they have no effect (e.g.
+  without `view_palette = TRUE`) now gives a short message.
+
 * `hex_to_rgb()` now accepts a vector of colours and keeps their names.
 
 * Out-of-range (including negative) RGB values now give a helpful error.
@@ -78,12 +87,15 @@
   (`monochromeR_error`, `monochromeR_warning` or `monochromeR_message`).
   Errors name the function you called, e.g. `generate_palette()`.
 
-* Misspelled or unknown argument names now give an error, with a suggestion
-  for likely typos (e.g. `n_colurs = 5` suggests `n_colours`). Previously,
-  they were silently ignored. US spellings (`color`, `n_colors`,
-  `blend_color`, `color_rgba`, `background_color`) still work, but supplying
-  both spellings of the same argument (e.g. `background_colour` and
-  `background_color`) is now an error rather than one silently taking
-  priority.
+## Internal changes
 
-* Added a test suite, including visual tests of `view_palette()` with vdiffr.
+* The package has been refactored following tidyverse conventions, without
+  changing the palettes it creates or how they're displayed:
+  `generate_palette()` and `view_palette()` are now built from small,
+  single-purpose internal helpers, palette colours are calculated in a
+  vectorised way, and the code is formatted with air and checked with lintr.
+
+* Added a test suite, including visual tests of `view_palette()` with vdiffr,
+  and GitHub Actions for R CMD check and test coverage.
+
+* Requires R 4.1.0 or later.

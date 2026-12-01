@@ -1,9 +1,8 @@
 # US spellings ----------------------------------------------------------------
 #
 # Functions that accept US spellings take them through `...`, and call
-# apply_us_spellings() first thing, e.g.
-#
-#   apply_us_spellings(list(...), c(color = "colour", n_colors = "n_colours"))
+# apply_us_spellings() first thing, giving it `list(...)` and a named vector
+# mapping each US spelling to its UK argument, e.g. `c(color = "colour")`.
 #
 # It checks that everything in `...` is a US spelling the function knows
 # about (suggesting the closest argument name for typos), then assigns each
@@ -86,11 +85,11 @@ suggest_arguments <- function(unknown, valid, max_distance = 3) {
   for (arg in unknown) {
     distances <- utils::adist(arg, valid, ignore.case = TRUE)
     if (min(distances) <= max_distance) {
-      closest <- valid[which.min(distances)]
       hints <- c(
         hints,
         i = cli::format_inline(
-          "Did you mean {.arg {closest}} instead of {.arg {arg}}?"
+          "Did you mean {.arg {valid[which.min(distances)]}}",
+          " instead of {.arg {arg}}?"
         )
       )
     }

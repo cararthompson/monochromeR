@@ -217,6 +217,12 @@ test_that("invalid colours error", {
     hex_to_rgb(c("red", "foo")),
     class = "monochromeR_error_colour_name"
   )
-  expect_error(hex_to_rgb(NA_character_), class = "monochromeR_error_colour_name")
-  expect_error(hex_to_rgb(c(15, 75, 99)), class = "monochromeR_error_colour_type")
+  expect_error(
+    hex_to_rgb(NA_character_),
+    class = "monochromeR_error_colour_name"
+  )
+  expect_error(
+    hex_to_rgb(c(15, 75, 99)),
+    class = "monochromeR_error_colour_type"
+  )
 })

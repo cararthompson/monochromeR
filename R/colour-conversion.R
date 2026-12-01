@@ -1,12 +1,14 @@
 #' Converts RGBA to RGB (helper function)
 #'
-#' @param colour_rgba A vector of length 4: c(red value, green value, blue value, alpha).
-#' All colour values must be between 0 and 255. Alpha must be between 0 and 1.
-#' @param background_colour Defaults to white. Users can specify a different colour to get
-#' the hex code for their original colour blended with a specified background colour.
-#' `background_colour` must either be a recognised colour name (e.g. "white"),
-#' a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value),
-#' with all values between 0 and 255. The default value is white ("#ffffff").
+#' @param colour_rgba A vector of length 4:
+#' `c(red value, green value, blue value, alpha)`. All colour values must be
+#' between 0 and 255. Alpha must be between 0 and 1.
+#' @param background_colour Defaults to white. Users can specify a different
+#' colour to get the hex code for their original colour blended with a
+#' specified background colour. `background_colour` must either be a
+#' recognised colour name (e.g. "white"), a hex colour code (e.g. "#ffffff")
+#' or vector of length 3 (red value, green value, blue value), with all values
+#' between 0 and 255. The default value is white ("#ffffff").
 #' @param ... US spellings of the arguments above: `color_rgba` and
 #' `background_color`. Other argument names give an error.
 #'
@@ -61,7 +63,7 @@ rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
   bg_col_rgb <- colour_to_rgb(background_colour, "background_colour")
 
   # get new colour
-  new_col <- matrix(
+  matrix(
     c(
       (1 - alpha) * bg_col_rgb[1] + alpha * colour_rgba[1],
       (1 - alpha) * bg_col_rgb[2] + alpha * colour_rgba[2],
@@ -71,7 +73,6 @@ rgba_to_rgb <- function(colour_rgba, background_colour = "#ffffff", ...) {
     ncol = 1,
     dimnames = list(c("red", "green", "blue"))
   )
-  return(new_col)
 }
 
 
@@ -146,15 +147,9 @@ hex_to_rgb <- function(x) {
 }
 
 
-#' rgba_to_hex
+#' Converts RGBA to a hex colour code
 #'
-#' @param colour_rgba A vector of length 4: c(red value, green value, blue value, alpha).
-#' All colour values must be between 0 and 255. Alpha must be between 0 and 1.
-#' @param background_colour Defaults to white. Users can specify a different colour to get
-#' the hex code for their original colour blended with a specified background colour.
-#' `background_colour` must either be a recognised colour name (e.g. "white"),
-#' a hex colour code (e.g. "#ffffff") or vector of length 3 (red value, green value, blue value),
-#' with all values between 0 and 255. The default value is white ("#ffffff").
+#' @inheritParams rgba_to_rgb
 #' @param ... US spellings of the arguments above: `color_rgba` and
 #' `background_color`. Other argument names give an error.
 #'
@@ -175,7 +170,5 @@ rgba_to_hex <- function(colour_rgba, background_colour = "#ffffff", ...) {
 
   new_col <- rgba_to_rgb(colour_rgba, background_colour)
 
-  new_col_hex <- rgb_to_hex(new_col)
-
-  return(new_col_hex)
+  rgb_to_hex(new_col)
 }

@@ -1,6 +1,6 @@
 Package: monochromeR
 Title: Easily Create, View and Use Monochrome Colour Palettes
-Version: 0.2.0.9000
+Version: 0.3.0
 Authors@R: c(
     person(given = "Cara",
            family = "Thompson",
@@ -10,9 +10,11 @@ Authors@R: c(
     person(given = "The Karla Project Authors",
            role = "cph",
            comment = "Karla font, bundled in inst/fonts/karla under the SIL Open Font License 1.1"))
-Description: Generate a monochrome palette from a starting colour 
-    for a specified number of colours. The package can also be used to display 
-    colour palettes in the plot window, with or without hex codes and colour labels.
+Description: Generate a monochrome palette from a starting colour
+    for a specified number of colours, going lighter, darker, both ways, or
+    blending towards a second colour. The package can also be used to display
+    colour palettes in the plot window, with or without hex codes, colour
+    labels and WCAG contrast ratios against black and white text.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: false

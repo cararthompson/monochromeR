@@ -5,3 +5,7 @@
 ^README_files
 ^\.lintr$
 ^air\.toml$
+^\.github$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

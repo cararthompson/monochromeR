@@ -74,14 +74,14 @@ test_that("colour can be a name, hex code or rgb vector", {
 
 # go_both_ways ----------------------------------------------------------------
 
-test_that("go_both_ways goes lighter then darker, with the input colour in the middle", {
+test_that("go_both_ways goes lighter then darker, input colour in the middle", {
   expect_equal(
     generate_palette("red", "go_both_ways", n_colours = 5),
     c("#FFCCCC", "#FF6666", "#FF0000", "#990000", "#330000")
   )
 })
 
-test_that("go_both_ways with an even number of colours splits the input colour", {
+test_that("go_both_ways with an even n_colours splits the input colour", {
   expect_equal(
     generate_palette("red", "go_both_ways", n_colours = 2),
     c("#FFCCCC", "#330000")
@@ -99,7 +99,7 @@ test_that("go_both_ways with an even number of colours splits the input colour",
   )
 })
 
-test_that("go_both_ways with an odd number of colours is unchanged from v0.2.0", {
+test_that("go_both_ways with an odd n_colours is unchanged from v0.2.0", {
   # The pre-0.3.0 algorithm, kept here to prove odd-n palettes are identical
   old_go_both_ways <- function(colour, n_colours) {
     col_rgb <- colour_to_rgb(colour, "colour")
@@ -134,7 +134,7 @@ test_that("go_both_ways with an odd number of colours is unchanged from v0.2.0",
   }
 })
 
-test_that("go_both_ways is symmetric in lightness either side of the input colour", {
+test_that("go_both_ways is symmetric in lightness around the input colour", {
   for (n in 2:9) {
     out <- generate_palette("red", "go_both_ways", n_colours = n)
     k <- floor(n / 2)
@@ -160,7 +160,7 @@ test_that("go_both_ways returns the requested number of colours", {
   )
 })
 
-test_that("go_both_ways never returns NA, even for very light or dark colours", {
+test_that("go_both_ways never returns NA, even for very light/dark colours", {
   white <- suppressWarnings(generate_palette(
     "white",
     "go_both_ways",
@@ -366,7 +366,12 @@ test_that("defaults and meaningful settings don't give a message", {
     generate_palette("red", "go_darker", view_palette = TRUE)
   ))
   expect_no_message(with_null_device(
-    generate_palette("red", "go_darker", view_palette = TRUE, view_labels = FALSE)
+    generate_palette(
+      "red",
+      "go_darker",
+      view_palette = TRUE,
+      view_labels = FALSE
+    )
   ))
   expect_no_message(with_null_device(generate_palette(
     "red",
@@ -482,7 +487,7 @@ test_that("going darker from black warns", {
   )
 })
 
-test_that("going both ways from white or black warns about the half that's stuck", {
+test_that("going both ways from white or black warns about the stuck half", {
   expect_warning(
     generate_palette("white", "go_both_ways", n_colours = 5),
     class = "monochromeR_warning_no_room"

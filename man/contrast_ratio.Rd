@@ -7,15 +7,16 @@
 contrast_ratio(colour, against = "white", ...)
 }
 \arguments{
-\item{colour}{The colours to check. Either a vector of recognised colour names
-and/or hex colour codes (e.g. \code{c("white", "#0F4B63")}), such as the output of
-\code{\link[=generate_palette]{generate_palette()}}, or a single vector of length 3 (red value, green value,
-blue value, e.g. \code{c(15, 75, 99)}), with all values between 0 and 255.}
+\item{colour}{The colours to check. Either a vector of recognised colour
+names and/or hex colour codes (e.g. \code{c("white", "#0F4B63")}), such as the
+output of \code{\link[=generate_palette]{generate_palette()}}, or a single vector of length 3 (red value,
+green value, blue value, e.g. \code{c(15, 75, 99)}), with all values between 0
+and 255.}
 
 \item{against}{The colour to compare against. Defaults to white. Must be a
-single recognised colour name (e.g. "black"), hex colour code (e.g. "#000000")
-or vector of length 3 (red value, green value, blue value), with all values
-between 0 and 255.}
+single recognised colour name (e.g. "black"), hex colour code (e.g.
+"#000000") or vector of length 3 (red value, green value, blue value), with
+all values between 0 and 255.}
 
 \item{...}{\code{color}, the US spelling of \code{colour}. Other argument names give
 an error.}
@@ -38,7 +39,8 @@ before comparing with these thresholds, round down.
 \examples{
 contrast_ratio("#767676")
 
-contrast_ratio(c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41"),
+contrast_ratio(
+  c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41"),
   against = "black"
 )
 

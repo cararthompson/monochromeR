@@ -64,12 +64,12 @@ colour_to_rgb <- function(
     col_rgb <- grDevices::col2rgb(colour)
   } else if (is.vector(colour) && is.numeric(colour) && length(colour) == 3) {
     if (anyNA(colour) || any(colour < 0 | colour > 255)) {
-      supplied <- paste(colour, collapse = ", ")
       monochromeR_stop(
         c(
           paste(
             "The values you provided for {.arg {colour_variable_name}}",
-            "({supplied}) are not all between 0 and 255."
+            "({paste(colour, collapse = \", \")})",
+            "are not all between 0 and 255."
           ),
           "i" = paste(
             "RGB values must be between 0 and 255",

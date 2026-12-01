@@ -7,18 +7,20 @@
 view_palette(monochrome_palette, view_labels = TRUE, view_contrast = TRUE)
 }
 \arguments{
-\item{monochrome_palette}{Vector of hex colour codes, or a \code{generate_palette()} call}
+\item{monochrome_palette}{Vector of hex colour codes and/or colour names,
+or a \code{generate_palette()} call.}
 
-\item{view_labels}{Logical. If \code{view_palette} is set to TRUE, \code{view_labels} determines whether or
-not the hex colour codes are shown on the palette displayed in the plot window.}
+\item{view_labels}{Logical. Whether or not the hex colour codes are shown
+on the palette displayed in the plot window.}
 
-\item{view_contrast}{Logical. If \code{view_labels} is TRUE, \code{view_contrast = TRUE} (the default) adds
-the WCAG contrast ratio to each label: the black label shows each colour's contrast
-ratio with black text ("vs black"), and the white label its contrast ratio with
-white text ("vs white"). A title explains what to aim for: a contrast over 7:1 for
+\item{view_contrast}{Logical. If \code{view_labels} is TRUE,
+\code{view_contrast = TRUE} (the default) adds the WCAG contrast ratio to each
+label: the black label shows each colour's contrast ratio with black text
+("vs black"), and the white label its contrast ratio with white text
+("vs white"). A title explains what to aim for: a contrast over 7:1 for
 text and over 3:1 for shapes. See \code{\link[=contrast_ratio]{contrast_ratio()}}.
-Ratios are rounded down to one decimal place, so they never overstate the contrast
-(e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
+Ratios are rounded down to one decimal place, so they never overstate the
+contrast (e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
 Setting \code{view_contrast} with \code{view_labels = FALSE} gives a message, as it
 has no effect.}
 }
@@ -34,14 +36,16 @@ Text is shown in Karla, which is bundled with the package, when the plot is
 created for a graphics device that supports it: ragg devices (including
 RStudio's AGG backend) and svglite. On other devices, such as \code{pdf()}, the
 device's default font is used. To choose the font yourself, set
-\code{options(monochromeR.font = "Karla")}, or \code{options(monochromeR.font = "")} for
-the device default. If you save a Karla plot as a PDF, use
+\code{options(monochromeR.font = "Karla")}, or \code{options(monochromeR.font = "")}
+for the device default. If you save a Karla plot as a PDF, use
 \code{ggplot2::ggsave(..., device = grDevices::cairo_pdf)}.
 }
 
 \examples{
 view_palette(c("#464E69", "#8C90A1", "#D1D2D9"))
-view_palette(c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41"))
+view_palette(
+  c("unripe" = "#89973d", "ripe" = "#e8b92f", "overripe" = "#a45e41")
+)
 view_palette(generate_palette("pink", "go_darker", n_colours = 3))
 view_palette(c("#464E69", "#8C90A1", "#D1D2D9"), view_contrast = FALSE)
 }

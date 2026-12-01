@@ -19,21 +19,21 @@ test_that("registering Karla again doesn't error", {
 })
 
 test_that("devices that support registered fonts are recognised", {
-  expect_true(device_supports_registered_fonts("agg_png"))
-  expect_true(device_supports_registered_fonts("agg_record"))
-  expect_true(device_supports_registered_fonts("devSVG"))
-  expect_false(device_supports_registered_fonts("pdf"))
-  expect_false(device_supports_registered_fonts("postscript"))
-  expect_false(device_supports_registered_fonts("quartz"))
-  expect_false(device_supports_registered_fonts("windows"))
-  expect_false(device_supports_registered_fonts(""))
+  expect_true(supports_registered_fonts("agg_png"))
+  expect_true(supports_registered_fonts("agg_record"))
+  expect_true(supports_registered_fonts("devSVG"))
+  expect_false(supports_registered_fonts("pdf"))
+  expect_false(supports_registered_fonts("postscript"))
+  expect_false(supports_registered_fonts("quartz"))
+  expect_false(supports_registered_fonts("windows"))
+  expect_false(supports_registered_fonts(""))
 })
 
 test_that("RStudio's device supports Karla only with the AGG backend", {
   withr::local_options(RStudioGD.backend = "ragg")
-  expect_true(device_supports_registered_fonts("RStudioGD"))
+  expect_true(supports_registered_fonts("RStudioGD"))
   withr::local_options(RStudioGD.backend = "default")
-  expect_false(device_supports_registered_fonts("RStudioGD"))
+  expect_false(supports_registered_fonts("RStudioGD"))
 })
 
 test_that("current_device_name() uses the open device, or the default device", {
@@ -75,7 +75,7 @@ test_that("view_palette() uses the chosen font for labels and titles", {
   expect_equal(p$theme$text$family, "Karla")
 })
 
-test_that("view_palette() leaves the theme font alone when using the device default", {
+test_that("view_palette() leaves the theme font alone for the device font", {
   withr::local_options(monochromeR.font = "")
   p <- view_palette(c("#464E69", "#8C90A1"))
   expect_equal(p$layers[[2]]$aes_params$family, "")
