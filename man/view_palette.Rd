@@ -4,7 +4,13 @@
 \alias{view_palette}
 \title{Easy way to view the created palette}
 \usage{
-view_palette(monochrome_palette, view_labels = TRUE, view_contrast = TRUE)
+view_palette(
+  monochrome_palette,
+  view_labels = TRUE,
+  view_contrast = TRUE,
+  contrast_colours = c("black", "white"),
+  ...
+)
 }
 \arguments{
 \item{monochrome_palette}{Vector of hex colour codes and/or colour names,
@@ -15,14 +21,26 @@ on the palette displayed in the plot window.}
 
 \item{view_contrast}{Logical. If \code{view_labels} is TRUE,
 \code{view_contrast = TRUE} (the default) adds the WCAG contrast ratio to each
-label: the black label shows each colour's contrast ratio with black text
-("vs black"), and the white label its contrast ratio with white text
-("vs white"). A title explains what to aim for: a contrast over 7:1 for
-text and over 3:1 for shapes. See \code{\link[=contrast_ratio]{contrast_ratio()}}.
+label: each label shows the colour's contrast ratio with the colour the
+label is written in (e.g. "vs black"). A title explains what to aim for: a
+contrast over 7:1 for text and over 3:1 for shapes. See \code{\link[=contrast_ratio]{contrast_ratio()}}.
 Ratios are rounded down to one decimal place, so they never overstate the
 contrast (e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
-Setting \code{view_contrast} with \code{view_labels = FALSE} gives a message, as it
-has no effect.}
+Setting \code{view_contrast} or \code{contrast_colours} with \code{view_labels = FALSE}
+gives a message, as they have no effect.}
+
+\item{contrast_colours}{The colours the labels are written in, and that
+the contrast ratios are calculated against: one or two recognised colour
+names and/or hex colour codes. Defaults to \code{c("black", "white")}. The first
+colour's labels are shown above the middle of each colour, and the second's
+below. Labels say "vs" and the colour as you gave it (e.g. "vs #2C3D4F"),
+or its name if you name the vector, e.g.
+\code{c(text = "#2C3D4F", background = "#F5F0E6")}. As contrast works both
+ways, a label written in your plot's background colour shows how well
+shapes in each colour would stand out against that background.}
+
+\item{...}{\code{contrast_colors}, the US spelling of \code{contrast_colours}. Other
+argument names give an error.}
 }
 \value{
 A plot showing all the colours in the palette on the same row
@@ -48,4 +66,8 @@ view_palette(
 )
 view_palette(generate_palette("pink", "go_darker", n_colours = 3))
 view_palette(c("#464E69", "#8C90A1", "#D1D2D9"), view_contrast = FALSE)
+view_palette(
+  c("#464E69", "#8C90A1", "#D1D2D9"),
+  contrast_colours = c(text = "#2C3D4F", background = "#F5F0E6")
+)
 }

@@ -167,6 +167,15 @@
       ! `monochrome_palette` must be a vector of hex colour codes and/or colour names, such as the output of `generate_palette()`.
       x You supplied a double vector.
 
+---
+
+    Code
+      view_palette("red", contrast_colours = c("black", "white", "red"))
+    Condition
+      Error in `view_palette()`:
+      ! `contrast_colours` must be one or two colour names and/or hex colour codes (e.g. `c("black", "#F5F0E6")`).
+      x You supplied a character vector.
+
 # unused argument messages are worded helpfully
 
     Code
@@ -192,6 +201,14 @@
     Message
       `view_contrast` only has an effect when `view_labels = TRUE`.
 
+---
+
+    Code
+      p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE,
+        contrast_colours = "navy")
+    Message
+      `view_contrast` and `contrast_colours` only have an effect when `view_labels = TRUE`.
+
 # argument errors are worded helpfully
 
     Code
@@ -213,7 +230,8 @@
 ---
 
     Code
-      generate_palette("red", "go_darker", 3, NULL, FALSE, TRUE, TRUE, "extra")
+      generate_palette("red", "go_darker", 3, NULL, FALSE, TRUE, TRUE, "navy",
+        "extra")
     Condition
       Error in `generate_palette()`:
       ! You supplied 1 more value than there are arguments in this function.

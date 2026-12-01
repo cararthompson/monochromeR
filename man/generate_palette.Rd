@@ -12,6 +12,7 @@ generate_palette(
   view_palette = FALSE,
   view_labels = TRUE,
   view_contrast = TRUE,
+  contrast_colours = c("black", "white"),
   ...
 )
 }
@@ -55,10 +56,15 @@ the palette displayed in the plot window. Setting \code{view_labels} or
 
 \item{view_contrast}{Logical. If \code{view_palette} and \code{view_labels} are TRUE,
 \code{view_contrast = TRUE} (the default) adds each colour's contrast ratio with
-black and white text to the labels. See \code{\link[=view_palette]{view_palette()}}.}
+the label colours to the labels. See \code{\link[=view_palette]{view_palette()}}.}
 
-\item{...}{US spellings of the arguments above: \code{color}, \code{n_colors} and
-\code{blend_color}. Other argument names give an error.}
+\item{contrast_colours}{The colours the labels are written in, and that
+the contrast ratios are calculated against: one or two recognised colour
+names and/or hex colour codes. Defaults to \code{c("black", "white")}. See
+\code{\link[=view_palette]{view_palette()}}.}
+
+\item{...}{US spellings of the arguments above: \code{color}, \code{n_colors},
+\code{blend_color} and \code{contrast_colors}. Other argument names give an error.}
 }
 \value{
 A vector of hex colour codes making up the generated palette

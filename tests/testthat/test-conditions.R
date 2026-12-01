@@ -110,7 +110,17 @@ test_that("argument errors are worded helpfully", {
   )
   expect_snapshot(
     error = TRUE,
-    generate_palette("red", "go_darker", 3, NULL, FALSE, TRUE, TRUE, "extra")
+    generate_palette(
+      "red",
+      "go_darker",
+      3,
+      NULL,
+      FALSE,
+      TRUE,
+      TRUE,
+      "navy",
+      "extra"
+    )
   )
   expect_snapshot(
     error = TRUE,
