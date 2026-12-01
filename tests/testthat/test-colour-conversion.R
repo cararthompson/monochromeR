@@ -164,51 +164,72 @@ test_that("invalid rgb values error", {
 
 # hex_to_rgb ------------------------------------------------------------
 
-test_that("hex codes are converted to an rgb string", {
-  expect_equal(hex_to_rgb("#fafafa"), "r = 250, g = 250, b = 250")
-  expect_equal(hex_to_rgb("#0F4B63"), "r = 15, g = 75, b = 99")
+test_that("hex codes are converted to a named rgb vector", {
+  expect_equal(hex_to_rgb("#fafafa"), c(r = 250, g = 250, b = 250))
+  expect_equal(hex_to_rgb("#0F4B63"), c(r = 15, g = 75, b = 99))
 })
 
-test_that("colour names are converted to an rgb string", {
-  expect_equal(hex_to_rgb("purple"), "r = 160, g = 32, b = 240")
-  expect_equal(hex_to_rgb("white"), "r = 255, g = 255, b = 255")
+test_that("colour names are converted to a named rgb vector", {
+  expect_equal(hex_to_rgb("purple"), c(r = 160, g = 32, b = 240))
+  expect_equal(hex_to_rgb("white"), c(r = 255, g = 255, b = 255))
 })
 
-test_that("single unnamed input returns an unnamed string", {
-  expect_null(names(hex_to_rgb("#fafafa")))
-})
-
-test_that("vectors of colours return one string per colour", {
+test_that("vectors of colours return a matrix with one row per colour", {
   expect_equal(
     hex_to_rgb(c("#fafafa", "purple", "#0F4B63")),
-    c(
-      "r = 250, g = 250, b = 250",
-      "r = 160, g = 32, b = 240",
-      "r = 15, g = 75, b = 99"
+    matrix(
+      c(250, 250, 250, 160, 32, 240, 15, 75, 99),
+      ncol = 3,
+      byrow = TRUE,
+      dimnames = list(NULL, c("r", "g", "b"))
     )
   )
-  expect_length(
-    hex_to_rgb(generate_palette("red", "go_lighter", n_colours = 5)),
-    5
+  expect_equal(
+    dim(hex_to_rgb(generate_palette("red", "go_lighter", n_colours = 5))),
+    c(5, 3)
   )
 })
 
-test_that("names are kept", {
+test_that("names are kept as row names", {
   expect_equal(
     hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f")),
-    c(
-      "unripe" = "r = 137, g = 151, b = 61",
-      "ripe" = "r = 232, g = 185, b = 47"
+    matrix(
+      c(137, 151, 61, 232, 185, 47),
+      ncol = 3,
+      byrow = TRUE,
+      dimnames = list(c("unripe", "ripe"), c("r", "g", "b"))
     )
   )
 })
 
 test_that("alpha channel in hex codes is dropped", {
-  expect_equal(hex_to_rgb("#0F4B6380"), "r = 15, g = 75, b = 99")
+  expect_equal(hex_to_rgb("#0F4B6380"), c(r = 15, g = 75, b = 99))
 })
 
 test_that("round trips with rgb_to_hex", {
-  expect_equal(hex_to_rgb(rgb_to_hex(c(15, 75, 99))), "r = 15, g = 75, b = 99")
+  expect_equal(
+    hex_to_rgb(rgb_to_hex(c(15, 75, 99))),
+    c(r = 15, g = 75, b = 99)
+  )
+  expect_equal(rgb_to_hex(hex_to_rgb("#0F4B63")), "#0F4B63")
+})
+
+test_that("output can be passed to rgba_to_hex() (GitHub issue)", {
+  colours <- c("#9E0142", "#D53E4F", "#F46D43")
+  expect_equal(
+    vapply(
+      colours,
+      function(colour) rgba_to_hex(c(hex_to_rgb(colour), 0.7)),
+      character(1),
+      USE.NAMES = FALSE
+    ),
+    vapply(
+      colours,
+      function(colour) rgba_to_hex(c(grDevices::col2rgb(colour), 0.7)),
+      character(1),
+      USE.NAMES = FALSE
+    )
+  )
 })
 
 test_that("invalid colours error", {

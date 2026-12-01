@@ -10,8 +10,10 @@ hex_to_rgb(x)
 \item{x}{A hex colour code or recognised colour name, or a vector of them}
 }
 \value{
-A character vector the same length as \code{x}, with one
-"r = , g = , b = " string per colour. Names of \code{x} are kept.
+For a single colour, a named numeric vector, \code{c(r = , g = , b = )}.
+For several colours, a matrix with one row per colour and columns \code{r}, \code{g}
+and \code{b}. The rows are named after the names of \code{x}, if it has any. Any
+alpha channel in the hex codes is dropped.
 }
 \description{
 Converts Hex codes values to RGB vectors
@@ -20,5 +22,9 @@ Converts Hex codes values to RGB vectors
 hex_to_rgb("purple")
 hex_to_rgb("#fafafa")
 hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f"))
+
+# The output can be passed straight to other functions, e.g. to get a
+# lighter version of a colour, as if it were 70\% opaque on white
+rgba_to_hex(c(hex_to_rgb("#9E0142"), 0.7))
 
 }

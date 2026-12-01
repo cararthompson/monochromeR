@@ -9,6 +9,13 @@
   Previously, colour names and hex codes returned a one-column matrix; use
   `as.matrix()` on the result if you need the old format.
 
+* `hex_to_rgb()` now returns numbers rather than text, so its output can be
+  used directly in other functions, e.g.
+  `rgba_to_hex(c(hex_to_rgb("#9E0142"), 0.7))`. A single colour gives a named
+  vector, `c(r = , g = , b = )`, instead of the string
+  `"r = , g = , b = "`. Several colours give a matrix with one row per colour
+  and columns `r`, `g` and `b`, with rows named after the colours' names.
+
 * `generate_palette(modification = "go_both_ways")` with an even `n_colours`
   now splits the starting colour, giving `n_colours / 2` colours either side of
   it. Odd `n_colours` give the same palettes as before. Palettes never contain
@@ -73,8 +80,6 @@
 
 * Setting `view_labels` or `view_contrast` where they have no effect (e.g.
   without `view_palette = TRUE`) now gives a short message.
-
-* `hex_to_rgb()` now accepts a vector of colours and keeps their names.
 
 * Out-of-range (including negative) RGB values now give a helpful error.
 

@@ -115,6 +115,15 @@ hex_to_rgb("#FFFFFF")
 # Get the rgb values from the hex code
 hex_to_rgb("#0F4B63")
 
+# Get the rgb values for several colours at once
+hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f"))
+
+```
+
+The output can be passed straight to the other functions. For example, to get a lighter version of a colour, as it would look at 70% opacity on a white background:
+
+```{r}
+rgba_to_hex(c(hex_to_rgb("#0F4B63"), 0.7))
 ```
 
 

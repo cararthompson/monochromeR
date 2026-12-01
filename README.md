@@ -144,14 +144,35 @@ rgba_to_hex(c(15, 75, 99, 0.8))
 hex_to_rgb("#FFFFFF")
 ```
 
-    ## [1] "r = 255, g = 255, b = 255"
+    ##   r   g   b 
+    ## 255 255 255
 
 ``` r
 # Get the rgb values from the hex code
 hex_to_rgb("#0F4B63")
 ```
 
-    ## [1] "r = 15, g = 75, b = 99"
+    ##  r  g  b 
+    ## 15 75 99
+
+``` r
+# Get the rgb values for several colours at once
+hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f"))
+```
+
+    ##          r   g  b
+    ## unripe 137 151 61
+    ## ripe   232 185 47
+
+The output can be passed straight to the other functions. For example,
+to get a lighter version of a colour, as it would look at 70% opacity on
+a white background:
+
+``` r
+rgba_to_hex(c(hex_to_rgb("#0F4B63"), 0.7))
+```
+
+    ## [1] "#578191"
 
 ### View any palette, with or without labels
 
@@ -159,7 +180,7 @@ hex_to_rgb("#0F4B63")
 view_palette(c("red", "yellow", "purple", "green"), view_labels = FALSE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
 
 ``` r
 view_palette(c(
@@ -168,7 +189,7 @@ view_palette(c(
 ))
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
 
 From version 0.2.0 onwards, if you have created a named vector for your
 colours (which I highly recommend!), the names you have provided are
@@ -184,7 +205,7 @@ banana_palette <- c(
 view_palette(banana_palette)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
 
 ## Check the contrast of your palette
 
@@ -201,7 +222,7 @@ they never overstate the contrast. To hide them, use
 view_palette(banana_palette, view_contrast = FALSE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
 
 To get the contrast ratios themselves, use `contrast_ratio()`. It
 compares each colour against white by default, or against any other
@@ -238,7 +259,7 @@ of the colour, to allow users to easily see how readable the text is.
 view_palette(c("red", "yellow", "purple", "green"), view_labels = TRUE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
 
 ``` r
 colorblindr::cvd_grid()
@@ -301,7 +322,7 @@ colorblindr::cvd_grid()
     ## Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): font family
     ## 'Karla' not found in PostScript font database
 
-![](README_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
 
 ## Worked examples: using `monochromeR` within datavisualisations
 
@@ -342,7 +363,7 @@ penguin_plot <- palmerpenguins::penguins %>%
 penguin_plot
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
 penguin_plot <- penguin_plot +
@@ -357,7 +378,7 @@ penguin_plot <- penguin_plot +
 penguin_plot
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-14-2.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-15-2.png)<!-- -->
 
 ### Creating a unified aesthetic across all aspects of the dataviz
 
@@ -375,7 +396,7 @@ penguin_palette <- generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
 
 ``` r
 penguin_plot +
@@ -402,7 +423,7 @@ penguin_plot +
   )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+![](README_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
 
 ## Extra resources
 

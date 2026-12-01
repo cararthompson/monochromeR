@@ -111,13 +111,19 @@ rgb_to_hex <- function(x) {
 #'
 #' @param x A hex colour code or recognised colour name, or a vector of them
 #'
-#' @return A character vector the same length as `x`, with one
-#' "r = , g = , b = " string per colour. Names of `x` are kept.
+#' @return For a single colour, a named numeric vector, `c(r = , g = , b = )`.
+#' For several colours, a matrix with one row per colour and columns `r`, `g`
+#' and `b`. The rows are named after the names of `x`, if it has any. Any
+#' alpha channel in the hex codes is dropped.
 #' @export
 #'
 #' @examples hex_to_rgb("purple")
 #' hex_to_rgb("#fafafa")
 #' hex_to_rgb(c("unripe" = "#89973d", "ripe" = "#e8b92f"))
+#'
+#' # The output can be passed straight to other functions, e.g. to get a
+#' # lighter version of a colour, as if it were 70% opaque on white
+#' rgba_to_hex(c(hex_to_rgb("#9E0142"), 0.7))
 #'
 hex_to_rgb <- function(x) {
   if (!is.character(x)) {
@@ -131,19 +137,14 @@ hex_to_rgb <- function(x) {
   }
   colours_to_hex(x, "x")
 
-  rgb_matrix <- grDevices::col2rgb(x, alpha = FALSE)
+  # col2rgb() gives one column per colour; transpose to one row per colour
+  rgb_matrix <- t(grDevices::col2rgb(x, alpha = FALSE))
+  dimnames(rgb_matrix) <- list(names(x), c("r", "g", "b"))
 
-  rgb_strings <- paste0(
-    "r = ",
-    rgb_matrix["red", ],
-    ", g = ",
-    rgb_matrix["green", ],
-    ", b = ",
-    rgb_matrix["blue", ]
-  )
-  names(rgb_strings) <- names(x)
-
-  rgb_strings
+  if (length(x) == 1) {
+    return(rgb_matrix[1, ])
+  }
+  rgb_matrix
 }
 
 
