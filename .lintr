@@ -1,0 +1,9 @@
+linters: linters_with_defaults(
+    # Allow names starting with the package name, e.g. monochromeR_stop()
+    object_name_linter = object_name_linter(
+      styles = "snake_case",
+      regexes = c(package_prefix = "^monochromeR_[a-z_]+$")
+    )
+  )
+exclusions: list("tests/testthat/_snaps", "inst/logo.R")
+encoding: "UTF-8"

@@ -1,0 +1,32 @@
+url: https://cararthompson.github.io/monochromeR/
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    pkgdown-nav-height: 100px
+    primary: "#2C3D4F"
+    link: "#28A569"
+    dropdown-link-color: "#FFFFFF"
+    fg: "#2C3D4F"
+    bg: "#FFFFFF"
+    heading_font: {google: "Bricolage Grotesque"}
+    headings-font-weight: 600
+
+reference:
+  - title: Create and view palettes
+    contents:
+      - generate_palette
+      - view_palette
+  - title: Check contrast
+    contents:
+      - contrast_ratio
+  - title: Convert colours
+    contents:
+      - hex_to_rgb
+      - rgb_to_hex
+      - rgba_to_hex
+      - rgba_to_rgb
+  - title: Deprecated
+    contents:
+      - check_colour_return_rgb

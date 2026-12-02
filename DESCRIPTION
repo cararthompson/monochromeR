@@ -1,23 +1,43 @@
 Package: monochromeR
 Title: Easily Create, View and Use Monochrome Colour Palettes
-Version: 0.2.0
-Authors@R: 
+Version: 0.3.0
+Authors@R: c(
     person(given = "Cara",
            family = "Thompson",
            role = c("aut", "cre"),
            email = "packages@cararthompson.com",
-           comment = c(ORCID = "0000-0002-6472-5073"))
-Description: Generate a monochrome palette from a starting colour 
-    for a specified number of colours. The package can also be used to display 
-    colour palettes in the plot window, with or without hex codes and colour labels.
+           comment = c(ORCID = "0000-0002-6472-5073")),
+    person(given = "The Karla Project Authors",
+           role = "cph",
+           comment = "Karla font, bundled in inst/fonts/karla under the SIL Open Font License 1.1"))
+Description: Generate a monochrome palette from a starting colour
+    for a specified number of colours, going lighter, darker, both ways, or
+    blending towards a second colour. The package can also be used to display
+    colour palettes in the plot window, with or without hex codes, colour
+    labels and contrast ratios, to check the palette's accessibility against
+    the Web Content Accessibility Guidelines.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: false
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.1.2
-URL: https://github.com/cararthompson/monochromeR
+URL: https://cararthompson.github.io/monochromeR/,
+    https://github.com/cararthompson/monochromeR
 BugReports: https://github.com/cararthompson/monochromeR/issues
 Maintainer: Cara Thompson <packages@cararthompson.com>
-Imports: 
+Depends:
+    R (>= 4.1.0)
+Imports:
+    cli (>= 3.6.0),
     ggplot2,
-    magrittr
+    lifecycle (>= 1.0.3),
+    magrittr,
+    rlang (>= 1.1.0),
+    systemfonts (>= 1.0.0),
+    utils
+Suggests:
+    covr,
+    ragg,
+    testthat (>= 3.1.5),
+    vdiffr,
+    withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
