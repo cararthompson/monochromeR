@@ -50,9 +50,9 @@ the plot window.}
 
 \item{view_labels}{Logical. If \code{view_palette} is set to TRUE,
 \code{view_labels} determines whether or not the hex colour codes are shown on
-the palette displayed in the plot window. Setting \code{view_labels} or
-\code{view_contrast} when they have no effect (e.g. with
-\code{view_palette = FALSE}) gives a message.}
+the palette displayed in the plot window. Changing \code{view_labels},
+\code{view_contrast} or \code{contrast_colours} from their defaults when they have
+no effect (e.g. with \code{view_palette = FALSE}) gives a message.}
 
 \item{view_contrast}{Logical. If \code{view_palette} and \code{view_labels} are TRUE,
 \code{view_contrast = TRUE} (the default) adds each colour's contrast ratio with

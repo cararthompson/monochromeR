@@ -26,8 +26,8 @@ label is written in (e.g. "vs black"). A title explains what to aim for: a
 contrast over 7:1 for text and over 3:1 for shapes. See \code{\link[=contrast_ratio]{contrast_ratio()}}.
 Ratios are rounded down to one decimal place, so they never overstate the
 contrast (e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
-Setting \code{view_contrast} or \code{contrast_colours} with \code{view_labels = FALSE}
-gives a message, as they have no effect.}
+Changing \code{view_contrast} or \code{contrast_colours} from their defaults with
+\code{view_labels = FALSE} gives a message, as they have no effect.}
 
 \item{contrast_colours}{The colours the labels are written in, and that
 the contrast ratios are calculated against: one or two recognised colour

@@ -6,7 +6,7 @@
 \alias{monochromeR-package}
 \title{monochromeR: Easily Create, View and Use Monochrome Colour Palettes}
 \description{
-Generate a monochrome palette from a starting colour for a specified number of colours, going lighter, darker, both ways, or blending towards a second colour. The package can also be used to display colour palettes in the plot window, with or without hex codes, colour labels and WCAG contrast ratios against black and white text.
+Generate a monochrome palette from a starting colour for a specified number of colours, going lighter, darker, both ways, or blending towards a second colour. The package can also be used to display colour palettes in the plot window, with or without hex codes, colour labels and contrast ratios, to check the palette's accessibility against the Web Content Accessibility Guidelines.
 }
 \seealso{
 Useful links:
