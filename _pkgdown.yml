@@ -13,6 +13,7 @@ template:
     bg: "#FFFFFF"
     heading_font: {google: "Bricolage Grotesque"}
     headings-font-weight: 600
+    base_font: {google: "Karla"}
 
 reference:
   - title: Create and view palettes
