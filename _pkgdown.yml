@@ -11,6 +11,7 @@ template:
     fg: "#2C3D4F"
     bg: "#FFFFFF"
     heading_font: {google: "Bricolage Grotesque"}
+    headings-font-weight: 600
 
 reference:
   - title: Create and view palettes

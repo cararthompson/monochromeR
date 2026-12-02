@@ -401,7 +401,7 @@ penguins |>
   scale_colour_manual(values = penguin_palette[c(8, 8, 1)]) +
   theme_minimal() +
   theme(
-    text = element_text(family = "Karla", colour = penguin_palette[2]),
+    text = element_text(family = "Karla", colour = "white"),
     legend.title = element_blank(),
     legend.position = "top",
     plot.background = element_rect(
@@ -413,7 +413,7 @@ penguins |>
       fill = penguin_palette[8],
       colour = penguin_palette[8]
     ),
-    axis.text = element_text(colour = penguin_palette[3]),
+    axis.text = element_text(colour = penguin_palette[1]),
     plot.title = element_text(
       colour = penguin_palette[1],
       hjust = 0,
@@ -421,7 +421,7 @@ penguins |>
       face = "bold"
     ),
     plot.subtitle = ggtext::element_textbox_simple(
-      colour = penguin_palette[2],
+      colour = "white",
       margin = margin(6, 0, 12, 0),
       hjust = 0
     ),
