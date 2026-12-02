@@ -5,6 +5,8 @@ monochromeR: an easy way to create monochrome colour palettes
 
 [![CRAN
 status](https://www.r-pkg.org/badges/version/monochromeR)](https://CRAN.R-project.org/package=monochromeR)
+[![CRAN
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/monochromeR)](https://CRAN.R-project.org/package=monochromeR)
 [![R-CMD-check](https://github.com/cararthompson/monochromeR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/cararthompson/monochromeR/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/cararthompson/monochromeR/graph/badge.svg)](https://app.codecov.io/gh/cararthompson/monochromeR)
