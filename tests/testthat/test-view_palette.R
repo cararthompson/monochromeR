@@ -186,9 +186,12 @@ test_that("view_contrast has no effect without labels, with a message", {
     p <- view_palette(
       unnamed_palette,
       view_labels = FALSE,
-      view_contrast = TRUE
+      view_contrast = FALSE
     ),
     class = "monochromeR_message_unused_argument"
+  )
+  expect_no_message(
+    view_palette(unnamed_palette, view_labels = FALSE, view_contrast = TRUE)
   )
   expect_no_message(view_palette(unnamed_palette, view_labels = FALSE))
   expect_length(p$layers, 1)

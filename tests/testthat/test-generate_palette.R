@@ -345,7 +345,11 @@ test_that("view arguments set without view_palette = TRUE give a message", {
     class = "monochromeR_message_unused_argument"
   )
   expect_message(
-    generate_palette("red", "go_darker", view_contrast = TRUE),
+    generate_palette("red", "go_darker", view_contrast = FALSE),
+    class = "monochromeR_message_unused_argument"
+  )
+  expect_message(
+    generate_palette("red", "go_darker", contrast_colours = "navy"),
     class = "monochromeR_message_unused_argument"
   )
   expect_message(
@@ -354,10 +358,35 @@ test_that("view arguments set without view_palette = TRUE give a message", {
       "go_darker",
       view_palette = TRUE,
       view_labels = FALSE,
-      view_contrast = TRUE
+      view_contrast = FALSE
     )),
     class = "monochromeR_message_unused_argument"
   )
+})
+
+test_that("view arguments set to their defaults never give a message", {
+  # e.g. mcdabench calls generate_palette() like this
+  expect_no_message(generate_palette(
+    "darkgreen",
+    modification = "go_lighter",
+    n_colours = 5,
+    view_palette = FALSE,
+    view_labels = TRUE
+  ))
+  expect_no_message(generate_palette(
+    "red",
+    "go_darker",
+    view_labels = TRUE,
+    view_contrast = TRUE,
+    contrast_colours = c("black", "white")
+  ))
+  expect_no_message(with_null_device(generate_palette(
+    "red",
+    "go_darker",
+    view_palette = TRUE,
+    view_labels = FALSE,
+    view_contrast = TRUE
+  )))
 })
 
 test_that("defaults and meaningful settings don't give a message", {

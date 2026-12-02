@@ -11,8 +11,8 @@
 #' contrast over 7:1 for text and over 3:1 for shapes. See [contrast_ratio()].
 #' Ratios are rounded down to one decimal place, so they never overstate the
 #' contrast (e.g. 4.49:1 is shown as 4.4:1, not 4.5:1).
-#' Setting `view_contrast` or `contrast_colours` with `view_labels = FALSE`
-#' gives a message, as they have no effect.
+#' Changing `view_contrast` or `contrast_colours` from their defaults with
+#' `view_labels = FALSE` gives a message, as they have no effect.
 #' @param contrast_colours The colours the labels are written in, and that
 #' the contrast ratios are calculated against: one or two recognised colour
 #' names and/or hex colour codes. Defaults to `c("black", "white")`. The first
@@ -63,9 +63,8 @@ view_palette <- function(
   inform_unused_view_args(
     view_palette = TRUE,
     view_labels,
-    labels_set = FALSE,
-    contrast_set = !missing(view_contrast),
-    contrast_colours_set = !missing(contrast_colours)
+    view_contrast,
+    contrast_colours
   )
 
   build_palette_plot(
@@ -117,17 +116,24 @@ check_contrast_colours <- function(
   invisible()
 }
 
-# Let users know when view_labels / view_contrast have been set explicitly
-# but have no effect. Defaults never trigger this.
+default_contrast_colours <- c("black", "white")
+
+# Let users know when view_labels, view_contrast or contrast_colours have been
+# changed from their defaults but have no effect. Default values never
+# trigger this, even when given explicitly (e.g. view_labels = TRUE with
+# view_palette = FALSE), as they don't change anything.
 inform_unused_view_args <- function(
   view_palette,
   view_labels,
-  labels_set,
-  contrast_set,
-  contrast_colours_set = FALSE
+  view_contrast,
+  contrast_colours
 ) {
+  labels_set <- !view_labels
   label_args <- c("view_contrast", "contrast_colours")
-  label_args_set <- c(contrast_set, contrast_colours_set)
+  label_args_set <- c(
+    !view_contrast,
+    !identical(contrast_colours, default_contrast_colours)
+  )
   if (!view_palette) {
     unused <- c("view_labels", label_args)[c(labels_set, label_args_set)]
     if (length(unused) > 0) {

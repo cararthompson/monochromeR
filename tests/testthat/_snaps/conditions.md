@@ -197,14 +197,14 @@
 ---
 
     Code
-      p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE)
+      p <- view_palette("red", view_labels = FALSE, view_contrast = FALSE)
     Message
       `view_contrast` only has an effect when `view_labels = TRUE`.
 
 ---
 
     Code
-      p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE,
+      p <- view_palette("red", view_labels = FALSE, view_contrast = FALSE,
         contrast_colours = "navy")
     Message
       `view_contrast` and `contrast_colours` only have an effect when `view_labels = TRUE`.

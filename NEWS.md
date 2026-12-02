@@ -87,8 +87,10 @@
   is used without a `blend_colour`, and when `modification` isn't recognised
   (with a suggestion for likely typos, e.g. "go_lighte").
 
-* Setting `view_labels` or `view_contrast` where they have no effect (e.g.
-  without `view_palette = TRUE`) now gives a short message.
+* Changing `view_labels`, `view_contrast` or `contrast_colours` from their
+  defaults where they have no effect (e.g. `view_labels = FALSE` without
+  `view_palette = TRUE`) now gives a short message. Giving the default value
+  (e.g. `view_labels = TRUE`) never does, as it doesn't change anything.
 
 * Out-of-range (including negative) RGB values now give a helpful error.
 

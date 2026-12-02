@@ -35,9 +35,9 @@
 #' the plot window.
 #' @param view_labels Logical. If `view_palette` is set to TRUE,
 #' `view_labels` determines whether or not the hex colour codes are shown on
-#' the palette displayed in the plot window. Setting `view_labels` or
-#' `view_contrast` when they have no effect (e.g. with
-#' `view_palette = FALSE`) gives a message.
+#' the palette displayed in the plot window. Changing `view_labels`,
+#' `view_contrast` or `contrast_colours` from their defaults when they have
+#' no effect (e.g. with `view_palette = FALSE`) gives a message.
 #' @param view_contrast Logical. If `view_palette` and `view_labels` are TRUE,
 #' `view_contrast = TRUE` (the default) adds each colour's contrast ratio with
 #' the label colours to the labels. See [view_palette()].
@@ -93,9 +93,8 @@ generate_palette <- function(
   inform_unused_view_args(
     view_palette,
     view_labels,
-    labels_set = !missing(view_labels),
-    contrast_set = !missing(view_contrast),
-    contrast_colours_set = !missing(contrast_colours)
+    view_contrast,
+    contrast_colours
   )
 
   resolved <- resolve_modification(

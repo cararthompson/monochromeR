@@ -87,13 +87,13 @@ test_that("unused argument messages are worded helpfully", {
     )
   )
   expect_snapshot(
-    p <- view_palette("red", view_labels = FALSE, view_contrast = TRUE)
+    p <- view_palette("red", view_labels = FALSE, view_contrast = FALSE)
   )
   expect_snapshot(
     p <- view_palette(
       "red",
       view_labels = FALSE,
-      view_contrast = TRUE,
+      view_contrast = FALSE,
       contrast_colours = "navy"
     )
   )
