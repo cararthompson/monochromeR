@@ -448,11 +448,8 @@ Accessibility in dataviz
   in 1
   hour](https://www.pipinghotdata.com/posts/2020-10-25-your-first-r-package-in-1-hour/),
   a tutorial by Shannon Pileggi
-- **For the colour conversions**: [This thread on
-  StackOverflow](https://stackoverflow.com/questions/60977641/r-function-for-rgba-to-hex-colour-conversion)
-- **For the logo**: [The hexSticker
-  package](https://github.com/GuangchuangYu/hexSticker) by Guangchuang
-  Yu
+- **For the colour conversions**: a thread on Stack Overflow
+  (question 60977641)
 
 ### Bugs and queries
 

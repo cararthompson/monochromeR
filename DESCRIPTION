@@ -17,7 +17,6 @@ Description: Generate a monochrome palette from a starting colour
     labels and WCAG contrast ratios against black and white text.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: false
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/cararthompson/monochromeR
 BugReports: https://github.com/cararthompson/monochromeR/issues
