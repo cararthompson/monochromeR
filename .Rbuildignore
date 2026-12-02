@@ -10,3 +10,5 @@
 ^docs$
 ^pkgdown$
 ^README\.html$
+^CRAN-SUBMISSION$
+^cran-comments\.md$
