@@ -6,11 +6,14 @@
 \alias{monochromeR-package}
 \title{monochromeR: Easily Create, View and Use Monochrome Colour Palettes}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 Generate a monochrome palette from a starting colour for a specified number of colours, going lighter, darker, both ways, or blending towards a second colour. The package can also be used to display colour palettes in the plot window, with or without hex codes, colour labels and contrast ratios, to check the palette's accessibility against the Web Content Accessibility Guidelines.
 }
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://cararthompson.github.io/monochromeR/}
   \item \url{https://github.com/cararthompson/monochromeR}
   \item Report bugs at \url{https://github.com/cararthompson/monochromeR/issues}
 }

@@ -10,7 +10,7 @@ status](https://www.r-pkg.org/badges/version/monochromeR)](https://CRAN.R-projec
 coverage](https://codecov.io/gh/cararthompson/monochromeR/graph/badge.svg)](https://app.codecov.io/gh/cararthompson/monochromeR)
 <!-- badges: end -->
 
-![](inst/figures/logo-social.PNG)
+![](man/figures/logo-social.png)
 
 ## What does the package do?
 
@@ -54,7 +54,7 @@ generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-1-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-1-1.png)<!-- -->
 
     ## [1] "#000080" "#323299" "#6666B2" "#9999CC" "#CCCCE5"
 
@@ -71,7 +71,7 @@ generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-2-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-2-1.png)<!-- -->
 
     ## [1] "#000080" "#000066" "#00004C" "#000033" "#000019"
 
@@ -89,7 +89,7 @@ navy_palette <- generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-3-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-3-1.png)<!-- -->
 
 ``` r
 navy_palette
@@ -112,7 +112,7 @@ generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-4-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-4-1.png)<!-- -->
 
     ##  [1] "#000080" "#161186" "#2D228D" "#433394" "#5A449A" "#7155A1" "#8866A8"
     ##  [8] "#9E77AE" "#B588B5" "#CC99BC"
@@ -187,7 +187,7 @@ purrr::map_vec(colours, \(x) rgba_to_hex(c(hex_to_rgb(x), 0.7)))
 view_palette(c("pink", "#2c3d4f", "orange", "darkgreen"), view_labels = FALSE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-8-1.png)<!-- -->
 
 ``` r
 view_palette(c(
@@ -196,7 +196,7 @@ view_palette(c(
 ))
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-9-1.png)<!-- -->
 
 If you have created a named vector for your colours (which I highly
 recommend!), the names you have provided are displayed alongside the hex
@@ -212,7 +212,7 @@ banana_palette <- c(
 view_palette(banana_palette)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-10-1.png)<!-- -->
 
 ## Check the contrast of your palette
 
@@ -227,7 +227,7 @@ use `view_contrast = FALSE`.
 view_palette(banana_palette, view_contrast = FALSE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-11-1.png)<!-- -->
 
 To check the contrast ratios with other colours, specify up to two
 colours as `contrast_colours`. The labels are written in those colours,
@@ -241,7 +241,7 @@ view_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-12-1.png)<!-- -->
 
 To get the contrast ratios themselves, use `contrast_ratio()`. It
 compares each colour against white by default, or against any other
@@ -285,13 +285,13 @@ is.
 view_palette(c("pink", "#2c3d4f", "orange", "darkgreen"), view_labels = TRUE)
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-14-1.png)<!-- -->
 
 ``` r
 colorblindr::cvd_grid()
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-15-1.png)<!-- -->
 
 ## Worked examples: using `monochromeR` within datavisualisations
 
@@ -337,7 +337,7 @@ penguin_plot <- penguins |>
 penguin_plot
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-16-1.png)<!-- -->
 
 ``` r
 penguin_plot <- penguin_plot +
@@ -352,7 +352,7 @@ penguin_plot <- penguin_plot +
 penguin_plot
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-16-2.png)<!-- -->
+![](man/figures/README-unnamed-chunk-16-2.png)<!-- -->
 
 ### Creating a unified aesthetic across all aspects of the dataviz
 
@@ -370,7 +370,7 @@ penguin_palette <- generate_palette(
 )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-17-1.png)<!-- -->
 
 ``` r
 penguins |>
@@ -429,7 +429,7 @@ penguins |>
   )
 ```
 
-![](README_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
+![](man/figures/README-unnamed-chunk-18-1.png)<!-- -->
 
 ## Extra resources
 

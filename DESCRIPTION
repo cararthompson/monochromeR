@@ -19,7 +19,8 @@ Description: Generate a monochrome palette from a starting colour
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-URL: https://github.com/cararthompson/monochromeR
+URL: https://cararthompson.github.io/monochromeR/,
+    https://github.com/cararthompson/monochromeR
 BugReports: https://github.com/cararthompson/monochromeR/issues
 Maintainer: Cara Thompson <packages@cararthompson.com>
 Depends:

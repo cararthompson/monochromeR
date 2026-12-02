@@ -7,6 +7,7 @@ output: github_document
 # ragg supports the Karla font bundled with monochromeR
 knitr::opts_chunk$set(
   echo = TRUE,
+  fig.path = "man/figures/README-",
   dev = "ragg_png",
   warning = FALSE,
   message = FALSE
@@ -19,7 +20,7 @@ knitr::opts_chunk$set(
 [![Codecov test coverage](https://codecov.io/gh/cararthompson/monochromeR/graph/badge.svg)](https://app.codecov.io/gh/cararthompson/monochromeR)
 <!-- badges: end -->
 
-![](inst/figures/logo-social.PNG)
+![](man/figures/logo-social.png)
 
 ## What does the package do?
 
