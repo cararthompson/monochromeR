@@ -12,7 +12,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/cararthompson/monochromeR/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/cararthompson/monochromeR/blob/v0.3.0/DESCRIPTION)
 
 Thompson C (2026). *monochromeR: Easily Create, View and Use Monochrome
 Colour Palettes*. R package version 0.3.0,
