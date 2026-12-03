@@ -1,6 +1,6 @@
 Package: monochromeR
 Title: Easily Create, View and Use Monochrome Colour Palettes
-Version: 0.3.0
+Version: 0.3.0.9000
 Authors@R: c(
     person(given = "Cara",
            family = "Thompson",
