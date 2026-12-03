@@ -12,16 +12,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/cararthompson/monochromeR/blob/v0.3.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/cararthompson/monochromeR/blob/main/DESCRIPTION)
 
 Thompson C (2026). *monochromeR: Easily Create, View and Use Monochrome
-Colour Palettes*. R package version 0.3.0,
+Colour Palettes*. R package version 0.3.0.9000,
 <https://cararthompson.github.io/monochromeR/>.
 
     @Manual{,
       title = {monochromeR: Easily Create, View and Use Monochrome Colour Palettes},
       author = {Cara Thompson},
       year = {2026},
-      note = {R package version 0.3.0},
+      note = {R package version 0.3.0.9000},
       url = {https://cararthompson.github.io/monochromeR/},
     }
